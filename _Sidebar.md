@@ -1,17 +1,27 @@
   * [[Introduction|Home]]
   * [Notes and Status](https://github.com/slgrobotics/robots_bringup/blob/main/NotesAndStatus.md)
   * Machine Setup
-    * [Desktop](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README.md)
+    * Desktop
+    * [Installation](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README.md)
       * [Simulation (Gazebo)](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README.md#bringing-up-robot-simulation-in-gazebo)
       * [WIFi Benchmarking](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/WiFi_Logger_Visualizer.md)
       * [Joystick Setup](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/Joystick.md)
-    * [Robot's Raspberry Pi](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/README.md)
+    * Robot's Raspberry Pi
+      * [Installation](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/README.md)
       * [Persistent USB](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/PersistentUSB.md)
       * [Extra Steps](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/README-Extra.md)
       * [RealTime Kernel](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/UbuntuRealTime.md)
       * [Graceful Shutdown](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/GracefulShutdown.md)
       * [Linux Service](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/LinuxService.md)
       * [NVM-SSD](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/NVM-SSD.md)
+      * [Overclocking RPi 4](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Create1/README.md#optional-overclocking-raspberry-pi-4-to-2-ghz)
+  * My Robots
+    * [Seggy](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy)
+    * [Dragger](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Dragger)
+    * [Turtle (Create 1)](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Create1)
+    * [Plucky (retired)](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Plucky)
+  * Make Your Own Robot
+    * [How To](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/MakeYourOwn)
   * Sensors
     * IMUs
       * [BNO055](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/BNO055%20IMU.md)
@@ -33,13 +43,6 @@
     * [Traditional (Arduino)](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/MakeYourOwn/README.md#bill-of-materials-bom)
     * [RoboClaw](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Actuators/RoboClaw.md)
     * [Other](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Actuators/README.md)
-  * My Robots
-    * [Seggy](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy)
-    * [Dragger](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Dragger)
-    * [Turtle (Create 1)](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Create1)
-    * [Plucky (retired)](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Plucky)
-  * Make Your Own Robot
-    * [How To](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/MakeYourOwn)
   * Lawnmowers (under PX4 Autopilot)
     * [Crazed Rhino (retired)](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Lawnmower/CrazedRhino.md)
     * [GrassRoamer](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Lawnmower/README.md)
