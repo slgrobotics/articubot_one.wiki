@@ -1,5 +1,5 @@
   * [[Introduction|Home]]
-  * [Notes and Status](https://github.com/slgrobotics/robots_bringup/blob/main/NotesAndStatus.md)
+  * [[Notes and Status|Notes-and-Status]]
   * Machine Setup
     * Desktop
       * [Installation](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README.md)
