@@ -1,14 +1,16 @@
 ## Robots Bringup - Wiki
 
-**Note:** please take a moment to review [[current Notes and Project status|Notes-and-Status]]
+**Note:**
+- please take a moment to review [[current Notes and Project status|Notes-and-Status]]
+- the sidebar on the right mostly links to legacy documentation repository. Its content will be ultimately moved here; meanwhile use *"back"* button or keep this page in a separate tab. 
 
-This repository contains instructions and other documents related to my "[*articubot_one*](https://github.com/slgrobotics/articubot_one)" project.
+This Wiki contains (or links to) instructions and other documents related to my "[*articubot_one*](https://github.com/slgrobotics/articubot_one)" ROS2 project.
 
 It is intended to run navigation on my Turtlebot-like robots - in Gazebo simulation or with physical robots, indoors or outdoors.
 
 Some of the notes here deal with Desktop ("*Ground Station*") setup and operation, while others describe setup of on-board Raspberry Pi computers.
 
-The Sensors section describes setup of GPS, Cameras, IMU and other devices.
+The Sensors section describes setup of IMUs, LIDARs, GPS, Cameras and other devices.
 
 Don't forget to properly setup your WiFi and feed your RPi 5 [properly](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/README-Extra.md#properly-feeding-your-raspberry-pi-5).
 
