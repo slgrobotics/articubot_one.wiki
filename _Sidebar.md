@@ -2,7 +2,7 @@
   * [Notes and Status](https://github.com/slgrobotics/robots_bringup/blob/main/NotesAndStatus.md)
   * Machine Setup
     * Desktop
-    * [Installation](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README.md)
+      * [Installation](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README.md)
       * [Simulation (Gazebo)](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README.md#bringing-up-robot-simulation-in-gazebo)
       * [WIFi Benchmarking](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/WiFi_Logger_Visualizer.md)
       * [Joystick Setup](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/Joystick.md)
