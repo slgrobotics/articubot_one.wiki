@@ -24,6 +24,7 @@
     * [How To](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/MakeYourOwn)
   * Sensors
     * IMUs
+      * [BNO085](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/BNO085%20IMU.md)
       * [BNO055](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/BNO055%20IMU.md)
       * [MPU9250](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/MPU9250.md)
     * LIDARs
