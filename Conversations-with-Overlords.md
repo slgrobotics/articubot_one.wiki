@@ -1,0 +1,38 @@
+#### Here are some of my conversations with our AI overlords on ChatGPT.com - preserved for posterity because they managed to teach me a thing or two.
+
+-------------
+
+**Q:** I noticed that Orientation Covariance data is missing (not published by the *bno08x driver*). Why is my EKF output lagging and jumping? What is the impact on EKF fusing IMU and wheel odometry data?
+
+**A:** https://chatgpt.com/s/t_691b60f38e1c8191a0a309cbcf99e478
+     
+-------------
+
+**Q:** I've got the IMU working very well, with covariances published as you suggested. My wheels odometry is also pretty good. Would you suggest any improvements to my EKF parameters, I have them as follows: ```(full text of robots/seggy/config/ekf_odom_params.yaml)```
+
+**A:** https://chatgpt.com/s/t_691b80a57e588191b1528a238588b87a
+
+-------------
+
+**Q:** I reorganized my launch files, as you suggested. Please take another look at https://github.com/slgrobotics/articubot_one/tree/dev and provide harsh criticism again
+
+**A:** https://chatgpt.com/s/t_691b90f26e408191b19bfca0c61cc16c
+
+-------------
+
+**Q:** 
+
+**A:** 
+
+-------------
+
+**Q:** 
+
+**A:** 
+
+-------------
+
+**Q:** 
+
+**A:** 
+
