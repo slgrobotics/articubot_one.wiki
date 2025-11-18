@@ -48,5 +48,6 @@
     * [Crazed Rhino (retired)](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Lawnmower/CrazedRhino.md)
     * [GrassRoamer](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Lawnmower/README.md)
   * Random Notes
+    * [[Conversations with Overlords|Conversations-with-Overlords]]
     * [Behavior Trees in Nav2](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README-BT.md)
     * [Husarnet Global VPN](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README-Husarnet.md)
