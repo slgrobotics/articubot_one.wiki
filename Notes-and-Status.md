@@ -7,7 +7,7 @@ This document lists my recent status reports, observations, problems, and fixes.
 #### Status:
 - refactored most launch files. The result is a much clearer and more maintainable structure.
 
-Here’s what I (with some “gentle encouragement” from our AI Overlords) ended up with:
+Here’s what I (with some ”[gentle encouragement](https://github.com/slgrobotics/articubot_one/wiki/Conversations-with-Overlords)" from our AI Overlords) ended up with:
 
 The robot launch files are now split into:
 
