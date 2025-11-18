@@ -2,6 +2,44 @@
 
 This document lists my recent status reports, observations, problems, and fixes. (Updated frequently.)
 
+### 2025-11-17
+
+#### Status:
+- refactored most launch files. The result is a much clearer and more maintainable structure.
+
+Here’s what I (with some “gentle encouragement” from our AI Overlords) ended up with:
+
+The robot launch files are now split into:
+
+> - drive launch — everything related to wheels, diff drive, twist_mux, etc.
+> - sensors launch (IMU, LIDAR, others)
+> - localizers launch  (mostly SLAM Toolbox, others optional)
+> - robot launch — pulls all the above together and adds *Nav2* with robot's configuration
+
+Simulation is achieved simply by setting `use_sim_time: true` in the command line (and there is a wrapper for convenience)
+
+RViz2 launches as usual on the Desktop, pulls joystick with it.
+
+You can see the results in my [repo](https://github.com/slgrobotics/articubot_one/tree/dev/robots/seggy/launch) 
+
+The retired *Plucky* folder was left untouched for historical reasons, while *Seggy*, *Dragger*, and *Turtle* all received the necessary haircut.
+
+All the above is work (fun) in progress, the dev branch will ultimately be merged into main.
+
+- I am also trying to make my notes more readable, using GitHub Wiki: https://github.com/slgrobotics/articubot_one/wiki - the sidebar makes huge difference.
+
+- I picked up two [GY-BNO085](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/BNO085%20IMU.md) IMUs and tested them on Seggy—these things are fantastic. Self-calibrating, accurate, and rock-solid reliable. Compared to all the IMUs that caused headaches over the years, these are on a different level.
+
+#### Problems and fixes
+- I had to fork and modify BNO08x driver to publish realistic orientation covariencies
+- Tuned the EKF to properly fuse IMU and wheels odometry
+- I've got more criticism on my improved repo from the Overlords: https://chatgpt.com/s/t_691b90f26e408191b19bfca0c61cc16c
+
+#### Plans
+- there are some Dragger's launch files features that haven't been ported yet (sonars, aerial map, navsat in sim) - that needs work
+
+---------------
+
 ### 2025-11-09
 
 #### Status:
