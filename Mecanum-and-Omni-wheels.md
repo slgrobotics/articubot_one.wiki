@@ -12,6 +12,6 @@ A project by [Proto G Engineering](https://www.youtube.com/@ProtoG42) - converti
 - Thingiverse [files](https://www.thingiverse.com/thing:4887372#google_vignette)
 - strong [96 mm mecanum wheels](https://www.amazon.com/gp/product/B07Z88P92W)
 
-For tips and software for BLDC motor wheels visit [this guide](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/miniPRO)
+For tips and [software](https://github.com/slgrobotics/Misc/blob/master/Arduino/Sketchbook/WheelsROS_Seggy/WheelsROS_Seggy.ino) for BLDC motor wheels visit [this guide](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/miniPRO)
 and take a look at [Seggy robot](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy).
 
