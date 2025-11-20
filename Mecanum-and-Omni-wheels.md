@@ -5,7 +5,9 @@
 Here is a [video](https://www.youtube.com/watch?v=VfuA2EqaIso) explaining the concept and difference.
 Google *"[omni wheels vs mecanum wheels](https://www.google.com/search?q=omni+wheels+vs+mecanum+wheels)"* for a good AI explanation.
 
-Here is a good mecanum wheel [starter kit](https://www.amazon.com/gp/product/B0CFF9LL9T) 
+Here are a couple of affordable robot kits:
+- mecanum wheel [starter kit](https://www.amazon.com/gp/product/B0CFF9LL9T)
+- omni wheel [starter kit](https://www.amazon.com/Freenove-Raspberry-Compatible-Accelerometer-Ultrasonic/dp/B0DLSRDJQ1)
 
 A project by [Proto G Engineering](https://www.youtube.com/@ProtoG42) - converting hoverboard motor wheels into mecanum wheels:
 - short videos: https://youtu.be/abPLaRr66IM and  https://youtu.be/QXF6hNVUydI
