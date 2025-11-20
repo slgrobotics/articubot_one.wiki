@@ -43,6 +43,7 @@
     * [miniPRO BLDC Base](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/miniPRO)
     * [Traditional (Arduino)](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/MakeYourOwn/README.md#bill-of-materials-bom)
     * [RoboClaw](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Actuators/RoboClaw.md)
+    * [[Mecanum and Omni wheels|Mecanum-and-Omni-wheels]]
     * [Other](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Actuators/README.md)
   * Lawnmowers (under PX4 Autopilot)
     * [Crazed Rhino (retired)](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Lawnmower/CrazedRhino.md)
