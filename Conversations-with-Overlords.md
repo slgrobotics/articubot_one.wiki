@@ -20,9 +20,9 @@
 
 -------------
 
-**Q:** 
+**Q:** Let's make a multi-robot version of my *"dragger.launch.py"*
 
-**A:** 
+**A:** https://chatgpt.com/s/t_691e793040bc819198d2038a38f34652
 
 -------------
 
