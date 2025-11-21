@@ -92,6 +92,20 @@ Here are the likely scenarios for your work.
 
 - Join the Mailing list at https://www.hbrobotics.org/ - participate in club technical discussions
 
+## My approach to Hobby Robotics
+
+For those wondering why things are the way they are here, I came up with this list:
+
+- I started with a clean, modern, simple navigation architecture (Articulated Robotics [project](https://articulatedrobotics.xyz/category/getting-ready-to-build-a-ros-robot/) by Josh Newans worked for me)
+- I've got the basics running on several cheap, simple bases with unified drive interface ([diffdrive_arduino](https://github.com/slgrobotics/diffdrive_arduino))
+- I keep organizing and maintaining a coherent multi-robot codebase (descriptions, config, launch files)
+- I tried to understand the difference between indoor and outdoor setup and behavior
+- I experimented with sensors, learn their quirks, and patch drivers when necessary (almost always)
+- I strive to write readable, “cookbook-style” notes so anyone can replicate my robots (or use as base for their own)
+- I try to future-proof the system by upgrading OS/ROS2 versions regularly (ROS Kilted works well)
+
+Enjoy, and have fun! Build more robots! ;-)
+
 ---------------------------------
 
 ## Useful links
