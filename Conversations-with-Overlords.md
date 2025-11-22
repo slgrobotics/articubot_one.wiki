@@ -26,9 +26,12 @@
 
 -------------
 
-**Q:** 
+**Q:** For my Seggy robot I have Nav2 config as follows. I properly set `footprint` and `inflation_radius` and the robot works fine and avoid obstacles with good margin. I want to lower that margin so that Seggy can roll through doorways.
+```
+<pasted robots/seggy/config/nav2_params.yaml>
+```
 
-**A:** 
+**A:** https://chatgpt.com/s/t_692127cb69908191b67ce0e1df8d9646
 
 -------------
 
