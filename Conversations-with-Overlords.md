@@ -26,12 +26,36 @@
 
 -------------
 
-**Q:** For my Seggy robot I have Nav2 config as follows. I properly set `footprint` and `inflation_radius` and the robot works fine and avoid obstacles with good margin. I want to lower that margin so that Seggy can roll through doorways.
-```
-<pasted robots/seggy/config/nav2_params.yaml>
-```
+**Q:** For my Seggy robot I have *Nav2 config* file as follows. I properly set `footprint` and `inflation_radius` and the robot works fine and avoid obstacles with good margin. I want to lower that margin so that Seggy can roll through doorways.
+- `<pasted robots/seggy/config/nav2_params.yaml>`
 
 **A:** https://chatgpt.com/s/t_692127cb69908191b67ce0e1df8d9646
+
+-------------
+
+**Q:** I am trying to use SLAM Toolbox on my Dragger robot outdoors, with GPS. I have *navsat localizer* working perfectly, with *mapper server* and *empty map*. But when I replace *mapping server* with *SLAM Toolbox*, robot starts jumping as if there are conflicting **TF transforms published**. How can I solve this?
+- My slam toolbox is launched as follows: `<pasted relevant portion of the file: robots/dragger/launch/dragger.localizers.launch.py>`
+- My slam toolbox parameters file is as follows: `<pasted: robots/dragger/config/mapper_params.yaml>`
+
+**A:** https://chatgpt.com/s/t_692348bb05048191b24d621992e75b03
+
+-------------
+
+**Q:** 
+
+**A:** 
+
+-------------
+
+**Q:** 
+
+**A:** 
+
+-------------
+
+**Q:** 
+
+**A:** 
 
 -------------
 
