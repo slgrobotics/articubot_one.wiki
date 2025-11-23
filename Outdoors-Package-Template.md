@@ -3,7 +3,7 @@
 See:
 - https://chatgpt.com/s/t_692348bb05048191b24d621992e75b03
 - https://chatgpt.com/s/t_692357fe0b008191abf0105f0e84a228
-- [[Conversations with Overlords|Conversations-with-Overlords]]
+- [[Conversations with Overlords: Q6|Conversations-with-Overlords#question-6]]
 
 ------------------------------------
 
