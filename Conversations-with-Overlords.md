@@ -39,6 +39,13 @@
 
 **A:** https://chatgpt.com/s/t_692348bb05048191b24d621992e75b03
 
+> *Follow up dialog:*
+
+> **Q:** show me the correct launch + TF architecture for outdoor GPS mapping
+
+> **A:** https://chatgpt.com/s/t_692357fe0b008191abf0105f0e84a228
+>> ROS 2 Bringup Package Template: [[Outdoors Package Template|Outdoors-Package-Template]]
+
 -------------
 
 **Q:** 
