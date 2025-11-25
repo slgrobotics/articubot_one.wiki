@@ -2,6 +2,13 @@
 
 This document lists my recent status reports, observations, problems, and fixes. (Updated frequently.)
 
+### 2025-11-24
+
+Added a "slap-on" [Outdoors Localization](https://github.com/slgrobotics/outdoors_loc_nav) package.
+
+It simplifies adding GNSS/Navsat localization to any robot, by launching pre-configured and tuned
+*Navsat Transform* and *EKF (IMU + Odom + GPS)* nodes, plus one of standard localizers (Map Server, SLAM Toolbox, AMCL).
+
 ### 2025-11-20
 
 Merged Dev -> Main. See below for changes.
