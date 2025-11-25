@@ -1,7 +1,7 @@
 ** As produced by ChatGPT.com on Nov 23, 2025 **
 
 See:
-- https://github.com/slgrobotics/outdoors_loc_nav  - actual "outdoors package" produced base on this template
+- https://github.com/slgrobotics/outdoors_loc_nav  - actual "outdoors package" produced based on this template
 - https://chatgpt.com/s/t_692348bb05048191b24d621992e75b03
 - https://chatgpt.com/s/t_692357fe0b008191abf0105f0e84a228
 - [[Conversations with Overlords: Q6|Conversations-with-Overlords#question-6]]
