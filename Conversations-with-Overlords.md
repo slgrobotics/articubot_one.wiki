@@ -55,8 +55,9 @@ I am trying to use SLAM Toolbox on my Dragger robot outdoors, with GPS. I have *
 -------------
 
 #### Question 7:
+My ROS2 robot works with Cartographer fine when only *'use_odometry = true'* is set. But when I enable either *'use_nav_sat'* or *'TRAJECTORY_BUILDER_2D.use_imu_data'* - the map immediately becomes distorted when the robot starts moving. I suspect that Cartographer expects IMU or Navsat data in a reference frame different from ROS2 standard *ENU*. Any ideas how to fix it?
 
-**A:** 
+**A:** https://chatgpt.com/s/t_6931ba6e095c8191b2eb13eb2c4dfff6
 
 -------------
 
