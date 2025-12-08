@@ -14,6 +14,8 @@ Map Server and SLAM Toolbox work fine with Dragger (using [Outdoors Localization
 Cartographer works with [initial_pose_serv](https://github.com/slgrobotics/outdoors_loc_nav/blob/main/outdoors_loc_nav/util/initial_pose_serv.py).
 Still testing.
 
+Seggy navigating through a doorway: https://youtu.be/xpDTbzaKAi0
+
 ### 2025-11-24
 
 Added a "slap-on" [Outdoors Localization](https://github.com/slgrobotics/outdoors_loc_nav) package.
