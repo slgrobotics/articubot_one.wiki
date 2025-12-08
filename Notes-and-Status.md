@@ -2,6 +2,18 @@
 
 This document lists my recent status reports, observations, problems, and fixes. (Updated frequently.)
 
+### 2025-12-07
+
+Added [test worlds](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README.md#test-worlds):
+*sonoma_racetrack, warehouse, baylands*
+
+Merged the *dev* branch into *main*, deleted and re-created the *dev* branch.
+
+Map Server and SLAM Toolbox work fine with Dragger (using [Outdoors Localization](https://github.com/slgrobotics/outdoors_loc_nav) package).
+
+Cartographer works with [initial_pose_serv](https://github.com/slgrobotics/outdoors_loc_nav/blob/main/outdoors_loc_nav/util/initial_pose_serv.py).
+Still testing.
+
 ### 2025-11-24
 
 Added a "slap-on" [Outdoors Localization](https://github.com/slgrobotics/outdoors_loc_nav) package.
