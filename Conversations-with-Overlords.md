@@ -62,8 +62,9 @@ My ROS2 robot works with Cartographer fine when only *'use_odometry = true'* is 
 -------------
 
 #### Question 8:
+Please explain the relationship between TF frames "*map*", "*odom*" and "*base_link*" - and how ROS2 Localizers and Nav2 use them.
 
-**A:** 
+**A:** https://chatgpt.com/s/t_69308308f76c81918ab791cb8584bf89
 
 -------------
 
