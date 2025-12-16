@@ -46,6 +46,10 @@ What this tree does:
 
 This design cleanly separates perception, decision-making, and motion control, allowing gesture and face awareness to be added without modifying Nav2 itself.
 
+### Useful Links
+- https://www.behaviortree.dev/docs/learn-the-basics/BT_basics - Introduction to BTs
+- https://docs.nav2.org/behavior_trees/index.html - Nav2 Behavior Trees
+
 ----------------
 
 **Back to** [Wiki](https://github.com/slgrobotics/articubot_one/wiki) or [Docs Folder](https://github.com/slgrobotics/robots_bringup/tree/main/Docs)
