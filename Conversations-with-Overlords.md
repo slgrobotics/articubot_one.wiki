@@ -69,8 +69,9 @@ Please explain the relationship between TF frames "*map*", "*odom*" and "*base_l
 -------------
 
 #### Question 9:
+What would you advise a curious young person today — someone with time, energy, and the willingness to learn, - where he/she should put their energy?
 
-**A:** 
+**A:** https://chatgpt.com/s/t_6941946918688191bd7fb57bdb989ab2
 
 -------------
 
