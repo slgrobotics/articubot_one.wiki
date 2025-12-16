@@ -16,7 +16,7 @@ The *perception_adapter* converts the driver’s raw output into a small set of 
 
 These topics are consumed by custom BT *Condition* and *Action* plugins.
 
-Each plugin subscribes to its corresponding topic and writes the latest value into the *BT Blackboard*, making the information available to the tree at runtime.
+Each plugin subscribes to its corresponding topic and writes the latest value into the *[BT Blackboard](https://www.behaviortree.dev/docs/tutorial-basics/tutorial_02_basic_ports/)*, making the information available to the tree at runtime.
 
 **Note:** The *BT Blackboard* is a central *key-value store*, a shared memory space accessible by all nodes in the behavior tree. 
 
