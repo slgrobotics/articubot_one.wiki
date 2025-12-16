@@ -31,7 +31,7 @@ What this tree does:
 - Immediately cancels the current Nav2 goal
 - Works even while the robot is actively moving
 - Normal navigation
-- Uses Nav2’s standard *NavigateToPose* action
+- Uses Nav2’s standard *[NavigateToPose](https://docs.nav2.org/behavior_trees/overview/detailed_behavior_tree_walkthrough.html)* action
 
 **Face detected:**
 - Temporarily turns the robot toward the detected person
