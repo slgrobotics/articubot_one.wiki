@@ -4,7 +4,7 @@
 
 To connect the sensor driver to Behavior Trees (BTs), the system uses two components:
 
-- a [perception_adapter](https://github.com/slgrobotics/face_gesture_sensor/blob/main/face_gesture_sensor/perception_adapter.py) node
+- a [perception_adapter](https://github.com/slgrobotics/face_gesture_sensor/blob/main/face_gesture_sensor/perception_adapter.py) node - publishes */bt/face_gesture_detect* topic consumed by custom BT Plugins
 
 - a [slg_bt_plugins](https://github.com/slgrobotics/slg_bt_plugins) package containing custom BT plugins
 
