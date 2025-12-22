@@ -52,6 +52,14 @@ What this tree does:
 
 This design cleanly separates perception, decision-making, and motion control, allowing gesture and face awareness to be added without modifying Nav2 itself.
 
+### Here are some ChatGPT.com thoughts about this example tree.
+
+- BT Tree [explanation](https://chatgpt.com/s/t_69496ccada8c8191bff07625a4c195e0)
+- Why is there a need to use `failure_count="2" success_count="2"` in the Parallel node of that tree? [answer](https://chatgpt.com/s/t_69496d466ed48191ae25e414e485544f)
+- Could you suggest improvements of that code? [answer](https://chatgpt.com/s/t_69496df1df388191a51d161ae0594a99) 
+
+Let me know in *[issues](https://github.com/slgrobotics/slg_bt_plugins/issues)* if you have any suggestions.
+
 ### Useful Links
 - https://www.behaviortree.dev/docs/learn-the-basics/BT_basics - Introduction to BTs
 - https://docs.nav2.org/behavior_trees/index.html - Nav2 Behavior Trees
