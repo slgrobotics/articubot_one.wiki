@@ -2,6 +2,19 @@
 
 This document lists my recent status reports, observations, problems, and fixes. (Updated frequently.)
 
+### 2025-12-21
+
+Working on Nav2 Behavior Trees - trying to have Seggy do something when reacting to Face and Gesture sensor.
+
+Details [here](https://github.com/slgrobotics/slg_bt_plugins). All code checked in and (mostly) works.
+
+**AI helpers:** At the moment I am balancing between three AI options:
+- **ChatGPT.com** - it's been very helpful, very slow and I don't seem to hit their daily limit. Maybe, with my crazy ROS2 questions - they feel like they need to pay me, not charge ;-).
+- **VS Studio Code Copilot** - convenient because of its integration with VS Code, but I hit their monthly limit in about 10 days. For the remaining 20 it gives me good auto-continue help, but don't chat with me. I am tempted to pay $10 monthly for it though, but other AI's are too good of an alternative.
+- Chrome browser "**AI Mode**" is lightning fast and often less hallucinating than ChatGPT.com. It's fun to ask one "why this won't work" and feed it back to another.
+
+It will be interesting if *ChatGPT.com* becomes faster or better on the "Plus" plan - I am on a trial now, will see.
+
 ### 2025-12-07
 
 Added [test worlds](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README.md#test-worlds):
