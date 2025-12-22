@@ -17,22 +17,26 @@ The *perception_adapter* converts the driver’s raw output (*/face_gesture_dete
 
 These topics are consumed by custom BT *Condition* and *Action* plugins.
 
-There are two ways to compile the *slg_bt_plugins* package, depending on [CMakeLists.txt](https://github.com/slgrobotics/slg_bt_plugins/blob/main/CMakeLists.txt) *USE_RCLCPP_SUBSCRIPTIONS* definition:
-- if defined (not recommended), each plugin subscribes to its corresponding topic and react by returning FAILURE, SUCCESS or managing RUNNING state.
-- if not defined (default) a single *FgsTopicToBlackboard* BT node is responsible for pumping data on the *[BT Blackboard](https://www.behaviortree.dev/docs/tutorial-basics/tutorial_02_basic_ports/)*, making the information available to all BT nodes of the tree at runtime.
+This design cleanly separates perception, decision-making, and motion control, allowing gesture and face awareness to be added without modifying Nav2 itself.
 
-**Note:** The *BT Blackboard* is a central *key-value store*, a shared memory space accessible by all nodes in the behavior tree. 
+**Note:** There are two ways to compile the *slg_bt_plugins* package, depending on [CMakeLists.txt](https://github.com/slgrobotics/slg_bt_plugins/blob/main/CMakeLists.txt) *USE_RCLCPP_SUBSCRIPTIONS* definition:
+- if defined (not recommended), each plugin subscribes to its corresponding topic and reacts by returning FAILURE, SUCCESS or managing RUNNING state.
+- if not defined (default) a single *FgsTopicToBlackboard* BT node (a.k.a."*Data Pump*") is responsible for pumping data on the *BT Blackboard*, making the information available to all BT nodes of the tree at runtime. Other BT Nodes use *Input Ports* to get this data.
 
-The "Data Pump" configuration is more architecturally sound, robust and simplifies plugins code. It requires use of "Parallel" pattern in the Behavior Tree [code](https://github.com/slgrobotics/articubot_one/blob/dev/robots/seggy/behavior_trees/face_aware_nav.xml).
+(The *[BT Blackboard](https://www.behaviortree.dev/docs/tutorial-basics/tutorial_02_basic_ports/)* is a central *key-value store*, a shared memory space accessible by all nodes in the behavior tree) 
+
+The "*Data Pump*" configuration is more architecturally sound, robust and simplifies plugins code. It requires use of "Parallel" pattern in the Behavior Tree [code](https://github.com/slgrobotics/articubot_one/blob/dev/robots/seggy/behavior_trees/face_aware_nav.xml).
 
 The "USE_RCLCPP_SUBSCRIPTIONS" configuration is more fragile but works with simple [no-pump trees](https://github.com/slgrobotics/slg_bt_plugins/tree/main/behavior_trees/no_pump). 
 
 ### Example Behavior Tree
 
 The file *[robots/seggy/behavior_trees/face_aware_nav.xml](https://github.com/slgrobotics/articubot_one/blob/dev/robots/seggy/behavior_trees/face_aware_nav.xml)*
-demonstrates how these plugins are used to implement face-aware navigation behavior.
+demonstrates how these plugins are used to implement face-aware navigation behavior. 
 
-What this tree does:
+This tree is WIP (Work-in-Progress) - so there's some work left to do.
+
+What this tree is supposed to do:
 
 **No face detected:**
 - The tree behaves exactly like an unmodified Nav2 behavior tree
@@ -50,7 +54,15 @@ What this tree does:
 - Gestures are recognized by the device only when a face is detected
 - Behavior is identical to stock Nav2 when no gestures or faces are detected
 
-This design cleanly separates perception, decision-making, and motion control, allowing gesture and face awareness to be added without modifying Nav2 itself.
+What it actually does so far:
+
+- The tree behaves exactly like an unmodified Nav2 behavior tree, when given a "Nav Goal"
+- On the way to the goal it weakly reacts to the face, but navigation prevails
+- When robot reaches the goal, it stays there, reacting to a face - turns toward it
+- When face disappears, it returns to the goal (including given orientation). 
+- It doesn't cancel anything when reacting to "STOP" gesture, although the node registers that event.
+
+Here is a short [video](https://youtu.be/aAKnvJkJoJo) of Seggy running this tree.
 
 ### Here are some ChatGPT.com thoughts about this example tree.
 
