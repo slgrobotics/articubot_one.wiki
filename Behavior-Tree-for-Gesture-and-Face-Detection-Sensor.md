@@ -34,35 +34,34 @@ The "USE_RCLCPP_SUBSCRIPTIONS" configuration is more fragile but works with simp
 The file *[robots/seggy/behavior_trees/face_aware_nav.xml](https://github.com/slgrobotics/articubot_one/blob/dev/robots/seggy/behavior_trees/face_aware_nav.xml)*
 demonstrates how these plugins are used to implement face-aware navigation behavior. 
 
-This tree is WIP (Work-in-Progress) - so there's some work left to do.
+What this tree does:
 
-What this tree is supposed to do:
+- **No face detected:**
+> - The tree behaves exactly like an unmodified Nav2 behavior tree
+> - Uses Nav2’s standard *[navigate_to_pose_w_replanning_and_recovery](https://docs.nav2.org/behavior_trees/overview/detailed_behavior_tree_walkthrough.html)* tree
 
-**No face detected:**
-- The tree behaves exactly like an unmodified Nav2 behavior tree
-- Uses Nav2’s standard *[navigate_to_pose_w_replanning_and_recovery](https://docs.nav2.org/behavior_trees/overview/detailed_behavior_tree_walkthrough.html)* tree
+- **Face detected:**
+> - Turns the robot toward the detected person (keeps turning towards face as long as a face is detected)
+> - Navigation resumes when face goes out of view
 
-**STOP gesture:**
-- Immediately cancels the current Nav2 goal. Robot stops until a new goal is set
-- Works even while the robot is actively moving/navigating
+- **STOP gesture:**
+> - Immediately cancels the current Nav2 goal. Robot stops until a new goal is set
+> - Works even while the robot is actively moving/navigating
 
-**Face detected:**
-- Turns the robot toward the detected person (keeps turning towards face as long as a face is detected)
-- Navigation resumes when face goes out of view
+- **When robot reaches the goal:**
+> - it stays there, not reacting to a face
 
 **Note:**
 - Gestures are recognized by the device only when a face is detected
 - Behavior is identical to stock Nav2 when no gestures or faces are detected
 
-What it actually does so far:
+Below is a cropped version of the tree (rendered using Nav2 `bt2img.py --behavior_tree face_aware_nav.xml --image_out  face_aware`).
 
-- The tree behaves exactly like an unmodified Nav2 behavior tree, when given a "Nav Goal"
-- On the way to the goal it weakly reacts to the face, but navigation prevails
-- When robot reaches the goal, it stays there, reacting to a face - turns toward it
-- When face disappears, it returns to the goal (including given orientation). 
-- It doesn't cancel anything when reacting to "STOP" gesture, although the node registers that event.
+The Nav2 default Subtree is cropped out, leaving the Pump and Face-reacting nodes:
 
-Here is a short [video](https://youtu.be/aAKnvJkJoJo) of Seggy running this tree.
+<img width="1515" height="1047" alt="face_aware" src="https://github.com/user-attachments/assets/6cb66948-a30d-4d29-ba16-fbfb2ae38458" />
+
+Watch a short [video](https://youtu.be/aAKnvJkJoJo) of my *[Seggy robot](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy)* running an earlier this tree during debugging.
 
 ### Here are some ChatGPT.com thoughts about this example tree.
 
