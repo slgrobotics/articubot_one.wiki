@@ -57,10 +57,12 @@ In my experience, the 52Pi Expansion Board works very well, negotiates the `usb_
 
 I feed it from a generic 12V 20A power supply on a test bench, or from a 13.5V LiFePo4 battery on [Seggy](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy). 
 
-**Note:** The "*DC 9-24V Power Input*" requires a VERY uncommon male 4.2 x 1.3mm pug (not to be confused with common 5.5 x 2.5/2.1 mm connectors).
+**Note:** 
+- The "*DC 9-24V Power INPUT*" requires a VERY uncommon male 4.2 x 1.3mm pug (not to be confused with common 5.5 x 2.5/2.1 mm connectors).
 I cut a plug from an old power supply, so I don't know its exact specs (likely [3.5x1.35mm](https://www.amazon.com/dp/B081TYG48P)). You can probably just solder wires to the PCB, not hard to do.
 If you find an exact match online, let me know.
 [This one](https://www.amazon.com/dp/B087C34RJ7) seems to fit too somehow.
+- I don't feed the board via the "*USB PD INPUT*". If you have a reliable 30+ Watt PD-capable wall charger, it *might* fit. Feeding it from a *powerbank* on a robot feels sketchy. There’s the obvious capacity limitation, battery monitoring ability and then the less obvious circuitry gremlins, which come with the exciting possibility of sudden power loss and the release of magic gray smoke. Keep your fire extinguishers — and backup SD cards — close at hand.
 
 <img width="737" height="422" alt="Screenshot from 2025-12-24 09-48-40" src="https://github.com/user-attachments/assets/57d085a4-b26d-45ff-83da-02c6b35bc267" />
 
