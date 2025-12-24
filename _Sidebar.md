@@ -7,6 +7,7 @@
       * [WIFi Benchmarking](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/WiFi_Logger_Visualizer.md)
       * [Joystick Setup](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/Joystick.md)
     * Robot's Raspberry Pi
+      * [[Properly feeding your Raspberry Pi-5|Properly-feeding-your-Raspberry-Pi-5]]
       * [Installation](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/README.md)
       * [Persistent USB](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/PersistentUSB.md)
       * [Extra Steps](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/README-Extra.md)
