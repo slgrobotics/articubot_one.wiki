@@ -14,6 +14,7 @@ Details [here](https://github.com/slgrobotics/slg_bt_plugins). All code checked 
 - Chrome browser "**AI Mode**" is lightning fast and often less hallucinating than ChatGPT.com. It's fun to ask one "*why this won't work*" about another's solution and feed its response back.
 
 It will be interesting if *ChatGPT.com* becomes faster or better on the "Plus" plan - I am on a trial now, will see.
+- P.S.: wow, it is fast and feels even smarter. That's what $20/month do to silicon brains. And we all thought it's more electricity... ;-) 
 
 ### 2025-12-07
 
