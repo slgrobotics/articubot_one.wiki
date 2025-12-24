@@ -65,7 +65,7 @@ Watch a short [video](https://youtu.be/aAKnvJkJoJo) of my *[Seggy robot](https:/
 
 ### Here are some ChatGPT.com thoughts about this example tree.
 
-- BT Tree [explanation](https://chatgpt.com/s/t_69496ccada8c8191bff07625a4c195e0)
+- BT Tree [explanation](https://chatgpt.com/s/t_694b6c98e4388191b05db9f826384906)
 - Why is there a need to use `failure_count="2" success_count="2"` in the Parallel node of that tree? [answer](https://chatgpt.com/s/t_69496d466ed48191ae25e414e485544f)
 - Could you suggest improvements of that code? [answer](https://chatgpt.com/s/t_69496df1df388191a51d161ae0594a99) 
 
