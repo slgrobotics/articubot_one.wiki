@@ -67,7 +67,7 @@ Watch a short [video](https://youtu.be/aAKnvJkJoJo) of my *[Seggy robot](https:/
 
 - BT Tree [explanation](https://chatgpt.com/s/t_694b6c98e4388191b05db9f826384906)
 - Why is there a need to use `failure_count="2" success_count="2"` in the Parallel node of that tree? [answer](https://chatgpt.com/s/t_69496d466ed48191ae25e414e485544f)
-- Could you suggest improvements of that code? [answer](https://chatgpt.com/s/t_69496df1df388191a51d161ae0594a99) 
+- Could you suggest improvements of that code? [answer](https://chatgpt.com/s/t_694b6f1c03548191987baefbd50c4723) 
 
 Let me know in *[issues](https://github.com/slgrobotics/slg_bt_plugins/issues)* if you have any suggestions.
 
