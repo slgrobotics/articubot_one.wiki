@@ -2,6 +2,13 @@
 
 This document lists my recent status reports, observations, problems, and fixes. (Updated frequently.)
 
+### 2025-12-25
+
+Merged Dev -> Main and re-created Dev branch from Main:
+- face aware BT for Seggy,
+- EKF filters moved to first cycle in launch files
+- Seggy, Turtle - tested fine. Dragger should work (outdoors), testing pending.
+
 ### 2025-12-21
 
 Working on Nav2 Behavior Trees - trying to have Seggy do something when reacting to Face and Gesture sensor.
