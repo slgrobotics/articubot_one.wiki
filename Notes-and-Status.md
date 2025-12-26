@@ -7,7 +7,7 @@ This document lists my recent status reports, observations, problems, and fixes.
 Merged Dev -> Main and re-created Dev branch from Main:
 - face aware BT for Seggy,
 - EKF filters moved to first cycle in launch files
-- Seggy, Turtle - tested fine. Dragger should work (outdoors), testing pending.
+- Seggy, Turtle - tested fine. Dragger works [outdoors](https://photos.app.goo.gl/eAdKiD7YYnL9Vou6A), with or without GPS signal.
 
 ### 2025-12-21
 
