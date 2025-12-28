@@ -5,7 +5,7 @@ This document lists my recent status reports, observations, problems, and fixes.
 ### 2025-12-25
 
 Merged Dev -> Main and re-created Dev branch from Main:
-- face aware BT for Seggy,
+- face aware [Behavior Tree](https://github.com/slgrobotics/articubot_one/wiki/Behavior-Tree-for-Gesture-and-Face-Detection-Sensor) for Seggy,
 - EKF filters moved to first cycle in launch files
 - Seggy, Turtle - tested fine. Dragger works [outdoors](https://photos.app.goo.gl/eAdKiD7YYnL9Vou6A), with or without GPS signal.
 
