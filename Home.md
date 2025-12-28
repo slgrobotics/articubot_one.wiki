@@ -59,12 +59,11 @@ This software is not ready for production use. It has neither been developed nor
 
 ## How to use this repository
 
-**Note:** you don't need to download or build anything from this repository, just browse the [Docs](https://github.com/slgrobotics/robots_bringup/tree/main/Docs) folder.
-Actual robots' code is [here](https://github.com/slgrobotics/articubot_one).
+You are looking at the Wiki of this repository. Actual robots' code is [here](https://github.com/slgrobotics/articubot_one).
 
 Here are the likely scenarios for your work.
 
-### 1. Just set up a "Clean Machine" to work with ROS2 Jazzy
+### 1. Just set up a "*Clean Machine*" to work with ROS2 Jazzy
 
 - Desktop workstation: see [Docs/ROS-Jazzy](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/ROS-Jazzy) (no robot hardware required).
 
