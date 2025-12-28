@@ -17,8 +17,8 @@
       * [NVM-SSD](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/NVM-SSD.md)
       * [Overclocking RPi 4](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Create1/README.md#optional-overclocking-raspberry-pi-4-to-2-ghz)
   * My Robots
-    * [Seggy](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy)
-    * [Dragger](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Dragger)
+    * [Seggy](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy) (indoors)
+    * [Dragger](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Dragger) (outdoors, GPS)
     * [Turtle (Create 1)](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Create1)
     * [Plucky (retired)](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Plucky)
   * Make Your Own Robot
