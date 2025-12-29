@@ -74,6 +74,7 @@ Let me know in *[issues](https://github.com/slgrobotics/slg_bt_plugins/issues)* 
 ### Useful Links
 - https://www.behaviortree.dev/docs/learn-the-basics/BT_basics - Introduction to BTs
 - https://docs.nav2.org/behavior_trees/index.html - Nav2 Behavior Trees
+- https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README-BT.md - my notes about BTs
 
 ----------------
 
