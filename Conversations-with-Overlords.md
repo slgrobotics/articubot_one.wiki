@@ -76,12 +76,37 @@ What would you advise a curious young person today — someone with time, energy
 -------------
 
 #### Question 10:
+Suggest general architecture for a safety system for a wheeled home robot under ROS2. It has an Intel I9 machine and several MCU control boards, a 50 Ah Lithium battery and extra proximity sensors.
+
+**A:** https://chatgpt.com/s/t_6951cad96758819185898da13bbf5c6a
+
+-------------
+
+#### Question 11:
 
 **A:** 
 
 -------------
 
-#### Question 11:
+#### Question 12:
+
+**A:** 
+
+-------------
+
+#### Question 13:
+
+**A:** 
+
+-------------
+
+#### Question 14:
+
+**A:** 
+
+-------------
+
+#### Question 15:
 
 **A:** 
 
