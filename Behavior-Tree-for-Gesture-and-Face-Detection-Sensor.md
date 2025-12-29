@@ -2,7 +2,7 @@
 
 ## Behavior Tree for Gesture and Face Detection Sensor
 
-To connect the sensor driver to ROS2/Nav2 *Behavior Trees* (BTs), the system uses two components:
+To connect the sensor [driver](https://github.com/slgrobotics/face_gesture_sensor) to ROS2/Nav2 *Behavior Trees* (BTs), the system uses two components:
 
 - a [perception_adapter](https://github.com/slgrobotics/face_gesture_sensor/blob/main/face_gesture_sensor/perception_adapter.py) node - publishes */bt/face_gesture_detect* topic consumed by custom BT Plugins
 
