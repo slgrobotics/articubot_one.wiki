@@ -79,10 +79,10 @@ What would you advise a curious young person today — someone with time, energy
 Suggest general architecture for a safety system for a wheeled home robot under ROS2. It has an Intel I9 machine and several MCU control boards, a 50 Ah Lithium battery and extra proximity sensors.
 
 **A:**
-- https://chatgpt.com/s/t_6951cad96758819185898da13bbf5c6a
-- https://chatgpt.com/s/t_6951cdc7887881918ff94ca9395762ad
-- https://chatgpt.com/s/t_6951ce4c9a4c81919aa361bc0877159c
-- https://chatgpt.com/s/m_6951cec8831881918a6751df91979487
+- https://chatgpt.com/s/t_6951cad96758819185898da13bbf5c6a - general plan
+- https://chatgpt.com/s/t_6951cdc7887881918ff94ca9395762ad - RoboClaw-specific safety architecture
+- https://chatgpt.com/s/t_6951ce4c9a4c81919aa361bc0877159c - reference (template) safety state machine
+- https://chatgpt.com/s/m_6951cec8831881918a6751df91979487 - absolute furniture protection design
 
 -------------
 
@@ -113,4 +113,8 @@ Suggest general architecture for a safety system for a wheeled home robot under 
 #### Question 15:
 
 **A:** 
+
+----------------
+
+**Back to** [Home](https://github.com/slgrobotics/articubot_one/wiki)
 
