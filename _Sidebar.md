@@ -27,6 +27,7 @@
     * IMUs
       * [BNO085](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/BNO085%20IMU.md)
       * [BNO055](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/BNO055%20IMU.md)
+      * [ICM20948](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/ICM20948%20IMU.md)
       * [MPU9250](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/MPU9250.md)
     * LIDARs
       * [LD14 / STL-19P](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/LD14.md)
