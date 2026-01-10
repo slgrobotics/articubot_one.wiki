@@ -87,8 +87,14 @@ Suggest general architecture for a safety system for a wheeled home robot under 
 -------------
 
 #### Question 11:
-
-**A:** 
+Help me understand and visualize the following transformations from MPU9250 driver:
+```
+cfg.transformationMatrix = np.array([[0.0,1.0,0.0],[1.0,0.0,0.0],[0.0,0.0,-1.0]]).astype(np.int16)
+cfg.acc_t_matrix_ned = np.array([[0.0,-1.0,0.0],[-1.0,0.0,0.0],[0.0,0.0,1.0]])
+cfg.gyro_t_matrix_ned = np.array([[0.0,1.0,0.0],[1.0,0.0,0.0],[0.0,0.0,-1.0]])
+cfg.mag_t_matrix_ned = np.array([[0.0,-1.0,0.0],[1.0,0.0,0.0],[0.0,0.0,1.0]])
+```
+**A:** https://chatgpt.com/s/t_696288744fb081919dcfc65153c7b505
 
 -------------
 
