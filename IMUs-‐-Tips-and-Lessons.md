@@ -52,19 +52,21 @@ In the first case you have to run additional node (usually Madgwick filter from 
 In ROS 2, IMU data is standardized through the [sensor_msgs/msg/Imu](https://docs.ros2.org/foxy/api/sensor_msgs/msg/Imu.html) message type.
 
 The conventions are set in [REP 103](https://www.ros.org/reps/rep-0103.html):
-- Linear Acceleration: Measured in meters per second squared m/s^2.
-- Angular Velocity: Measured in radians per second rad/s.
-- Orientation: Represented as a Quaternion (x,y,z,w). This is a unitless representation
-- Magnetic Field must be in *tesla* (T). Caution: some drivers report *microTesla*
+- Linear Acceleration: Measured in *meters per second squared* m/s^2.
+- Angular Velocity: Measured in *radians per second* rad/s.
+- Orientation: Represented as a *Quaternion (x,y,z,w)*. This is a unitless representation.
+- Magnetic Field must be in *tesla* (T). Caution: some drivers report *microTesla*.
 
-**Tip:** to find Earth magnetic field strength in your area use [this link](https://www.ngdc.noaa.gov/geomag/calculators/magcalc.shtml?#igrfwmm)
+**Tips:**
+- to find Earth magnetic field strength in your area use [this link](https://www.ngdc.noaa.gov/geomag/calculators/magcalc.shtml?#igrfwmm)
+- to convert Quaternion to Euler (roll, pitch, yaw) use [this calculator](https://www.andre-gaschler.com/rotationconverter/)
 
 Important Conventions Coordinate System:
 - ROS 2 uses a Right-Handed System. For IMUs, the standard is usually X-forward, Y-left, and Z-up.
 - Map reference frame is ENU (+X=East, +Y=North, +Z=Up)
 - RViz normally shows frames in X=Red, Y=Green, Z=Blue)
 
-Covariance: The message includes _covariance arrays for each data type, which are measured in the square of the base units (e.g., (m/s^{2})^{2}\) for acceleration).
+Covariance: The message includes *covariance* arrays for each data type, which are measured in the square of the base units (e.g., (m/s^2)^2 for acceleration). A "-1" in the array means "*covariance (precision) unknown*". Small numbers (e.g. 0.1) means good precision. All zeroes are usually a bad sign.
 
 Gravity: By convention, an IMU at rest on a flat surface should report a positive acceleration of approximately +9.81 m/s^2 on the Z-axis.
 
