@@ -25,6 +25,7 @@
     * [How To](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/MakeYourOwn)
   * Sensors
     * IMUs
+      * [[Tips and Lessons|IMUs-‐-Tips-and-Lessons]]
       * [BNO085](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/BNO085%20IMU.md)
       * [BNO055](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/BNO055%20IMU.md)
       * [ICM20948](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/ICM20948%20IMU.md)
