@@ -2,6 +2,12 @@
 
 This document lists my recent status reports, observations, problems, and fixes. (Updated frequently.)
 
+### 2026-02-04
+I’m still working on several IMU sensors, trying to get all of them to deliver reliable data.
+IMUs are a fascinating area, but much of the available information is confusing, and many ROS 2 drivers are buggy.
+
+I’m about a week away from finishing this rabbit hole and will update the code and publish my findings soon.
+
 ### 2025-12-25
 
 Merged Dev -> Main and re-created Dev branch from Main:
