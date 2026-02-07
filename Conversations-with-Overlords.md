@@ -111,8 +111,9 @@ Create a very short article researching current state of affairs and highlightin
 -------------
 
 #### Question 13:
+what is the difference between the LLMs and World Models in robotics? do a research and explain in one-page format
 
-**A:** 
+**A:** https://chatgpt.com/s/t_698684e032ac81918397f8395bb401c2
 
 -------------
 
