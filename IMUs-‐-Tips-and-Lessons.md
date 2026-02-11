@@ -15,7 +15,7 @@ The data published by a ROS 2 *IMU driver node* is essential for sensor fusion w
 Below are some “Lessons Learned” while troubleshooting and debugging various ROS 2 IMU drivers.
 
 To see setup instructions, follow the links:
-- [BNO085](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/BNO085%20IMU.md) - recommended, has DMP, normally does need calibration.
+- [BNO085](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/BNO085%20IMU.md) - recommended, has DMP, normally does not need calibration.
 - [BNO055](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/BNO055%20IMU.md) - driver needs work, skips some data.
 - [ICM20948](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/ICM20948%20IMU.md) - Adafruit boards work fine when calibrated, generic ones may have issues.
 - [MPU9250](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/MPU9250.md) - works fine when calibrated.
