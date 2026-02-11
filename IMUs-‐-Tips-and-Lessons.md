@@ -15,10 +15,10 @@ The data published by a ROS 2 *IMU driver node* is essential for sensor fusion w
 Below are some “Lessons Learned” while troubleshooting and debugging various ROS 2 IMU drivers.
 
 To see setup instructions, follow the links:
-- [BNO085](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/BNO085%20IMU.md)
-- [BNO055](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/BNO055%20IMU.md)
-- [ICM20948](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/ICM20948%20IMU.md)
-- [MPU9250](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/MPU9250.md)
+- [BNO085](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/BNO085%20IMU.md) - recommended, has DMP, normally does need calibration.
+- [BNO055](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/BNO055%20IMU.md) - driver needs work, skips some data.
+- [ICM20948](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/ICM20948%20IMU.md) - Adafruit boards work fine when calibrated, generic ones may have issues.
+- [MPU9250](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/MPU9250.md) - works fine when calibrated.
 
 ## IMUs with and without DMP
 
@@ -55,7 +55,7 @@ The conventions are set in [REP 103](https://www.ros.org/reps/rep-0103.html):
 - Linear Acceleration: Measured in *meters per second squared* m/s^2.
 - Angular Velocity: Measured in *radians per second* rad/s.
 - Orientation: Represented as a *Quaternion (x,y,z,w)*. This is a unitless representation.
-- Magnetic Field must be in *tesla* (T). Caution: some drivers report *microTesla*.
+- Magnetic Field must be in *tesla* (T). Caution: some drivers report *microTesla* (µT).
 
 **Tips:**
 - to find Earth magnetic field strength in your area use [this link](https://www.ngdc.noaa.gov/geomag/calculators/magcalc.shtml?#igrfwmm)
@@ -70,8 +70,84 @@ Covariance: The message includes *covariance* arrays for each data type, which a
 
 Gravity: By convention, an IMU at rest on a flat surface should report a positive acceleration of approximately +9.81 m/s^2 on the Z-axis.
 
+## Calibration
 
+Calibration is the process of calculating *biases* (also called offsets) for all measured values.
+These biases are then used during operation to compensate for the device’s inherent deviations—they are subtracted
+from measurements to produce corrected values.
 
+There is not much involved in calibrating the accelerometer and gyroscope: an average computed over about 10 seconds
+while the device is resting in a level position becomes the bias. Most ROS2 drivers perform this automatically at startup.
+
+Magnetometer bias is calculated by moving the device through as many orientations as possible, attempting to cover the full sphere.
+An ellipsoid fit algorithm is then applied to the collected samples, producing a *bias* (essentially the ellipsoid center)
+and a *transform* (a 3×3 matrix that maps the ellipsoid to a sphere). For most practical purposes, the bias alone is sufficient,
+and the transform is usually very close to the identity matrix. Some ROS 2 drivers accept only the `magnetometer_bias` parameter
+and ignore the transform entirely.
+
+For ROS2 drivers that do not take advantage of the DMP, magnetometer calibration is not optional.
+Look for instructions and scripts (usually something like `tests/calibrate_mag.py`) in the driver’s repository.
+Drivers that rely on a DMP (e.g., [BNO085](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/BNO085%20IMU.md))
+typically output reasonably accurate values thanks to the DMP’s ability to self-calibrate.
+
+## Data validation.
+
+It is not difficult to validate data coming from the IMU. Run the ROS 2 node and either monitor the values in RQT
+or use the `ros2 topic echo` command.
+
+**Note:**
+- In ROS2, the magnetic field is normally reported in Tesla. For example, 1.20000e-05 corresponds to 12 µT, and 3.10000e-06 corresponds to 3.1 µT.
+- Earth field in the US typically has negative z (points down into Earth)
+- See [this link](https://www.ngdc.noaa.gov/geomag/calculators/magcalc.shtml?#igrfwmm) - magnetic field by location (µT - microTesla, NED frame)
+
+Here is a simple cheat sheet. Print it and fill in the table:
+```
+ Accelerometer raw values (ax, ay, az in /imu/data.linear_acceleration)
+ - Flat on the floor        → ax and ay near zero, az is positive (~9.8)
+ - Tilt nose down (forward) → ax turns negative, az decreases (with all tilts)
+ - Tilt left side down      → ay turns negative
+
+ ros2 topic echo /imu/data | grep -A 3 "angular_velocity:"|grep "  x:"|grep -v "0.0"
+
+ Gyroscope raw values (gx, gy, gz in /imu/data.angular_velocity)
+ - Tilt nose down (robot pitching forward)  → gy goes positive
+ - Roll left (left side going down)         → gx goes negative
+ - Turn left (CCW, viewed from above)       → gz goes positive
+
+ Mag:
+   Rotate the robot in place.
+   The published values should roughly conform to the following matrix:
+
+      ENU    |    x    |    y    |    z    |
+    ----------------------------------------   When robot rotates in place:
+      North  |   +20   |     0   |   -40   |     N -> S  x changes from + to - (y stays around 0)
+      East   |     0   |   +20   |   -40   |     E -> W  y changes from + to - (x stays around 0)
+      South  |   -20   |     0   |   -40   |     z axis is Up; 
+      West   |     0   |   -20   |   -40   |     z shouldn't change much
+    ----------------------------------------
+    values are in microTesla (µT), Earth's field is about 25 to 65 µT depending on location
+
+           |   x     |   y     |   z     |
+  ----------------------------------------
+    North  |         |         |         |
+    East   |         |         |         |
+    South  |         |         |         |
+    West   |         |         |         |
+  ----------------------------------------
+```
+
+## To *Raw* or to *Madgwick* — that is the question
+
+An IMU driver can run in *raw* mode (delivering only *accel/gyro/mag* values, typically converted to *SI* units and bias-compensated), or it can compute the orientation quaternion and publish it as well.
+
+In the first case, you need to run an additional *Madgwick filter* node to estimate orientation.
+
+Refer to the following launch files to see how this is done:
+- [MPU9250](https://github.com/slgrobotics/mpu9250/tree/main/launch)
+- [ICM-20948](https://github.com/slgrobotics/ros2_icm20948/tree/master/launch)
+- [Turtle](https://github.com/slgrobotics/articubot_one/blob/dev/robots/turtle/launch/turtle.sensors.launch.py)
+
+---------
 **This is work in progress, to be continued soon**
 
 ----------------
