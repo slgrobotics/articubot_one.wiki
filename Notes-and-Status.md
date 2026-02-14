@@ -2,6 +2,11 @@
 
 This document lists my recent status reports, observations, problems, and fixes. (Updated frequently.)
 
+<img width="256" height="384" alt="Sergei-ROS2-mad-scientist" src="https://github.com/user-attachments/assets/cdb05202-3060-4f21-9394-05a0dc8f1bcf" />
+
+### 2026-02-14
+I finished working on [BNO055 driver](https://github.com/slgrobotics/bno055) optimizations, all checked in, submitted a [PR](https://github.com/flynneva/bno055/pull/83) to upstream.
+
 ### 2026-02-04
 I’m still working on several IMU sensors, trying to get all of them to deliver reliable data.
 IMUs are a fascinating area, but much of the available information is confusing, and many ROS 2 drivers are buggy.
