@@ -4,6 +4,11 @@ This document lists my recent status reports, observations, problems, and fixes.
 
 <img width="256" height="384" alt="Sergei-ROS2-mad-scientist" src="https://github.com/user-attachments/assets/cdb05202-3060-4f21-9394-05a0dc8f1bcf" />
 
+### 2026-02-17
+I finished working on [BNO08x driver](https://github.com/slgrobotics/bno08x_ros2_driver) optimizations, all checked in, submitted a [PR](https://github.com/bnbhat/bno08x_ros2_driver/pull/19) to upstream.
+
+This is the last of the four IMU drivers, more info [here](https://github.com/slgrobotics/articubot_one/wiki/IMUs-%E2%80%90-Tips-and-Lessons).
+
 ### 2026-02-14
 I finished working on [BNO055 driver](https://github.com/slgrobotics/bno055) optimizations, all checked in, submitted a [PR](https://github.com/flynneva/bno055/pull/83) to upstream.
 
