@@ -108,7 +108,9 @@ Create a very short article researching current state of affairs and highlightin
 
 **A:** https://chatgpt.com/s/t_698523adff548191a02cdf502a1c82bb
 
-Additional info: https://groups.google.com/g/hbrobotics/c/YUYh8CGLz7E/m/5ptMa9naAgAJ  (12V power and Mac Mini specs)
+Additional info: https://groups.google.com/g/hbrobotics/c/YUYh8CGLz7E/m/5ptMa9naAgAJ  (direct 12V power conversion and Mac Mini specs)
+
+Pure sine wave power inverters: https://www.amazon.com/s?k=12v+pure+sine+wave+inverter+200w
 
 -------------
 
