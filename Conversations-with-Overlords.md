@@ -117,7 +117,9 @@ Pure sine wave power inverters: https://www.amazon.com/s?k=12v+pure+sine+wave+in
 #### Question 13:
 what is the difference between the LLMs and World Models in robotics? do a research and explain in one-page format
 
-**A:** https://chatgpt.com/s/t_698684e032ac81918397f8395bb401c2
+**A:**
+- https://chatgpt.com/s/t_698684e032ac81918397f8395bb401c2
+- https://chatgpt.com/s/t_6995f9bc680c8191b1e37d049c11335f  - cause-and-effect focus
 
 -------------
 
