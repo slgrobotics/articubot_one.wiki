@@ -108,6 +108,8 @@ Create a very short article researching current state of affairs and highlightin
 
 **A:** https://chatgpt.com/s/t_698523adff548191a02cdf502a1c82bb
 
+Additional info: https://groups.google.com/g/hbrobotics/c/YUYh8CGLz7E/m/5ptMa9naAgAJ  (12V power and Mac Mini specs)
+
 -------------
 
 #### Question 13:
