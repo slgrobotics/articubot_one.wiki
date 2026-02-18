@@ -155,6 +155,29 @@ Refer to the following launch files to see how this is done:
 
 BNO085 driver does not allow "raw" mode, it always uses DMP.
 
+## EKF filter configuration
+
+IMU data is typically fused with wheel odometry and GPS data using an EKF filter.
+An example configuration is available [here](https://github.com/slgrobotics/articubot_one/blob/dev/robots/seggy/config/ekf_odom_params.yaml).
+
+You can select which components of the `/imu/data` message contribute to the filter outputs (`/odometry/local`, `/odometry/global`) by configuring the corresponding EKF input masks.
+
+The following parameter determines how the filter interprets the linear acceleration reported by the IMU:
+```
+imu0_remove_gravitational_acceleration: true | false
+```
+- `true` — The filter assumes the IMU publishes raw accelerometer data that *includes gravity* and subtracts the gravity component internally.
+- `false` — The filter assumes the IMU driver already provides gravity-compensated (linear) acceleration, so no additional correction is applied.
+
+Ensure this parameter matches the behavior of your IMU driver; otherwise, velocity and position estimates may drift due to incorrect acceleration interpretation.
+
+Here is a quick field test:
+- Place the robot flat and stationary:
+- If accelerometer Z reads about +9.81 m/s², gravity is included → set `true`
+- If it reads about 0 m/s², gravity is already removed → set `false`
+
+Review [this guide](https://chatgpt.com/s/t_699543b44bb481918bc5b7e780fec695) for detailed explanation.
+
 ## Final words
 
 An IMU can be a no-worry, almost invisible component—or a major source of problems—depending on your choice of device, ROS 2 driver, operating mode, parameter tuning, and the effort invested in calibration and data validation.
