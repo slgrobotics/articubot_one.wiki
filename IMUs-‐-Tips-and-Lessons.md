@@ -153,8 +153,15 @@ Refer to the following launch files to see how this is done:
 - [BNO055](https://github.com/slgrobotics/bno055/blob/main/launch/bno055_raw.launch.py) (note the `'operation_mode': 0x07`)
 - [Turtle](https://github.com/slgrobotics/articubot_one/blob/dev/robots/turtle/launch/turtle.sensors.launch.py) (used for experiments with all IMUs above)
 
----------
-**This is work in progress, to be continued soon**
+BNO085 driver does not allow "raw" mode, it always uses DMP.
+
+## Final words
+
+An IMU can be a no-worry, almost invisible component—or a major source of problems—depending on your choice of device, ROS 2 driver, operating mode, parameter tuning, and the effort invested in calibration and data validation.
+
+The data it publishes directly affects mapping (SLAM Toolbox, AMCL) and navigation (Nav2), making its correct configuration especially important.
+
+Hopefully, the information provided here will help you make the right decisions.
 
 ----------------
 
