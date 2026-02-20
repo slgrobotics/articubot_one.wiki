@@ -124,12 +124,31 @@ what is the difference between the LLMs and World Models in robotics? do a resea
 -------------
 
 #### Question 14:
+I am considering OpenClaw for my robot. I read about its "agentic" nature and its ability to create and execute workflows. It could be applied to robots as a “interpretive and creative” layer on top of ROS 2. Please elaborate.
+
+**A:** https://chatgpt.com/s/t_6997d05de674819191522731903aafcd
+
+-------------
+
+#### Question 15:
 
 **A:** 
 
 -------------
 
-#### Question 15:
+#### Question 16:
+
+**A:** 
+
+-------------
+
+#### Question 17:
+
+**A:** 
+
+-------------
+
+#### Question 18:
 
 **A:** 
 
