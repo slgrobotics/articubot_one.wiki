@@ -151,9 +151,9 @@ sudo docker run -it --rm --gpus all --network robot_net --ip 172.20.1.50 --name 
 **Note:** When the process started by the "start command" exits - the container terminates.
 For example, if it is bash - a *Ctrl/D* will kill the container. 
 
-## Validating access to GPU
+### Validating access to GPU
 
-# Test access to GPU for the base image (no need to build a container):
+Test access to GPU for the base image (no need to build a container):
 ```
 sudo docker run --rm --gpus all  nvidia/cuda:13.1.1-base-ubuntu24.04  nvidia-smi
 ```
@@ -178,7 +178,7 @@ Fri Feb 20 20:20:44 2026
 |=======================================================================================|
 ```
 
-## Useful commands
+### Useful commands
 To see running containers:
 ```
 sudo docker ps -a
@@ -187,7 +187,9 @@ To peek into a running container (brings up shell prompt):
 ```
 sudo docker exec -it claw bash
 ```
-
-
-
-
+Cleanup:
+```
+sudo docker stop $(sudo docker ps -q)
+sudo docker rm $(sudo docker ps -aq)
+sudo docker system prune -a --volumes
+```
