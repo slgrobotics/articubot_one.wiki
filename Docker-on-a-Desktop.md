@@ -6,7 +6,7 @@ The goal is to create a reasonably isolated container with full GPU access for r
 Initially, I planned to run [OpenClaw](https://openclaw.ai), but [NanoBot](https://github.com/HKUDS/nanobot) is also an option.
 
 **Note:**
-- for pre-made OpenClaw Docker images see *coolLabs* repository: https://github.com/coollabsio/openclaw
+- for pre-made OpenClaw Docker images see "[Useful Links](https://github.com/slgrobotics/articubot_one/wiki/Docker-on-a-Desktop#useful-links)" section below.
 - I’ll use the name “claw” for the container and related examples below — adjust as needed for your project.
 You can see private LAN addresses here - yours can be different.
 
@@ -122,13 +122,13 @@ This prevents the container from reaching any external IP addresses while still 
 
 #### Macvlan: The "Ghost Device" Method
 
-Instead of being "behind" your PC's IP, the container sits "beside" it on the wire. It gets an IP directly from your router (e.g., 172.20.1.50).
+Instead of being "behind" your PC's IP, the container sits "beside" it on the wire. It gets an IP traffic directly from your router and has a static address (e.g., 172.20.1.50).
 
 Create the Macvlan network in Docker
 ```
 # determine the name of host's network interface:
 ip route get 172.20.1.1
-172.20.1.1 dev eno1 src 172.20.1.130 uid 1000    # "eno1" is our parent on host
+172.20.1.1 dev eno1 src 172.20.1.120 uid 1000    # "eno1" is our parent on host
 # create docker network:
 sudo docker network create -d macvlan --subnet=172.20.1.0/24 --gateway=172.20.1.1 -o parent=eno1 robot_net
 ```
@@ -139,7 +139,7 @@ sudo docker run -it --rm --gpus all --network robot_net --ip 172.20.1.50 --name 
 Now the docker instance can ping anything, except host, and the host cannot ping docker IP addr - *this is by design!*
 
 For security reasons, the Linux kernel isolates *macvlan* interfaces from their parent host interface.
-Even though they are on the same "physical wire", the host (172.20.1.130) and the container (172.20.1.50) are forbidden from talking to each other directly.
+Even though they are on the same "physical wire", the host (172.20.1.120) and the container (172.20.1.50) are forbidden from talking to each other directly.
 
 #### Port mapping [TODO]
 Example:
@@ -221,6 +221,7 @@ sudo docker system prune -a --volumes
 
 - https://www.hostinger.com/uk/tutorials/how-to-set-up-openclaw - How to set up OpenClaw on a private server
 - https://docs.openclaw.ai/install/docker - official Docker build guide
+- https://github.com/coollabsio/openclaw - *coolLabs* repository
 - https://hub.docker.com/r/alpine/openclaw - Docker image by [Alpine](https://hub.docker.com/u/alpine)
 - https://github.com/openclaw/openclaw/blob/main/Dockerfile - official Dockerfile
 
