@@ -5,7 +5,9 @@ Here are my notes on setting up a Docker container on an Intel (AMD64) machine w
 The goal is to create a reasonably isolated container with full GPU access for running AI workloads.
 Initially, I planned to run [OpenClaw](https://openclaw.ai), but [NanoBot](https://github.com/HKUDS/nanobot) is also an option.
 
-I’ll use the name “claw” for the container and related examples below — adjust as needed for your project.
+**Note:**
+- for pre-made OpenClaw Docker images see *coolLabs* repository: https://github.com/coollabsio/openclaw
+- I’ll use the name “claw” for the container and related examples below — adjust as needed for your project.
 You can see private LAN addresses here - yours can be different.
 
 ### The machine
@@ -59,7 +61,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # Install system dependencies and useful components
 RUN apt-get update && apt-get install -y \
     net-tools avahi-daemon inetutils-ping \
-    curl git sudo python3 make g++
+    ca-certificates curl git sudo python3 make g++
 
 # 1. Create the user 'claw'
 # 2. Assign /bin/bash as the shell
@@ -72,7 +74,7 @@ RUN useradd -m -s /bin/bash claw && \
 # ------------ Application Software --------------------------------
 # Install NodeJS
 RUN curl -fsSL https://deb.nodesource.com/setup_22.x | sudo bash -
-RUN apt-get install -y nodejs 
+RUN apt-get install -y nodejs
 
 # Verify NodeJS installation
 RUN node --version && npm --version
@@ -88,6 +90,16 @@ WORKDIR /home/claw
 # Bring up shell prompt, but also can start anything in a non-interactive container
 # Standard command (can be overridden by OpenClaw's specific start command)
 CMD ["/bin/bash"]
+
+# ------------ Application Startup --------------------------------
+# Expose the port the application runs on
+ENV PORT=8080
+EXPOSE 8080
+
+# Command to run the application
+#CMD ["npm", "start"]
+#ENTRYPOINT ["/app/scripts/entrypoint.sh"]
+# -----------------------------------------------------------------
 ```
 3. Build image:
 ```
@@ -128,6 +140,18 @@ Now the docker instance can ping anything, except host, and the host cannot ping
 
 For security reasons, the Linux kernel isolates *macvlan* interfaces from their parent host interface.
 Even though they are on the same "physical wire", the host (172.20.1.130) and the container (172.20.1.50) are forbidden from talking to each other directly.
+
+#### Port mapping [TODO]
+Example:
+```
+# Maps host port 8080 to container port 3000
+sudo docker run -it --rm -p 127.0.0.1:8080:3000 --name claw -h claw claw
+```
+Access from host: open http://localhost:8080
+From other computers - blocked
+
+#### Total isolation
+Use `sudo docker run --network none -it ...`
 
 ### Running a container
 
@@ -193,3 +217,15 @@ sudo docker stop $(sudo docker ps -q)
 sudo docker rm $(sudo docker ps -aq)
 sudo docker system prune -a --volumes
 ```
+### Useful Links
+
+- https://www.hostinger.com/uk/tutorials/how-to-set-up-openclaw - How to set up OpenClaw on a private server
+- https://docs.openclaw.ai/install/docker - official Docker build guide
+- https://hub.docker.com/r/alpine/openclaw - Docker image by [Alpine](https://hub.docker.com/u/alpine)
+- https://github.com/openclaw/openclaw/blob/main/Dockerfile - official Dockerfile
+
+----------------
+
+**Back to** [Home](https://github.com/slgrobotics/articubot_one/wiki)
+
+
