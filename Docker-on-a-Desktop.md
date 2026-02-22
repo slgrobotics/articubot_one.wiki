@@ -29,7 +29,7 @@ It is running Ubuntu 24.04 Desktop with the usual development tools installed.
 
 ### The installation process
 
-1. Install Docker
+**1. Install Docker**
 
 Follow this [guide](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository).
 
@@ -40,7 +40,7 @@ sudo usermod -aG docker $USER
 ```
 At this point it is better to log out or reboot, or you will have to use *sudo* for all docker commands.
 
-2. Create *Dockerfile*
+**2. Create _Dockerfile_**
 
 This file defines how the container image is built — including the base OS image, installed software, configuration, and startup processes.
 It is a repeatable process: you can edit the Dockerfile, run the build command, and the image will be rebuilt.
@@ -108,7 +108,11 @@ EXPOSE 8080
 #ENTRYPOINT ["/app/scripts/entrypoint.sh"]
 # -----------------------------------------------------------------
 ```
-3. Build image:
+**Note:** (thanks, Marco Walther!)
+- In Docker, every RUN, COPY, and ADD instruction creates a new layer. Because Docker uses a Union File System, these layers are additive and read-only. My Dockerfile currently deviates from best practices, as it does not combine installation commands into a single RUN instruction.
+- Additionally, the *claw* user should be restricted; it should only have the permissions necessary for its specific task and should not be able to escalate to root.
+
+**3. Build the image:**
 ```
 docker build -t claw .
 ```
