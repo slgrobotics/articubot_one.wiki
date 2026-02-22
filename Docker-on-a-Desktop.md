@@ -33,6 +33,13 @@ It is running Ubuntu 24.04 Desktop with the usual development tools installed.
 
 Follow this [guide](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository).
 
+**Note:** docker commands should run under *sudo*, unless you do the following:
+```
+sudo groupadd docker
+sudo usermod -aG docker $USER
+```
+At this point it is better to log out or reboot, or you will have to use *sudo* for all docker commands.
+
 2. Create *Dockerfile*
 
 This file defines how the container image is built — including the base OS image, installed software, configuration, and startup processes.
@@ -103,7 +110,7 @@ EXPOSE 8080
 ```
 3. Build image:
 ```
-sudo docker build -t claw .
+docker build -t claw .
 ```
 ### Networks and isolation
 
@@ -114,7 +121,7 @@ There are several ways to isolate the container - i.e. to restrict network acces
 #### The "Network Bubble"
 If you want to allow OpenClaw to talk to your robot but not the open internet, you can create a custom internal network (on the host):
 ```
-sudo docker network create --internal robot-net
+docker network create --internal robot-net
 ```
 Add `--network robot-net` to your docker run command.
 
@@ -130,11 +137,11 @@ Create the Macvlan network in Docker
 ip route get 172.20.1.1
 172.20.1.1 dev eno1 src 172.20.1.120 uid 1000    # "eno1" is our parent on host
 # create docker network:
-sudo docker network create -d macvlan --subnet=172.20.1.0/24 --gateway=172.20.1.1 -o parent=eno1 robot_net
+docker network create -d macvlan --subnet=172.20.1.0/24 --gateway=172.20.1.1 -o parent=eno1 robot_net
 ```
 When running the container on this network:
 ```
-sudo docker run -it --rm --gpus all --network robot_net --ip 172.20.1.50 --name claw -h claw claw
+docker run -it --rm --gpus all --network robot_net --ip 172.20.1.50 --name claw -h claw claw
 ```
 Now the docker instance can ping anything, except host, and the host cannot ping docker IP addr - *this is by design!*
 
@@ -145,13 +152,13 @@ Even though they are on the same "physical wire", the host (172.20.1.120) and th
 Example:
 ```
 # Maps host port 8080 to container port 3000
-sudo docker run -it --rm -p 127.0.0.1:8080:3000 --name claw -h claw claw
+docker run -it --rm -p 127.0.0.1:8080:3000 --name claw -h claw claw
 ```
 Access from host: open http://localhost:8080
 From other computers - blocked
 
 #### Total isolation
-Use `sudo docker run --network none -it ...`
+Use `docker run --network none -it ...`
 
 ### Running a container
 
@@ -161,16 +168,16 @@ You can set container name, its OS hostname and the level of isolation on your n
 Here are some commands:
 ```
 # has only 172.21.0.* interface, (docker network), but sees host's LAN 172.20.1.* (can ping both ways):
-sudo docker run -it --rm --gpus all --name claw -h claw --user claw claw
+docker run -it --rm --gpus all --name claw -h claw --user claw claw
 
 # isolated, on 172.22.0.* network (see "Network Bubble" above):
-sudo docker run -it --rm --gpus all --name claw -h claw --user claw --network robot-net claw
+docker run -it --rm --gpus all --name claw -h claw --user claw --network robot-net claw
 
 # sees host LAN, 172.22.0.* and 172.21.0.* - pretty open:
-sudo docker run -it --rm --gpus all --name claw -h claw --user claw --network host claw
+docker run -it --rm --gpus all --name claw -h claw --user claw --network host claw
 
 # The "Ghost Device" with static IP addr (see "Macvlan" above) - pings everything:
-sudo docker run -it --rm --gpus all --network robot_net --ip 172.20.1.50 --name claw -h claw claw
+docker run -it --rm --gpus all --network robot_net --ip 172.20.1.50 --name claw -h claw claw
 ```
 **Note:** When the process started by the "start command" exits - the container terminates.
 For example, if it is bash - a *Ctrl/D* will kill the container. 
@@ -179,7 +186,7 @@ For example, if it is bash - a *Ctrl/D* will kill the container.
 
 Test access to GPU for the base image (no need to build a container):
 ```
-sudo docker run --rm --gpus all  nvidia/cuda:13.1.1-base-ubuntu24.04  nvidia-smi
+docker run --rm --gpus all  nvidia/cuda:13.1.1-base-ubuntu24.04  nvidia-smi
 ```
 Or, inside the running "claw" container:
 ```
@@ -203,19 +210,37 @@ Fri Feb 20 20:20:44 2026
 ```
 
 ### Useful commands
-To see running containers:
+
+**Note:** docker commands should run under *sudo*, unless you do the following:
 ```
-sudo docker ps -a
+sudo groupadd docker
+sudo usermod -aG docker $USER
+newgrp docker  # opens a new shell. Or - you should log out and log in, or reboot
 ```
-To peek into a running container (brings up shell prompt):
+- To list all locally stored container images and their sizes:
 ```
-sudo docker exec -it claw bash
+docker image ls
 ```
-Cleanup:
+- To see running containers:
 ```
-sudo docker stop $(sudo docker ps -q)
-sudo docker rm $(sudo docker ps -aq)
-sudo docker system prune -a --volumes
+docker ps -a
+```
+- To peek into a running container (brings up shell prompt):
+```
+docker exec -it claw bash
+```
+- Debugging and Maintenance:
+```
+docker info
+docker logs -f <name>    # Follows live output from a container's console.
+docker inspect           # Provides detailed JSON metadata about a container or image.
+docker stats             # Displays a live stream of CPU, memory, and network usage.
+```
+- Cleanup:
+```
+docker stop $(docker ps -q) # Gracefully halts a running container
+docker rm $(docker ps -aq)  # Deletes a stopped container
+docker system prune -a --volumes # Removes all data (Docker engine "factory reset")
 ```
 ### Useful Links
 
