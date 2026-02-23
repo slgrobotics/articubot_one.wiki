@@ -130,9 +130,43 @@ You can verify that connection and also make sure that *OpenAI API Connection* f
 
 Go back to "New Chat" (a.k.a. http://localhost:3000) and select a model from the drop-down list.
 
-Now your local genie is fully functional in its bottle. Ask it something:
+Now that your local genie is fully functional, retrieve it from its bottle. Ask it something truly meaningful:
 
 <img width="848" height="356" alt="Screenshot from 2026-02-22 20-50-13" src="https://github.com/user-attachments/assets/820e6040-0c0b-43be-955d-a38d564f7c1a" />
+
+**Note:**
+- By default, Ollama unloads the model after 5 minutes of inactivity. The first prompt after a break will always be slow because it has to reload the entire model into VRAM. You can set a longer timeout in your ollama environment variables:
+`OLLAMA_KEEP_ALIVE=24h` 
+- keep in mind the size of containers on the host machine's disk:
+```
+docker image ls
+                                                                                                                                                                                                                                                        IMAGE                                 ID             DISK USAGE   CONTENT SIZE   EXTRA
+ghcr.io/open-webui/open-webui:main    2b9d2bec40ff       6.54GB         1.68GB    U   
+ollama/ollama:latest                  63f052826604       9.01GB         3.35GB    U   
+```
+
+### Useful commands
+
+Monitor GPU usage:
+```
+nvidia-smi
+nvidia-smi dmon
+nvidia-smi pmon
+```
+Stop all running containers:
+```
+docker stop $(docker ps -q)
+```
+Bring up shell:
+```
+docker exec -it ollama bash
+docker exec -it open-webui bash
+```
+Display all container's mounts:
+```
+docker inspect ollama --format '{{ json .Mounts }}' | jq
+```
+For more Docker commands see [this guide](https://github.com/slgrobotics/articubot_one/wiki/Docker-on-a-Desktop#useful-commands).
 
 ### Useful Links
 
