@@ -157,6 +157,11 @@ Stop all running containers:
 ```
 docker stop $(docker ps -q)
 ```
+Run the composed containers again:
+```
+cd ~/ollama
+docker compose up -d
+```
 Bring up shell:
 ```
 docker exec -it ollama bash
