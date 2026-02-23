@@ -1,0 +1,143 @@
+## Here is how I ran Ollama on a Desktop machine
+
+The approach involves running *Ollama* and *Open Web UI* within composed Docker containers, without granting access to the host machine or networks. Furthermore, all data is intended to be stored in a single local directory, while allowing select folders to be shared between the host and containers.
+
+### The machine
+
+I used my old-but-good machine for the experiment:
+```
+sudo lshw -short
+bus            Asus P8Z68-V PRO (~2014)
+processor      Intel(R) Core(TM) i7-2600K CPU @ 3.40GHz (4 core 8 threads, Sandy Bridge)
+memory         16GiB System Memory  (1600 MHz)
+display        GA104 [GeForce RTX 3060 Ti Lite Hash Rate]
+
+nvidia-smi
+| NVIDIA-SMI 535.288.01             Driver Version: 535.288.01   CUDA Version: 12.2     |
+|   0  NVIDIA GeForce RTX 3060 Ti     Off | 00000000:01:00.0  On |                  N/A |
+|  0%   43C    P5              24W / 200W |   1458MiB /  8192MiB |      0%      Default |
+```
+It is running Ubuntu 24.04 Desktop with the usual development tools installed.
+
+Check NVIDIA Drivers: Open "Software & Updates" -> "Additional Drivers" and select the latest proprietary NVIDIA driver (e.g., version 550+).
+
+<img width="558" height="123" alt="Screenshot from 2026-02-22 20-13-40" src="https://github.com/user-attachments/assets/8b9ed6ac-fce6-41e4-8001-0e1638ead315" />
+
+### The installation process
+
+**1. Install Docker**
+
+Follow this [guide](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository).
+
+**Note:** docker commands should run under *sudo*, unless you do the following:
+```
+sudo groupadd docker
+sudo usermod -aG docker $USER
+```
+At this point it is better to log out or reboot, or you will have to use *sudo* for all docker commands.
+
+**2. Create folders**
+```
+mkdir -p ~/ollama/ollama_data
+mkdir -p ~/ollama/ollama_share
+mkdir -p ~/ollama/ollama_share_rw
+mkdir -p ~/ollama/openwebui_data
+```
+**3. Create _~/ollama/docker-compose.yaml_**
+
+**Important:** replace "*/home/sergei*" with your home directory name
+```
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0  # Add this line
+    volumes:
+      - /home/sergei/ollama/ollama_data:/root/.ollama
+      # Read-Only mount for sharing existing models or data
+      - /home/sergei/ollama/ollama_share:/root/shared_data:ro
+      # Read-Write mount for RAG (documents the AI can read, edit, delete)
+      - /home/sergei/ollama/ollama_share_rw:/root/shared_data_rw
+    networks:
+      - private_ai_net
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    volumes:
+      - /home/sergei/ollama/openwebui_data:/app/backend/data
+      # Read-Only mount for RAG (documents the AI can read but not edit)
+      - /home/sergei/ollama/ollama_share:/app/backend/data/shared_docs_readonly:ro
+      # Read-Write mount for RAG (documents the AI can read, edit, delete)
+      - /home/sergei/ollama/ollama_share_rw:/app/backend/data/shared_docs_rw
+    ports:
+      - "3000:8080"
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+    networks:
+      - private_ai_net
+    restart: unless-stopped
+
+networks:
+  private_ai_net:
+    driver: bridge
+```
+
+**4. Run it**
+```
+cd ~/ollama
+docker compose up -d
+
+# ----- it will take a while - Docker images are pulled from the Web: ----
+[+] up 26/26
+ ✔ Image ghcr.io/open-webui/open-webui:main Pulled      205.8s
+ ✔ Image ollama/ollama:latest               Pulled      150.5s
+ ✔ Network ollama_private_ai_net            Created       0.0s
+ ✔ Container ollama                         Created       2.7s
+ ✔ Container open-webui                     Created       2.7s
+```
+The containers come up empty (no models loaded yet).
+Manually pull a model so there's something to see:
+```
+docker exec -it ollama ollama pull llama3.2
+```
+You can see that *~/ollama/ollama_data* folder is now filled with a ~2 GB model:
+```
+1972112	./ollama_data/models
+```
+The *Open Web UI* should be available in the browser on the host machine:
+
+http://localhost:3000/
+
+Create account as requested. There is one thing to change in the admin panel: 
+
+In your *Open Web UI* settings (Settings > Connections), change the local *Ollama API URL* to: 
+```
+http://ollama:11434
+```
+<img width="884" height="331" alt="Screenshot from 2026-02-22 20-40-23" src="https://github.com/user-attachments/assets/846124a0-8b6e-4cb1-9ca6-38f682ba826b" />
+
+You can verify that connection and also make sure that *OpenAI API Connection* fails to respond (due to isolation).
+
+Go back to "New Chat" (a.k.a. http://localhost:3000) and select a model from the drop-down list.
+
+Now your local genie is fully functional in its bottle. Ask it something:
+
+<img width="848" height="356" alt="Screenshot from 2026-02-22 20-50-13" src="https://github.com/user-attachments/assets/820e6040-0c0b-43be-955d-a38d564f7c1a" />
+
+### Useful Links
+
+- https://ollama.com/ - official Ollama site
+
+-------------------------
+
+Back to [Home](https://github.com/slgrobotics/articubot_one/wiki)Back to [Home](https://github.com/slgrobotics/articubot_one/wiki)
