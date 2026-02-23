@@ -253,6 +253,8 @@ docker system prune -a --volumes # Removes all data (Docker engine "factory rese
 - https://github.com/coollabsio/openclaw - *coolLabs* repository
 - https://hub.docker.com/r/alpine/openclaw - Docker image by [Alpine](https://hub.docker.com/u/alpine)
 - https://github.com/openclaw/openclaw/blob/main/Dockerfile - official Dockerfile
+- https://youtu.be/KjxYpRkPT48 - OpenClaw+Kimi-K2.5 on Raspberry Pi (video) - not running locally. Calls *Kimi-K2.5* via MoonshotAI 
+- https://huggingface.co/moonshotai/Kimi-K2.5 - *Kimi-K2.5* home
 
 ----------------
 
