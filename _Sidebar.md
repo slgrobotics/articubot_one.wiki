@@ -57,3 +57,4 @@
     * [[Behavior Tree for Gesture and Face Detection Sensor|Behavior-Tree-for-Gesture-and-Face-Detection-Sensor]]
     * [Husarnet Global VPN](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README-Husarnet.md)
     * [[Docker on a Desktop|Docker-on-a-Desktop]]
+    * [[Ollama-in-Docker - isolated|Ollama-in-Docker-‐-isolated]]
