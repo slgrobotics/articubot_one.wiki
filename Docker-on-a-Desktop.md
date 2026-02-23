@@ -33,6 +33,11 @@ It is running Ubuntu 24.04 Desktop with the usual development tools installed.
 
 Follow this [guide](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository).
 
+Install *[NVIDIA Container Toolkit](https://unrealcontainers.com/docs/concepts/nvidia-docker)* to give Docker access to GPU:
+```
+sudo apt-get install -y nvidia-container-toolkit
+```
+
 **Note:** docker commands should run under *sudo*, unless you do the following:
 ```
 sudo groupadd docker
