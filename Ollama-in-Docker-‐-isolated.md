@@ -132,7 +132,7 @@ Go back to "New Chat" (a.k.a. http://localhost:3000) and select a model from the
 
 Now that your local genie is fully functional, retrieve it from its bottle. Ask it something truly meaningful:
 
-<img width="848" height="356" alt="Screenshot from 2026-02-22 20-50-13" src="https://github.com/user-attachments/assets/820e6040-0c0b-43be-955d-a38d564f7c1a" />
+<img width="848" height="277" alt="Screenshot from 2026-02-22 21-59-36" src="https://github.com/user-attachments/assets/ed98134a-5492-4528-9937-926ebfe14e19" />
 
 **Note:**
 - By default, Ollama unloads the model after 5 minutes of inactivity. The first prompt after a break will always be slow because it has to reload the entire model into VRAM. You can set a longer timeout in your ollama environment variables:
