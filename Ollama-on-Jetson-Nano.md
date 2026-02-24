@@ -1,0 +1,253 @@
+## Here is how I tried to ran Ollama on a Jetson Nano
+
+The goal was to run *Ollama* and *Open Web UI* with or without composed Docker containers. Isolation would be nice, but not a priority at the moment.
+
+### The machine
+
+I have an official *Jetson Nano DevKit V2* (with two camera connectors) which I used for the experiment:
+```
+sudo lshw -short
+H/W path  Device  Class          Description
+-----------------------------------------------------------------
+                  system         NVIDIA Jetson Nano Developer Kit
+/0                bus            Motherboard
+/0/0              processor      cpu  ( 4 each )
+/0/8              memory         3956MiB System memory  (4GB)
+/0/1/0    wlan0   network        Wireless 8265 / 8275
+/0/2/0    eth0    network        RTL8111/8168/8411 PCI Express Gigabit Ethernet Controller
+/1/2              bus            4-Port USB 2.1 Hub
+/1/3              communication  Bluetooth wireless interface
+/2/1              bus            4-Port USB 3.1 Hub
+/2/1/2            bus            USB3.2 Hub
+```
+
+### The OS installation process
+
+NVIDIA is notorious for dropping support for older products.
+As a result, my Jetson Nano can only run under Ubuntu 18.04 (a.k.a. Jetson Linux 32.7.6) and can at best use Jetpack 4.6.1 - the latest for its hardware.
+
+NVIDIA SDK Manager doesn't offer an image for Nano, but the most recent SD card image is available here:
+
+https://developer.nvidia.com/embedded/l4t/r32_release_v7.1/jp_4.6.1_b110_sd_card/jeston_nano/jetson-nano-jp461-sd-card-image.zip
+
+Its size is 6.6 GB, the extracted image is 13.8 GB. I used Ubuntu Disks utility on my dev machine to create a bootable SD card.
+I used 64 GB card, as Ollama models are quite big (I can see 69% utilization at the moment, so 32 GB wouldn't be enough).
+
+After the normal bootup I named the machine "jetson" created account ("jetson").
+Then you need to do the following:
+
+**1. Do the usual:**
+```
+sudo apt update; sudo apt upgrade   # a lot of stuff will become a bit more recent.
+```
+**2. Jetson Nano uses RAM for swap. Reassign it to SD card to free some RAM:**
+```
+sudo systemctl disable nvzramconfig
+sudo swapoff -a
+sudo fallocate -l 8G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+---
+sudo vi /etc/fstab  # - add the following line at the end:
+/swapfile none swap sw 0 0
+---
+```
+
+**3. Check if you need to expand file system to use full SD card space.**
+
+If `df -k` shows less than you expect, run the following:
+```
+sudo /usr/lib/nvidia/resizefs/nvresizefs.sh
+```
+**4. Add yourself to "docker" group:**
+```
+# sudo groupadd docker   # - this should already exist, docker is part of the image
+sudo usermod -aG docker $USER
+```
+**-- It is a good time to reboot now. --**
+
+The Nano boots OK, you should be able to log in remotely: `ssh jetson@jetson.local`
+```
+jetson@jetson:~/$ uname -a
+Linux jetson 4.9.337-tegra #1 SMP PREEMPT Mon Nov 4 23:41:41 PST 2024 aarch64 aarch64 aarch64 GNU/Linux
+
+jetson@jetson:~$ docker -v
+Docker version 20.10.21, build 20.10.21-0ubuntu1~18.04.3
+```
+
+**5. Install some updates and utilities:**
+```
+sudo apt-get install python3-pip
+pip3 install --upgrade pip
+sudo -H pip3 install docker-compose
+sudo -H pip3 install -U jetson-stats
+
+# Check the monitoring tools:
+sudo tegrastats
+sudo jtop
+```
+The `jtop` is very useful when you want to see GPU utilization.
+
+### Nano GUI: Desktop vs. SSH
+
+Jetson Nano normally boots into a full GUI (Desktop, LXDE) mode. You can work in this mode, until you start monitoring GPU (if it is used by Ollama or GUI). 
+
+At this time you may want to switch it off and work via SSH. The AI browser will be still available over http://jetson.local:8080 from other machines on your LAN.
+```
+sudo init 3  # Desktop off
+sudo init 5  # Desktop on (you might need to select "LXDE" by clicking on the gear icon near the password entry field)
+
+# Permanently switch Desktop off on reboots, "init 5" will still work:
+sudo systemctl set-default multi-user.target   # boot without GUI (to "init 3" opposed to "init 5")
+```
+
+### The Ollama installation process - both containers
+
+**1. Create folders**
+```
+mkdir -p ~/ollama/ollama_data
+mkdir -p ~/ollama/ollama_share
+mkdir -p ~/ollama/ollama_share_rw
+mkdir -p ~/ollama/openwebui_data
+```
+**2. Create _~/ollama/docker-compose.yaml_**
+
+Note the image name and the port 8080 mapping (open for LAN access)
+```
+services:
+  ollama:
+    # This image is pre-compiled with Jetson-specific CUDA support
+    image: dustynv/ollama:r32.7.1
+    container_name: ollama
+    runtime: nvidia
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+    volumes:
+      - /home/jetson/ollama/ollama_data:/root/.ollama
+      # Read-Only mount for sharing existing models or data
+      - /home/jetson/ollama/ollama_share:/root/shared_data:ro
+      # Read-Write mount for RAG (documents the AI can read, edit, delete)
+      - /home/jetson/ollama/ollama_share_rw:/root/shared_data_rw
+    ports:
+      - "11434:11434"
+    networks:
+      - private_ai_net
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    volumes:
+      - /home/jetson/ollama/openwebui_data:/app/backend/data
+      # Read-Only mount for RAG (documents the AI can read but not edit)
+      - /home/jetson/ollama/ollama_share:/app/backend/data/shared_docs_readonly:ro
+      # Read-Write mount for RAG (documents the AI can read, edit, delete)
+      - /home/jetson/ollama/ollama_share_rw:/app/backend/data/shared_docs_rw
+    ports:
+      #- "3000:8080"
+      - "8080:8080"
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+    networks:
+      - private_ai_net
+    restart: unless-stopped
+
+networks:
+  private_ai_net:
+    driver: bridge
+```
+
+**4. Run it**
+```
+cd ~/ollama
+docker-compose up -d  # note the dash in "docker-compose", that's the old form
+
+# ----- it will take a while - Docker images are pulled from the Web: ----
+```
+The containers come up empty (no models loaded yet).
+Manually pull a model so there's something to see (the lighter *qwen2:0.5b* is good for now):
+```
+docker exec -it ollamaollama pull qwen2:0.5b
+# docker exec -it ollama ollama pull llama3.2
+```
+You can see that *~/ollama/ollama_data* folder is now filled with model file
+
+The *Open Web UI* should be available in the browser on the host machine (or other machines on your LAN):
+
+http://localhost:8080/  or http://jetson.local:8080
+
+Create account as requested. There is one thing to change in the admin panel: 
+
+In your *Open Web UI* settings (Settings > Connections), change the local *Ollama API URL* to: 
+```
+http://ollama:11434
+```
+<img width="884" height="331" alt="Screenshot from 2026-02-22 20-40-23" src="https://github.com/user-attachments/assets/846124a0-8b6e-4cb1-9ca6-38f682ba826b" />
+
+You can verify that connection and also make sure that *OpenAI API Connection* fails to respond (due to isolation).
+
+Go back to "New Chat" (a.k.a. http://localhost:3000) and select a model from the drop-down list.
+
+Now that your local genie is fully functional, retrieve it from its bottle. Ask it something truly meaningful:
+
+<img width="848" height="277" alt="Screenshot from 2026-02-22 21-59-36" src="https://github.com/user-attachments/assets/ed98134a-5492-4528-9937-926ebfe14e19" />
+
+**Note:**
+- By default, Ollama unloads the model after 5 minutes of inactivity. The first prompt after a break will always be slow because it has to reload the entire model into VRAM. You can set a longer timeout in your ollama environment variables:
+`OLLAMA_KEEP_ALIVE=24h` 
+- keep in mind the size of containers on the host machine's disk:
+```
+docker image ls
+                                                                                                                                                                                                                                                        IMAGE                                 ID             DISK USAGE   CONTENT SIZE   EXTRA
+ghcr.io/open-webui/open-webui:main    2b9d2bec40ff       6.54GB         1.68GB    U   
+ollama/ollama:latest                  63f052826604       9.01GB         3.35GB    U   
+```
+
+### Useful commands
+
+Monitor GPU usage:
+```
+nvidia-smi
+nvidia-smi dmon
+nvidia-smi pmon
+```
+Stop all running containers:
+```
+docker stop $(docker ps -q)
+```
+Run the composed containers again:
+```
+cd ~/ollama
+docker compose up -d
+```
+Bring up shell:
+```
+docker exec -it ollama bash
+docker exec -it open-webui bash
+```
+Display all container's mounts:
+```
+docker inspect ollama --format '{{ json .Mounts }}' | jq
+```
+For more Docker commands see [this guide](https://github.com/slgrobotics/articubot_one/wiki/Docker-on-a-Desktop#useful-commands).
+
+### Useful Links
+
+- https://ollama.com/ - official Ollama site
+
+- Latest compatible JetPack 4.6.1 + Jetson Linux 32.7.6 https://developer.nvidia.com/jetpack-sdk-466#collapseJetsonNano
+
+Installing JetPack -> SD Card Image Method -> For Jetson Nano Developer Kit: -> Download the SD Card Image
+
+
+-------------------------
+
+Back to [Home](https://github.com/slgrobotics/articubot_one/wiki)Back to [Home](https://github.com/slgrobotics/articubot_one/wiki)
