@@ -20,6 +20,7 @@ H/W path  Device  Class          Description
 /2/1              bus            4-Port USB 3.1 Hub
 /2/1/2            bus            USB3.2 Hub
 ```
+**Note:** you need a physical Ethernet cable connection to your LAN. WiFi is too slow for the large Docker images and models.
 
 ### The OS installation process
 
@@ -170,7 +171,7 @@ networks:
 cd ~/ollama
 docker-compose up -d  # note the dash in "docker-compose", that's the old form
 
-# ----- it will take a while - Docker images are pulled from the Web: ----
+# ----- it will take a while the first time - Docker images are pulled from the Web: ----
 ```
 The containers come up empty (no models loaded yet).
 Manually pull a model so there's something to see (the lighter *qwen2:0.5b* is good for now):
