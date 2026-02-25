@@ -32,7 +32,7 @@ The task is to find a way to run any AI on the now outdated Jetson Nano.
 As a proof-of-concept we try to run the following Docker image: `dustynv/jetson-inference:r32.7.1` 
 (see [this](https://github.com/dusty-nv) repository)
 
-If it works (and it does) - that proves that there is a working AI stack for this machine.
+If it works and uses Nano's GPU (and it does) - that proves that there is a working AI stack for this machine.
 
 ## The Stack
 
@@ -89,9 +89,11 @@ If this version is older than 3.0 (and it is), many modern Docker images (even t
 
 -------------------------
 
-Howto: https://www.caplaz.com/jetson-nano-running-llama-cpp/
-CPP Patch: https://gist.github.com/FlorSanders/2cf043f7161f52aa4b18fb3a1ab6022f
-Llama.cpp binaries: https://github.com/FlorSanders/Smart_Offline_LLM_Assistant/raw/jetson-nano/models/llm/llama_binaries.zip
+#### TODO:
+
+- *Howto:* https://www.caplaz.com/jetson-nano-running-llama-cpp/
+- *CPP Patch:* https://gist.github.com/FlorSanders/2cf043f7161f52aa4b18fb3a1ab6022f
+- *Llama.cpp* binaries: https://github.com/FlorSanders/Smart_Offline_LLM_Assistant/raw/jetson-nano/models/llm/llama_binaries.zip
 
 -------------------------
 
