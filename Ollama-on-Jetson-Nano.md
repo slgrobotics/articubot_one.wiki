@@ -127,17 +127,21 @@ Note the image name and the port 8080 mapping (open for LAN access)
 ```
 services:
   ollama:
-    # This image is pre-compiled with Jetson-specific CUDA support
-    image: dustynv/ollama:r32.7.1
+    # Default image is not compiled with support for NVIDIA's JetPack/L4T environment used by the Jetson Nano:
+    image: ollama/ollama:latest
+    # Community images at Docker Hub may or may not work, no exact match found:
+    # See https://hub.docker.com/r/dustynv/ollama
+    #image: dustynv/ollama:r32.7.1
     container_name: ollama
     runtime: nvidia
     environment:
       - OLLAMA_HOST=0.0.0.0
     volumes:
+      # A host folder mapped to Ollama work folder to preserve models and data between runs: 
       - /home/jetson/ollama/ollama_data:/root/.ollama
-      # Read-Only mount for sharing existing models or data
+      # Read-Only mount for sharing existing models or data:
       - /home/jetson/ollama/ollama_share:/root/shared_data:ro
-      # Read-Write mount for RAG (documents the AI can read, edit, delete)
+      # Read-Write mount for RAG (documents the AI can read, edit, delete):
       - /home/jetson/ollama/ollama_share_rw:/root/shared_data_rw
     ports:
       - "11434:11434"
@@ -181,6 +185,11 @@ cd ~/ollama
 docker-compose up -d  # note the dash in "docker-compose", that's the old form
 
 # ----- it will take a while the first time - Docker images are pulled from the Web: ----
+docker image ls
+REPOSITORY                      TAG       IMAGE ID       CREATED      SIZE
+ghcr.io/open-webui/open-webui   main      dfab7cc0dc18   2 days ago   4.15GB
+ollama/ollama                   latest    a9129bcdf8ea   2 days ago   5.54GB
+
 ```
 The containers come up empty (no models loaded yet).
 Manually pull a model so there's something to see (the lighter *qwen2:0.5b* is good for now):
