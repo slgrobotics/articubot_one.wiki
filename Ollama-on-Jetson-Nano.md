@@ -81,14 +81,16 @@ Docker version 20.10.21, build 20.10.21-0ubuntu1~18.04.3
 
 **5. Install some updates and utilities:**
 ```
-sudo apt-get install python3-pip
+sudo apt install htop python3-pip
 pip3 install --upgrade pip
+sudo -H pip3 install --upgrade setuptools
 sudo -H pip3 install docker-compose
-sudo -H pip3 install -U jetson-stats
+sudo -H pip3 install -U jetson-stats  # creates "jtop" group and adds you to it
 
 # Check the monitoring tools:
+htop
 sudo tegrastats
-sudo jtop
+sudo jtop         # after logout and login no need for "sudo"
 ```
 The `jtop` is very useful when you want to see GPU utilization.
 
