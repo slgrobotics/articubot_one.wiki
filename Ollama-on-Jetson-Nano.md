@@ -1,10 +1,10 @@
 ## Here is how I tried to ran Ollama on a Jetson Nano
 
-The goal was to run *Ollama* and *Open Web UI* with or without composed Docker containers. Isolation would be nice, but not a priority at the moment.
+The goal was to run *Ollama* and *Open Web UI*, either with or without Docker Compose containers. Isolation would be nice, but it is not a priority at the moment.
 
 ### The machine
 
-I have an official *Jetson Nano DevKit V2* (with two camera connectors) which I used for the experiment:
+I have an official *Jetson Nano DevKit V2* (with two camera connectors), which I used for this experiment.
 ```
 sudo lshw -short
 H/W path  Device  Class          Description
@@ -20,26 +20,29 @@ H/W path  Device  Class          Description
 /2/1              bus            4-Port USB 3.1 Hub
 /2/1/2            bus            USB3.2 Hub
 ```
-**Note:** you need a physical Ethernet cable connection to your LAN. WiFi is too slow for the large Docker images and models.
+**Note:** You need a physical Ethernet connection to your LAN. Wi-Fi is too slow for downloading large Docker images and models.
 
 ### The OS installation process
 
-NVIDIA is notorious for dropping support for older products.
-As a result, my Jetson Nano can only run under Ubuntu 18.04 (a.k.a. Jetson Linux 32.7.6) and can at best use Jetpack 4.6.1 - the latest for its hardware.
+NVIDIA is notorious for dropping support for older products. As a result, the Jetson Nano can only run Ubuntu 18.04
+(a.k.a. Jetson Linux 32.7.6) and supports JetPack 4.6.1 at best — the latest available for this hardware.
 
-NVIDIA SDK Manager doesn't offer an image for Nano, but the most recent SD card image is available here:
+NVIDIA SDK Manager no longer offers an image for the Nano, but the most recent SD card image is available here:
 
 https://developer.nvidia.com/embedded/l4t/r32_release_v7.1/jp_4.6.1_b110_sd_card/jeston_nano/jetson-nano-jp461-sd-card-image.zip
 
-Its size is 6.6 GB, the extracted image is 13.8 GB. I used Ubuntu Disks utility on my dev machine to create a bootable SD card.
-I used 64 GB card, as Ollama models are quite big (I can see 69% utilization at the moment, so 32 GB wouldn't be enough).
+The download size is 6.6 GB; the extracted image is 13.8 GB. I used the Ubuntu Disks utility on my development machine to create a bootable SD card.
 
-After the normal bootup I named the machine "jetson" created account ("jetson").
+I used a 64 GB card since Ollama models are quite large (currently I see about 69% utilized), so a 32 GB card would not be sufficient.
+
+After the initial boot, I named the machine "jetson" and created a user account named "jetson".
+
 Then you need to do the following:
 
 **1. Do the usual:**
 ```
-sudo apt update; sudo apt upgrade   # a lot of stuff will become a bit more recent.
+sudo apt update
+sudo apt upgrade   # a lot of stuff will become a bit more recent.
 ```
 I answered "Y" to all notifications about the configuration files updated by the vendor.
 
@@ -94,11 +97,13 @@ sudo jtop         # after logout and login no need for "sudo"
 ```
 The `jtop` is very useful when you want to see GPU utilization.
 
-### Nano GUI: Desktop vs. SSH
+### *GUI Desktop* vs. *SSH* - GPU utilization monitoring on Nano
 
-Jetson Nano normally boots into a full GUI (Desktop, LXDE) mode. You can work in this mode, until you start monitoring GPU (if it is used by Ollama or GUI). 
+The Jetson Nano normally boots into full GUI (desktop) mode. At the password screen, you can click the *gear* icon and select the desktop environment — *Unity* (default), *LXDE*, *Openbox*, or *Ubuntu*. I suggest *LXDE* since it is less demanding on system resources.
 
-At this time you may want to switch it off and work via SSH. The AI browser will be still available over http://jetson.local:8080 from other machines on your LAN.
+You can work in GUI mode until you start monitoring the GPU (for example, if it is being used by Ollama or the GUI itself).
+
+At that point, you may want to disable the desktop and work via SSH instead. The AI browser will still be available at http://jetson.local:8080 from other machines on your LAN.
 ```
 sudo init 3  # Desktop off
 sudo init 5  # Desktop on (you might need to select "LXDE" by clicking on the gear icon near the password entry field)
