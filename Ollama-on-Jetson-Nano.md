@@ -194,21 +194,19 @@ ollama/ollama                   latest    a9129bcdf8ea   2 days ago   5.54GB
 The containers come up empty (no models loaded yet).
 Manually pull a model so there's something to see (the lighter *qwen2:0.5b* is good for now):
 ```
-docker exec -it ollamaollama pull qwen2:0.5b
+docker exec -it ollama ollama pull qwen2:0.5b
 # docker exec -it ollama ollama pull llama3.2
 ```
-You can see that *~/ollama/ollama_data* folder is now filled with model file
+You can see that *~/ollama/ollama_data* folder is now filled with model file. It will persist between Docker runs.
 
 The *Open Web UI* should be available in the browser on the host machine (or other machines on your LAN):
 
 http://localhost:8080/  or http://jetson.local:8080
 
-Create account as requested. There is one thing to change in the admin panel: 
+Create account as requested. Check one thing in the admin panel: 
 
-In your *Open Web UI* settings (Settings > Connections), change the local *Ollama API URL* to: 
-```
-http://ollama:11434
-```
+In your *Open Web UI* settings (Settings > Connections), the local *Ollama API URL* should be: `http://ollama:11434`
+
 <img width="884" height="331" alt="Screenshot from 2026-02-22 20-40-23" src="https://github.com/user-attachments/assets/846124a0-8b6e-4cb1-9ca6-38f682ba826b" />
 
 You can verify that connection and also make sure that *OpenAI API Connection* fails to respond (due to isolation).
@@ -217,55 +215,35 @@ Go back to "New Chat" (a.k.a. http://localhost:3000) and select a model from the
 
 Now that your local genie is fully functional, retrieve it from its bottle. Ask it something truly meaningful:
 
-<img width="848" height="277" alt="Screenshot from 2026-02-22 21-59-36" src="https://github.com/user-attachments/assets/ed98134a-5492-4528-9937-926ebfe14e19" />
+<img width="637" height="361" alt="Screenshot from 2026-02-25 12-29-36" src="https://github.com/user-attachments/assets/348fea89-6626-4327-a191-ead7f13272ad" />
+
+(please, don't follow this recipe. Don't ask me how I know ;-))
 
 **Note:**
+- GPU use will be close to zero, while CPUs will be maxed out. No surprise, we used a non-GPU generic image.
 - By default, Ollama unloads the model after 5 minutes of inactivity. The first prompt after a break will always be slow because it has to reload the entire model into VRAM. You can set a longer timeout in your ollama environment variables:
 `OLLAMA_KEEP_ALIVE=24h` 
-- keep in mind the size of containers on the host machine's disk:
-```
-docker image ls
-                                                                                                                                                                                                                                                        IMAGE                                 ID             DISK USAGE   CONTENT SIZE   EXTRA
-ghcr.io/open-webui/open-webui:main    2b9d2bec40ff       6.54GB         1.68GB    U   
-ollama/ollama:latest                  63f052826604       9.01GB         3.35GB    U   
-```
+- keep in mind the size of containers on the host machine's disk (`docker image ls`) and downloaded models (`cd ~/ollama; du`) 
 
 ### Useful commands
 
 Monitor GPU usage:
 ```
-nvidia-smi
-nvidia-smi dmon
-nvidia-smi pmon
+jtop
+sudo tegrastats
 ```
-Stop all running containers:
-```
-docker stop $(docker ps -q)
-```
-Run the composed containers again:
+Run the composed containers again (note the dash in "docker-compose", that's the old form):
 ```
 cd ~/ollama
-docker compose up -d
+docker-compose up -d
 ```
-Bring up shell:
-```
-docker exec -it ollama bash
-docker exec -it open-webui bash
-```
-Display all container's mounts:
-```
-docker inspect ollama --format '{{ json .Mounts }}' | jq
-```
-For more Docker commands see [this guide](https://github.com/slgrobotics/articubot_one/wiki/Docker-on-a-Desktop#useful-commands).
+For more Docker commands see [this guide](https://github.com/slgrobotics/articubot_one/wiki/Ollama-in-Docker-%E2%80%90-isolated#useful-commands).
 
 ### Useful Links
 
 - https://ollama.com/ - official Ollama site
-
 - Latest compatible JetPack 4.6.1 + Jetson Linux 32.7.6 https://developer.nvidia.com/jetpack-sdk-466#collapseJetsonNano
-
-Installing JetPack -> SD Card Image Method -> For Jetson Nano Developer Kit: -> Download the SD Card Image
-
+(*Installing JetPack -> SD Card Image Method -> For Jetson Nano Developer Kit: -> Download the SD Card Image*)
 
 -------------------------
 
