@@ -56,8 +56,9 @@ services:
     image: ollama/ollama:latest
     container_name: ollama
     environment:
-      - OLLAMA_HOST=0.0.0.0  # Add this line
+      - OLLAMA_HOST=0.0.0.0
     volumes:
+      # A host folder mapped to Ollama work folder to preserve models and data between runs:
       - /home/sergei/ollama/ollama_data:/root/.ollama
       # Read-Only mount for sharing existing models or data
       - /home/sergei/ollama/ollama_share:/root/shared_data:ro
@@ -122,7 +123,7 @@ The *Open Web UI* should be available in the browser on the host machine:
 
 http://localhost:3000/
 
-Create account as requested. There is one thing to change in the admin panel: 
+Create account as requested. There is one thing you might have to change in the admin panel: 
 
 In your *Open Web UI* settings (Settings > Connections), change the local *Ollama API URL* to: 
 ```
@@ -141,7 +142,7 @@ Now that your local genie is fully functional, retrieve it from its bottle. Ask 
 **Note:**
 - By default, Ollama unloads the model after 5 minutes of inactivity. The first prompt after a break will always be slow because it has to reload the entire model into VRAM. You can set a longer timeout in your ollama environment variables:
 `OLLAMA_KEEP_ALIVE=24h` 
-- keep in mind the size of containers on the host machine's disk:
+- keep in mind the size of containers on the host machine's disk and downloaded models (`cd ~/ollama; du`):
 ```
 docker image ls
                                                                                                                                                                                                                                                         IMAGE                                 ID             DISK USAGE   CONTENT SIZE   EXTRA
@@ -151,7 +152,7 @@ ollama/ollama:latest                  63f052826604       9.01GB         3.35GB  
 
 ### Useful commands
 
-Monitor GPU usage:
+Monitor GPU usage (Intel/AMD machines):
 ```
 nvidia-smi
 nvidia-smi dmon
@@ -164,7 +165,7 @@ docker stop $(docker ps -q)
 Run the composed containers again:
 ```
 cd ~/ollama
-docker compose up -d
+docker compose up -d   # using space in "docker compose", new form
 ```
 Bring up shell:
 ```
