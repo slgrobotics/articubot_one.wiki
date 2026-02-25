@@ -41,6 +41,8 @@ Then you need to do the following:
 ```
 sudo apt update; sudo apt upgrade   # a lot of stuff will become a bit more recent.
 ```
+I answered "Y" to all notifications about the configuration files updated by the vendor.
+
 **2. Jetson Nano uses RAM for swap. Reassign it to SD card to free some RAM:**
 ```
 sudo systemctl disable nvzramconfig
