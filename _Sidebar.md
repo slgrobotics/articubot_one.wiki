@@ -51,10 +51,13 @@
   * Lawnmowers (under PX4 Autopilot)
     * [Crazed Rhino (retired)](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Lawnmower/CrazedRhino.md)
     * [GrassRoamer](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Lawnmower/README.md)
+  * AI and Docker
+    * [[Docker on a Desktop|Docker-on-a-Desktop]]
+    * [[Ollama-in-Docker - isolated|Ollama-in-Docker-‐-isolated]]
+    * [[Ollama on Jetson Nano|Ollama-on-Jetson-Nano]]
+    * [[Jetson Nano: "jetson inference" container|Jetson-Nano:-"jetson‐inference"-container]]
   * Random Notes
     * [[Conversations with Overlords|Conversations-with-Overlords]]
     * [Behavior Trees in Nav2](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README-BT.md)
     * [[Behavior Tree for Gesture and Face Detection Sensor|Behavior-Tree-for-Gesture-and-Face-Detection-Sensor]]
     * [Husarnet Global VPN](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README-Husarnet.md)
-    * [[Docker on a Desktop|Docker-on-a-Desktop]]
-    * [[Ollama-in-Docker - isolated|Ollama-in-Docker-‐-isolated]]
