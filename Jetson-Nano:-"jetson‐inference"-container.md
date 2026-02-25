@@ -27,7 +27,8 @@ The OS installation process is described [here](https://github.com/slgrobotics/a
 "*AI inference is the operational phase where a trained machine learning model applies learned patterns to new, unseen data to make predictions, decisions, or generate content.*"
 
 The task is to find a way to run any AI on the now outdated Jetson Nano. 
-As a proof-of-concept we try to run the following Docker image: `dustynv/jetson-inference:r32.7.1`
+As a proof-of-concept we try to run the following Docker image: `dustynv/jetson-inference:r32.7.1` 
+(see [this](https://github.com/dusty-nv) repository)
 
 If it works (and it does) - that proves that there is a working AI stack for this machine.
 
@@ -84,6 +85,7 @@ If this version is older than 3.0 (and it is), many modern Docker images (even t
 
 **The Path Forward:** To run a Large Language Model (LLM) on this stack, you need a runner that specifically supports CUDA 10.2. **llama.cpp** is currently the best (and only) reliable way to do that on this specific version of the stack on Nano.
 
+https://www.caplaz.com/jetson-nano-running-llama-cpp/
 
 -------------------------
 
