@@ -2,6 +2,8 @@
 
 This guide summarizes how to successfully run GPU-accelerated AI on a Jetson Nano (JetPack 4.6 / L4T R32.7.1) using Docker, bypassing the broken Python 3.6 scripts and missing manifests.
 
+Much of this text is AI generated, although carefully selected, reviewed and edited by an inferior life form.
+
 ### The machine
 
 I have an official Jetson Nano DevKit V2 (with two camera connectors) which I used for the experiment:
@@ -85,7 +87,11 @@ If this version is older than 3.0 (and it is), many modern Docker images (even t
 
 **The Path Forward:** To run a Large Language Model (LLM) on this stack, you need a runner that specifically supports CUDA 10.2. **llama.cpp** is currently the best (and only) reliable way to do that on this specific version of the stack on Nano.
 
-https://www.caplaz.com/jetson-nano-running-llama-cpp/
+-------------------------
+
+Howto: https://www.caplaz.com/jetson-nano-running-llama-cpp/
+CPP Patch: https://gist.github.com/FlorSanders/2cf043f7161f52aa4b18fb3a1ab6022f
+Llama.cpp binaries: https://github.com/FlorSanders/Smart_Offline_LLM_Assistant/raw/jetson-nano/models/llm/llama_binaries.zip
 
 -------------------------
 
