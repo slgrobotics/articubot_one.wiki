@@ -4,26 +4,6 @@ This guide summarizes how to successfully run GPU-accelerated AI on a Jetson Nan
 
 Much of this text is AI generated, although carefully selected, reviewed and edited by an inferior life form.
 
-### The machine
-
-I have an official Jetson Nano DevKit V2 (with two camera connectors) which I used for the experiment:
-```
-sudo lshw -short
-H/W path  Device  Class          Description
------------------------------------------------------------------
-                  system         NVIDIA Jetson Nano Developer Kit
-/0                bus            Motherboard
-/0/0              processor      cpu  ( 4 each )
-/0/8              memory         3956MiB System memory  (4GB)
-/0/1/0    wlan0   network        Wireless 8265 / 8275
-/0/2/0    eth0    network        RTL8111/8168/8411 PCI Express Gigabit Ethernet Controller
-/1/2              bus            4-Port USB 2.1 Hub
-/1/3              communication  Bluetooth wireless interface
-/2/1              bus            4-Port USB 3.1 Hub
-/2/1/2            bus            USB3.2 Hub
-```
-The OS installation process is described [here](https://github.com/slgrobotics/articubot_one/wiki/Ollama-on-Jetson-Nano#the-os-installation-process).
-
 ### The Task
 
 "*AI inference is the operational phase where a trained machine learning model applies learned patterns to new, unseen data to make predictions, decisions, or generate content.*"
@@ -33,6 +13,66 @@ As a proof-of-concept we try to run the following Docker image: `dustynv/jetson-
 (see [this](https://github.com/dusty-nv) repository)
 
 If it works and uses Nano's GPU (and it does) - that proves that there is a working AI stack for this machine.
+
+### The process
+
+The machine and OS installation process are described
+[here](https://github.com/slgrobotics/articubot_one/wiki/Ollama-on-Jetson-Nano#the-os-installation-process).
+
+Check JetPack Version: cat /etc/nv_tegra_release (Confirmed: R32.7.6):
+```
+cat /etc/nv_tegra_release
+# R32 (release), REVISION: 7.6, GCID: 38171779, BOARD: t210ref, EABI: aarch64, DATE: Tue Nov  5 07:46:14 UTC 2024
+```
+
+Install prerequisites:
+```
+sudo -H pip3 install typing_extensions
+sudo -H pip3 install wget
+```
+
+Clone [jetson-containers](https://github.com/dusty-nv/jetson-containers):
+```
+cd; git clone https://github.com/dusty-nv/jetson-containers.git
+```
+
+Pull the specific image tagged for Nano's L4T version:
+```
+mkdir ~/my_data
+sudo docker run --runtime nvidia -it --rm \
+  --network host \
+  --volume ~/my_data:/data \
+  dustynv/jetson-inference:r32.7.1
+...
+ downloading and extracting 3.52 GB image
+...
+Status: Downloaded newer image for dustynv/jetson-inference:r32.7.1
+(we are in container's shell now):
+root@jetson:/jetson-inference#
+```
+
+We need to perform certain operations in the container:
+- Download models:
+```
+# create folders and copy files where the download script expects them:
+root@jetson:/jetson-inference# mkdir -p /jetson-inference/data/networks
+root@jetson:/jetson-inference# cp /jetson-inference/tools/bvlc_googlenet.caffemodel /jetson-inference/data/networks/.
+root@jetson:/jetson-inference# cp /jetson-inference/tools/googlenet.prototxt /jetson-inference/data/networks/.
+# we need to "fake" a labels file so the engine could initialize:
+root@jetson:/jetson-inference# python3 -c "with open('/jetson-inference/data/networks/labels.txt', 'w') as f: [f.write(f'class_{i}\n') for i in range(1000)]"
+root@jetson:/jetson-inference# ll /jetson-inference/data/networks/labels.txt
+-rw-r--r-- 1 root root 9890 Feb 26 17:17 /jetson-inference/data/networks/labels.txt
+root@jetson:/jetson-inference# 
+```
+
+Now we can download models (press Enter to select <OK>):
+```
+root@jetson:/jetson-inference# cd /jetson-inference/tools
+root@jetson:/jetson-inference/tools# ./download-models.sh
+```
+
+<img width="488" height="281" alt="Screenshot from 2026-02-26 11-05-57" src="https://github.com/user-attachments/assets/a8a74303-983d-458e-a96d-8ef750148183" />
+
 
 ## The Stack
 
