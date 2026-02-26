@@ -4,6 +4,17 @@ This document lists my recent status reports, observations, problems, and fixes.
 
 <img width="256" height="384" alt="Sergei-ROS2-mad-scientist" src="https://github.com/user-attachments/assets/cdb05202-3060-4f21-9394-05a0dc8f1bcf" />
 
+### 2026-02-26
+I've been playing with my old Jetson Nano, trying to put it to work on anything AI related. Not much luck, here are my notes:
+- https://github.com/slgrobotics/articubot_one/wiki/Ollama-on-Jetson-Nano
+- https://github.com/slgrobotics/articubot_one/wiki/Jetson-Nano:-%22jetson%E2%80%90inference%22-container
+
+The Ollama on a desktop machine works quite well:
+- https://github.com/slgrobotics/articubot_one/wiki/Ollama-in-Docker-%E2%80%90-isolated
+- https://github.com/slgrobotics/articubot_one/wiki/Docker-on-a-Desktop
+
+More AI to explore, hopefully related to robotics.
+
 ### 2026-02-17
 I finished working on [BNO08x driver](https://github.com/slgrobotics/bno08x_ros2_driver) optimizations, all checked in, submitted a [PR](https://github.com/bnbhat/bno08x_ros2_driver/pull/19) to upstream.
 
