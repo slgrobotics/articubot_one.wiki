@@ -39,9 +39,11 @@ cd; git clone https://github.com/dusty-nv/jetson-containers.git
 Pull the specific image tagged for Nano's L4T version:
 ```
 mkdir ~/my_data
+mkdir ~/my_data_networks
 sudo docker run --runtime nvidia -it --rm \
   --network host \
   --volume ~/my_data:/data \
+  --volume ~/my_data_networks:/jetson-inference/data \
   dustynv/jetson-inference:r32.7.1
 ...
  downloading and extracting 3.52 GB image
@@ -51,7 +53,7 @@ Status: Downloaded newer image for dustynv/jetson-inference:r32.7.1
 root@jetson:/jetson-inference#
 ```
 
-We need to perform certain operations in the container:
+We need to perform certain operations in the container shell:
 - Download models:
 ```
 # create folders and copy files where the download script expects them:
@@ -73,6 +75,44 @@ root@jetson:/jetson-inference/tools# ./download-models.sh
 
 <img width="488" height="281" alt="Screenshot from 2026-02-26 11-05-57" src="https://github.com/user-attachments/assets/a8a74303-983d-458e-a96d-8ef750148183" />
 
+- Perform object recognition (inference):
+```
+cd /jetson-inference/build/aarch64/bin
+./imagenet --model=/jetson-inference/data/networks/bvlc_googlenet.caffemodel \
+           --prototxt=/jetson-inference/data/networks/googlenet.prototxt \
+           --labels=/jetson-inference/data/networks/labels.txt \
+           --input_blob=data \
+           --output_blob=prob \
+           /jetson-inference/examples/my-recognition/polar_bear.jpg \
+           /data/output_bear.jpg
+```
+
+It takes a while the first time. Check `jtop` in another terminal. It should show some GPU usage, even in
+ a "[headless](https://github.com/slgrobotics/articubot_one/wiki/Ollama-on-Jetson-Nano#gui-desktop-vs-ssh---gpu-utilization-monitoring-on-nano)" (`sudo init 3`) mode.
+
+Check the result:
+```
+root@jetson:/jetson-inference/build/aarch64/bin# ll /data
+total 396
+-rw-r--r-- 1 root root 396457 Feb 26 18:02 output_bear.jpg
+```
+
+The resulting image shows up in the mounted host's volume, you can view it (if in `sudo init 5` state):
+```
+jetson@jetson:~$ ll ~/my_data
+total 168
+-rw-r--r--  1 root   root   161688 Feb 26 11:41 output_bear.jpg
+```
+
+You can repeat the command, using "brown_bear.jpg" or "black_bear.jpg" as input. It runs fast.
+You can place other images in host's `~/my_data` and use those images as input.
+
+![output_bear](https://github.com/user-attachments/assets/136d578c-e465-41b5-99ea-33a7c2e93d0e)
+
+
+**Note:** 
+- Once you exit the container shell, the Docker image will survive, but all work you did inside the container will be gone, except for the mounted volumes - the host's `~/my_data` and `~/my_data_networks` folders. So, the downloaded models and related configuration data will persist.
+- If via SSH - copy to your workstation: `scp jetson@jetson.local:~/my_data/output_bear.jpg ~/Downloads/`
 
 ## The Stack
 
@@ -126,14 +166,6 @@ If this version is older than 3.0 (and it is), many modern Docker images (even t
 - The "Python" Problem: This stack (JetPack 4.6) is hard-coded to Python 3.6. Newer AI tools require Python 3.8+, creating the "dependency hell".
 
 **The Path Forward:** To run a Large Language Model (LLM) on this stack, you need a runner that specifically supports CUDA 10.2. **llama.cpp** is currently the best (and only) reliable way to do that on this specific version of the stack on Nano.
-
--------------------------
-
-#### TODO:
-
-- *Howto:* https://www.caplaz.com/jetson-nano-running-llama-cpp/
-- *CPP Patch:* https://gist.github.com/FlorSanders/2cf043f7161f52aa4b18fb3a1ab6022f
-- *Llama.cpp* binaries: https://github.com/FlorSanders/Smart_Offline_LLM_Assistant/raw/jetson-nano/models/llm/llama_binaries.zip
 
 -------------------------
 
