@@ -271,6 +271,8 @@ Standard Ollama distributions often fail to recognize the Nano's GPU entirely du
 Even if loaded, the Nano's 4GB LPDDR4 RAM is shared between the system and GPU, leaving insufficient memory for
 even the smallest modern quantized models to run at a usable speed. 
 
+See [this guide](https://github.com/slgrobotics/articubot_one/wiki/Ollama-on-Jetson-Nano) for details.
+
 -------------------------
 
 Back to [Home](https://github.com/slgrobotics/articubot_one/wiki)
