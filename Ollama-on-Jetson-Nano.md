@@ -1,12 +1,5 @@
 **Note:** Trying to run anything modern on a Jetson Nano is an exercise in futility, akin to reviving a PDP-11.
 
-It is effectively impossible due to:
-
-- *Hardware:* Maxwell architecture is stuck on CUDA 10 (no support for CUDA 11/12).
-- *Software:* Locked to Ubuntu 18.04 with an outdated C++ compiler (7.5.0) and Python 3.6.9.
-- *Dependencies:* Modern llama.cpp and ollama require recent Linux distros and compilers to build.
-- *Incompatibility:* New models like Llama 3.2 cannot be loaded by the legacy versions of llama.cpp that still run on this hardware.
-
 See "[Core Technical Barriers](https://github.com/slgrobotics/articubot_one/wiki/Ollama-on-Jetson-Nano#core-technical-barriers)" at the end.
 
 You've been warned! ;-)
@@ -261,6 +254,8 @@ For more Docker commands see [this guide](https://github.com/slgrobotics/articub
 -------------------------
 
 ### Core Technical Barriers
+
+Why using anything modern with GPU support is practically impossible on Jetson Nano.
 
 **Hardware (Maxwell Architecture):** The Jetson Nano uses the Maxwell GPU architecture, which is officially capped at CUDA 10.2. Modern AI frameworks and libraries (like PyTorch and newer versions of CUDA) now standardly require CUDA 11 or 12 to access optimized kernels and newer data types like bfloat16.
 
