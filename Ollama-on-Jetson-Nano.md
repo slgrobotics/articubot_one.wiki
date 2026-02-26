@@ -1,3 +1,16 @@
+**Note:** Trying to run anything modern on a Jetson Nano is an exercise in futility, akin to reviving a PDP-11.
+
+It is effectively impossible due to:
+
+- *Hardware:* Maxwell architecture is stuck on CUDA 10 (no support for CUDA 11/12).
+- *Software:* Locked to Ubuntu 18.04 with an outdated C++ compiler (7.5.0) and Python 3.6.9.
+- *Dependencies:* Modern llama.cpp and ollama require recent Linux distros and compilers to build.
+- *Incompatibility:* New models like Llama 3.2 cannot be loaded by the legacy versions of llama.cpp that still run on this hardware.
+
+See "Core Technical Barriers" at the end.
+
+You've been warned! ;-)
+
 ## Here is how I tried to ran Ollama on a Jetson Nano
 
 The goal was to run *Ollama* and *Open Web UI*, either with or without Docker Compose containers. Isolation would be nice, but it is not a priority at the moment.
@@ -244,6 +257,27 @@ For more Docker commands see [this guide](https://github.com/slgrobotics/articub
 - https://ollama.com/ - official Ollama site
 - Latest compatible JetPack 4.6.1 + Jetson Linux 32.7.6 https://developer.nvidia.com/jetpack-sdk-466#collapseJetsonNano
 (*Installing JetPack -> SD Card Image Method -> For Jetson Nano Developer Kit: -> Download the SD Card Image*)
+
+-------------------------
+
+### Core Technical Barriers
+
+**Hardware (Maxwell Architecture):** The Jetson Nano uses the Maxwell GPU architecture, which is officially capped at CUDA 10.2. Modern AI frameworks and libraries (like PyTorch and newer versions of CUDA) now standardly require CUDA 11 or 12 to access optimized kernels and newer data types like bfloat16.
+
+**Software (Ubuntu 18.04):** The device is tethered to JetPack 4, which relies on Ubuntu 18.04 LTS.
+This version reached its end-of-standard-support in 2023, leaving users stuck with:
+- Python 3.6.9: Most modern AI libraries (Transformers, PyTorch) now require at least Python 3.8+.
+- GCC 7.5.0: This outdated C++ compiler cannot build the latest high-performance C++ codebases used in modern inference engines.
+
+**Dependencies (llama.cpp & Ollama):** While "[hacks](https://www.caplaz.com/jetson-nano-running-llama-cpp/)" exist to compile
+older versions of llama.cpp using manual GCC [upgrades](https://gist.github.com/FlorSanders/2cf043f7161f52aa4b18fb3a1ab6022f)
+(e.g., to version 8.5), these versions lack the optimizations and compatibility needed for current models.
+Standard Ollama distributions often fail to recognize the Nano's GPU entirely due to the legacy CUDA driver.
+
+**Incompatibility (Llama 3.2+):** New models like Llama 3.2 utilize architectural features and quantization formats
+(like GGUF versions or specific layouts) that legacy inference engines cannot interpret.
+Even if loaded, the Nano's 4GB LPDDR4 RAM is shared between the system and GPU, leaving insufficient memory for
+even the smallest modern quantized models to run at a usable speed. 
 
 -------------------------
 
