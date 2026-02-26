@@ -40,7 +40,7 @@ Pull the specific image tagged for Nano's L4T version:
 ```
 mkdir ~/my_data
 mkdir ~/my_data_networks
-sudo docker run --runtime nvidia -it --rm \
+docker run --runtime nvidia -it --rm \
   --network host \
   --volume ~/my_data:/data \
   --volume ~/my_data_networks:/jetson-inference/data \
@@ -114,7 +114,30 @@ You can place other images in host's `~/my_data` and use those images as input.
 - Once you exit the container shell, the Docker image will survive, but all work you did inside the container will be gone, except for the mounted volumes - the host's `~/my_data` and `~/my_data_networks` folders. So, the downloaded models and related configuration data will persist.
 - If via SSH - copy to your workstation: `scp jetson@jetson.local:~/my_data/output_bear.jpg ~/Downloads/`
 
-## The Stack
+### Subsequent runs
+
+Because you have all configuration and models saved on the host's volumes, repeated runs are easy:
+```
+# run the container with volumes mounted (comes up fast):
+docker run --runtime nvidia -it --rm \
+  --network host \
+  --volume ~/my_data:/data \
+  --volume ~/my_data_networks:/jetson-inference/data \
+  dustynv/jetson-inference:r32.7.1
+root@jetson:/jetson-inference#
+
+# Run the inference:
+root@jetson:/jetson-inference# cd /jetson-inference/build/aarch64/bin
+root@jetson:/jetson-inference/build/aarch64/bin# ./imagenet --model=/jetson-inference/data/networks/bvlc_googlenet.caffemodel \
+            --prototxt=/jetson-inference/data/networks/googlenet.prototxt \
+            --labels=/jetson-inference/data/networks/labels.txt \
+            --input_blob=data \
+            --output_blob=prob \
+            /jetson-inference/examples/my-recognition/polar_bear.jpg \
+            /data/output_bear.jpg
+```
+
+### Explanation: The Stack
 
 here is the stack from the Inference Runner down to the Jetson Nano hardware.
 
@@ -165,7 +188,10 @@ If this version is older than 3.0 (and it is), many modern Docker images (even t
 - The *"Ollama"* Problem: Most ollama Docker images are built for CUDA 11.x or 12.x. Jetson Nano hardware is physically capped at CUDA 10.2. This is why without extra agruments the manifest will be "unknown"—the image was built for a newer "language" than the Nano speaks.
 - The "Python" Problem: This stack (JetPack 4.6) is hard-coded to Python 3.6. Newer AI tools require Python 3.8+, creating the "dependency hell".
 
-**The Path Forward:** To run a Large Language Model (LLM) on this stack, you need a runner that specifically supports CUDA 10.2. **llama.cpp** is currently the best (and only) reliable way to do that on this specific version of the stack on Nano.
+**The Path Forward:** To run a Large Language Model (LLM) on this stack, you need a runner that specifically supports CUDA 10.2. 
+
+**llama.cpp** is currently the best (and only) reliable way to do that on this specific version of the stack on Nano.
+See [this guide](https://github.com/slgrobotics/articubot_one/wiki/Ollama-on-Jetson-Nano) for details.
 
 -------------------------
 
