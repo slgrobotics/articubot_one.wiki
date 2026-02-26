@@ -90,7 +90,7 @@ Docker version 20.10.21, build 20.10.21-0ubuntu1~18.04.3
 
 **5. Install some updates and utilities:**
 ```
-sudo apt install htop python3-pip
+sudo apt install htop python3-pip nvidia-cuda
 pip3 install --upgrade pip
 sudo -H pip3 install --upgrade setuptools
 sudo -H pip3 install docker-compose
