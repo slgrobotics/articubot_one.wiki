@@ -7,11 +7,11 @@ It is effectively impossible due to:
 - *Dependencies:* Modern llama.cpp and ollama require recent Linux distros and compilers to build.
 - *Incompatibility:* New models like Llama 3.2 cannot be loaded by the legacy versions of llama.cpp that still run on this hardware.
 
-See "Core Technical Barriers" at the end.
+See "[Core Technical Barriers](https://github.com/slgrobotics/articubot_one/wiki/Ollama-on-Jetson-Nano#core-technical-barriers)" at the end.
 
 You've been warned! ;-)
 
-## Here is how I tried to ran Ollama on a Jetson Nano
+## Here is how I tried to ran Ollama on a Jetson Nano (not using GPU)
 
 The goal was to run *Ollama* and *Open Web UI*, either with or without Docker Compose containers. Isolation would be nice, but it is not a priority at the moment.
 
@@ -281,4 +281,4 @@ even the smallest modern quantized models to run at a usable speed.
 
 -------------------------
 
-Back to [Home](https://github.com/slgrobotics/articubot_one/wiki)Back to [Home](https://github.com/slgrobotics/articubot_one/wiki)
+Back to [Home](https://github.com/slgrobotics/articubot_one/wiki)
