@@ -4,6 +4,12 @@ This document lists my recent status reports, observations, problems, and fixes.
 
 <img width="256" height="384" alt="Sergei-ROS2-mad-scientist" src="https://github.com/user-attachments/assets/cdb05202-3060-4f21-9394-05a0dc8f1bcf" />
 
+### 2026-03-07
+A deeper dive into image inference on the old (2019) Jetson Nano.
+
+Here is the new repository with the experiment log:
+- https://github.com/slgrobotics/jetson_nano_b01
+
 ### 2026-02-26
 I've been playing with my old Jetson Nano, trying to put it to work on anything AI related. Not much luck, here are my notes:
 - https://github.com/slgrobotics/articubot_one/wiki/Ollama-on-Jetson-Nano
