@@ -55,7 +55,7 @@
     * [[Docker on a Desktop|Docker-on-a-Desktop]]
     * [[Ollama-in-Docker - isolated|Ollama-in-Docker-‐-isolated]]
     * [[Ollama on Jetson Nano|Ollama-on-Jetson-Nano]]
-    * [["jetson inference" on Jetson Nano|Jetson-Nano:-"jetson‐inference"-container]]
+    * [["jetson inference" on Jetson Nano|jetson‐inference-container]]
   * Random Notes
     * [[Conversations with Overlords|Conversations-with-Overlords]]
     * [Behavior Trees in Nav2](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README-BT.md)
