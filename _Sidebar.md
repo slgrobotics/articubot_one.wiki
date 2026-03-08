@@ -56,6 +56,8 @@
     * [[Ollama-in-Docker - isolated|Ollama-in-Docker-‐-isolated]]
     * [[Ollama on Jetson Nano|Ollama-on-Jetson-Nano]]
     * [["jetson inference" on Jetson Nano|jetson‐inference-container]]
+    * [Experiments with Jetson Nano B01](https://github.com/slgrobotics/jetson_nano_b01)
+    * [ROS2: image inference on Nano](https://github.com/slgrobotics/ros2_jetson_nano_inference)
   * Random Notes
     * [[Conversations with Overlords|Conversations-with-Overlords]]
     * [Behavior Trees in Nav2](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README-BT.md)
