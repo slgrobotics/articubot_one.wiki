@@ -1,18 +1,21 @@
-## Running "jetson-inference" container on a Jetson Nano V2
+## Running the "jetson-inference" container on a Jetson Nano B01
 
 This guide summarizes how to successfully run GPU-accelerated AI on a Jetson Nano (JetPack 4.6 / L4T R32.7.1) using Docker, bypassing the broken Python 3.6 scripts and missing manifests.
 
-Much of this text is AI generated, although carefully selected, reviewed and edited by an inferior life form.
+**Note:**
+- The machine, OS, and related experiments are described [here](https://github.com/slgrobotics/articubot_one/wiki/Ollama-on-Jetson-Nano).
+- There is also a way to use a [different setup](https://github.com/slgrobotics/ros2_jetson_nano_inference) to serve requests from a ROS2 node.
+- Portions of this text are AI-generated, although carefully selected, reviewed, and edited by an inferior life form.
 
 ### The Task
 
 "*AI inference is the operational phase where a trained machine learning model applies learned patterns to new, unseen data to make predictions, decisions, or generate content.*"
 
-The task is to find a way to run any AI on the now outdated Jetson Nano. 
-As a proof-of-concept we try to run the following Docker image: `dustynv/jetson-inference:r32.7.1` 
-(see [this](https://github.com/dusty-nv) repository)
+The goal is to find a way to run AI workloads on the now-outdated Jetson Nano.
+As a proof of concept, we attempt to run the following Docker image: `dustynv/jetson-inference:r32.7.1`
+(see [this](https://github.com/dusty-nv) repository).
 
-If it works and uses Nano's GPU (and it does) - that proves that there is a working AI stack for this machine.
+If it works and uses the Nano's GPU (and it does), that proves a working AI stack still exists for this machine.
 
 ### The process
 
