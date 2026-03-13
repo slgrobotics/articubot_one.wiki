@@ -113,7 +113,13 @@ sudo init 5  # Desktop on (you might need to select "LXDE" by clicking on the ge
 
 # Permanently switch Desktop off on reboots, "init 5" will still work:
 sudo systemctl set-default multi-user.target   # boot without GUI (to "init 3" opposed to "init 5")
+# If needed, you can reverse that:
+sudo systemctl set-default graphical.target
 ```
+
+**Note:** this completes the OS installation and configuration. Experiments with Ollama below.
+
+-----------
 
 ### The Ollama installation process - both containers
 
