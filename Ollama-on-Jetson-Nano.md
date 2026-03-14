@@ -51,7 +51,43 @@ sudo apt upgrade   # a lot of stuff will become a bit more recent.
 ```
 I answered "Y" to all notifications about the configuration files updated by the vendor.
 
-**2. Jetson Nano uses RAM for swap. Reassign it to SD card to free some RAM:**
+**2. _Optional:_ Reassign swap to SD card to free some RAM:**
+
+Jetson Nano’s default swap configuration using ZRAM, not a traditional swap file or disk partition.
+This avoids thrashing SD card.
+"*zram*" is a compressed RAM-based swap device. Instead of writing swapped memory pages to disk, the kernel:
+- Compresses the memory page
+- Stores it in RAM inside a special block device
+
+First, check swap status:
+```
+jetson@jetson:~$ free -h
+              total        used        free      shared  buff/cache   available
+Mem:           3.9G        1.0G        1.8G         37M        1.1G        2.7G
+Swap:          1.9G          0B        1.9G
+
+jetson@jetson:~$ swapon --show
+NAME       TYPE        SIZE USED PRIO
+/dev/zram0 partition 494.5M   0B    5
+/dev/zram1 partition 494.5M   0B    5
+/dev/zram2 partition 494.5M   0B    5
+/dev/zram3 partition 494.5M   0B    5
+
+jetson@jetson:~$ cat /proc/swaps
+
+jetson@jetson:~$ vmstat 1
+procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----
+ r  b   swpd   free   buff  cache     si   so    bi    bo   in   cs us sy id wa st
+ 0  0      0 1892784  42100 1062992    0    0   119    46  241  266  3  4 92  1  0
+ 0  0      0 1892644  42100 1063020    0    0     0     0  533  448  1  2 97  0  0
+Note: si = swap in   so = swap out
+
+jetson@jetson:~$ cat /proc/sys/vm/swappiness
+60  # Swappiness controls how aggressively Linux uses swap. "10" is better for embedded systems
+
+```
+
+If changing swap:
 ```
 sudo systemctl disable nvzramconfig
 sudo swapoff -a
@@ -63,6 +99,11 @@ sudo swapon /swapfile
 sudo vi /etc/fstab  # - add the following line at the end:
 /swapfile none swap sw 0 0
 ---
+```
+
+Changing swappiness - edit */etc/sysctl.conf*:
+```
+vm.swappiness=10
 ```
 
 **3. Check if you need to expand file system to use full SD card space.**
