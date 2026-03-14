@@ -36,6 +36,8 @@ https://developer.nvidia.com/embedded/l4t/r32_release_v7.1/jp_4.6.1_b110_sd_card
 
 The download size is 6.6 GB; the extracted image is 13.8 GB. I used the Ubuntu Disks utility on my development machine to create a bootable SD card.
 
+**Tip:** Use a "high endurance" SD card like this: https://www.amazon.com/dp/B07P3D6Y5B - it helps when swapping is enabled.
+
 I used a 64 GB card since Ollama models are quite large (currently I see about 69% utilized), so a 32 GB card would not be sufficient.
 
 After the initial boot, I named the machine "jetson" and created a user account named "jetson".
