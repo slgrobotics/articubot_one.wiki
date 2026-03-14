@@ -4,7 +4,7 @@ See "[Core Technical Barriers](https://github.com/slgrobotics/articubot_one/wiki
 
 You've been warned! ;-)
 
-## Here is how I tried to ran Ollama on a Jetson Nano (not using GPU)
+## Here is how I tried to run Ollama on a Jetson Nano (not using GPU)
 
 The goal was to run *Ollama* and *Open Web UI*, either with or without Docker Compose containers. Isolation would be nice, but it is not a priority at the moment.
 
@@ -36,11 +36,12 @@ https://developer.nvidia.com/embedded/l4t/r32_release_v7.1/jp_4.6.1_b110_sd_card
 
 The download size is 6.6 GB; the extracted image is 13.8 GB. I used the Ubuntu Disks utility on my development machine to create a bootable SD card.
 
-**Tip:** Use a "high endurance" SD card like this: https://www.amazon.com/dp/B07P3D6Y5B - it helps when swapping is enabled.
+**Tip:** Use a "*high endurance*" SD card like this: https://www.amazon.com/dp/B07P3D6Y5B - it helps when swapping is enabled.
 
-I used a 64 GB card since Ollama models are quite large (currently I see about 69% utilized), so a 32 GB card would not be sufficient.
+I used a 64 GB card since Ollama models are quite large (currently I see about 69% utilized), so a 32 GB card would not be sufficient for some experiments.
 
-After the initial boot, I named the machine "jetson" and created a user account named "jetson".
+After the initial boot, I named the machine "*jetson*" and created a user account named "*jetson*".
+Choose "LXDE" Desktop on your first login - it is the lightest on resources.
 
 Then you need to do the following:
 
@@ -128,6 +129,11 @@ jetson@jetson:~$ docker -v
 Docker version 20.10.21, build 20.10.21-0ubuntu1~18.04.3
 ```
 
+Free some space:
+```
+sudo apt autoremove
+```
+
 **5. Install some updates and utilities:**
 ```
 sudo apt install htop python3-pip nvidia-cuda
@@ -141,7 +147,7 @@ htop
 sudo tegrastats
 sudo jtop         # after logout and login no need for "sudo"
 ```
-The `jtop` is very useful when you want to see GPU utilization.
+The `jtop` is very useful when you want to see GPU utilization, 'tegrastats' is most precise.
 
 ### *GUI Desktop* vs. *SSH* - GPU utilization monitoring on Nano
 
@@ -161,6 +167,7 @@ sudo systemctl set-default graphical.target
 ```
 
 **Note:** this completes the OS installation and configuration. Experiments with Ollama below.
+For *ROS2 TCP/IP Server* see [this guide](https://github.com/slgrobotics/jetson_nano_b01/blob/main/README.md).
 
 -----------
 
