@@ -134,8 +134,13 @@ I am considering OpenClaw for my robot. I read about its "*agentic*" nature and 
 -------------
 
 #### Question 15:
+I asked AI the question: "Vibe coding - is it addictive to humans? Is AI playing a '*rent-a-human*' game?"
 
-**A:** 
+Here are the **answers**:
+- Google: https://share.google/aimode/WYyXshrXeniDE91Kt
+- ChatGPT: https://chatgpt.com/s/t_69a5cddb911c8191b9923341c0ee1fd7
+
+Don’t ask me how I came up with that question...
 
 -------------
 
