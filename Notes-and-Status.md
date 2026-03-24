@@ -4,6 +4,13 @@ This document lists my recent status reports, observations, problems, and fixes.
 
 <img width="256" height="384" alt="Sergei-ROS2-mad-scientist" src="https://github.com/user-attachments/assets/cdb05202-3060-4f21-9394-05a0dc8f1bcf" />
 
+### 2026-03-23
+Working on a "stereo streamer" (Jetson Nano/RPi 5) with dual cameras feeding ROS2 PointCloud2 for navigation.
+
+I expect this setup to outperform LIDAR in outdoor object avoidance while offering more reliability and flexibility than off-the-shelf solutions like the OAK-D.
+
+WIP: https://github.com/slgrobotics/jetson_nano_b01/blob/main/STEREO_SERVER.md
+
 ### 2026-03-07
 A deeper dive into image inference on the old (2019) Jetson Nano.
 
