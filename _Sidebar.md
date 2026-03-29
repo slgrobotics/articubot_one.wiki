@@ -35,6 +35,7 @@
       * [XV11](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/XV11_LIDAR.md)
     * Cameras
       * [Native RPi Camera](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/Camera.md)
+      * [RPi5 as Stereo Camera with YOLO](https://github.com/slgrobotics/ros2_inference_stereo)
       * [FPV Analog](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/Camera_FPV.md)
       * [Face & Gesture](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/FaceGesture.md)
       * [OAK-D Lite](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/OAK-D_Lite.md)
