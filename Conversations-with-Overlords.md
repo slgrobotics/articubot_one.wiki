@@ -145,8 +145,9 @@ Don’t ask me how I came up with that question...
 -------------
 
 #### Question 16:
+I have a ROS2 robot that operates outdoors using GPS, Nav2, Behavior trees. I may implement some kind of wandering or patrolling logic. I want to limit its movements to an area that is limited by geofence. Is there a standard package that operates on geofence idea? 
 
-**A:** 
+**A:** https://chatgpt.com/s/t_69dbc2e8d4488191a7fac822d7587d8d
 
 -------------
 
