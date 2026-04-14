@@ -147,7 +147,14 @@ Don’t ask me how I came up with that question...
 #### Question 16:
 I have a ROS2 robot that operates outdoors using GPS, Nav2, Behavior trees. I may implement some kind of wandering or patrolling logic. I want to limit its movements to an area that is limited by geofence. Is there a standard package that operates on geofence idea? 
 
-**A:** https://chatgpt.com/s/t_69dbc2e8d4488191a7fac822d7587d8d
+**A:**
+- https://chatgpt.com/s/t_69dbc2e8d4488191a7fac822d7587d8d - prior art research, general architecture ideas
+- https://chatgpt.com/s/t_69dbc5a5c1708191acec350226530e18 - sketch a concrete architecture for my repo
+
+> I prefer geofence logic to be a separate package. Is it a good idea? Keeping in mind that other functions will be in other new packages (like patrolling) and some will be integrated in existing packages (like BT plugins) - let's draft the geofence package first.
+- https://chatgpt.com/s/t_69dbc73cb7a08191bb25232f15d0cbb8 - deeper dive, project detalization
+- https://chatgpt.com/s/t_69dbcc48dc70819196424eae8b6c6b43 - project creation minutiae
+- https://github.com/slgrobotics/ros2_geofence_manager - resulting *ROS2 Geofence Manager* package
 
 -------------
 
