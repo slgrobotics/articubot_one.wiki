@@ -25,31 +25,29 @@ We assume:
 If you just want to run a **simulation in Gazebo**, or need to set up your Desktop with ROS Jazzy -
 see [ROS2 Jazzy Setup](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/ROS-Jazzy) (no robot hardware required).
 
-## Here are the robots:
+## Here are the ROS2 robots:
 
-### Seggy
+#### Seggy
+- An indoors "*smart table*" Seggy is described here: [Docs/Seggy](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy)
 
-An indoors "*tablebot*" Seggy is described here:
-[Docs/Seggy](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy)
+#### Dragger
+- The outdoorsy robot Dragger (Raspberry 5, GPS) is described here: [Docs/Dragger](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Dragger)
 
-### Dragger
+#### Plucky (retired)
+- An indoors mapper robot Plucky is described here: [Docs/Plucky](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Plucky)
 
-The outdoorsy robot Dragger (Raspberry 5, GPS) is described here:
-[Docs/Dragger](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Dragger)
-
-### Plucky (retired)
-
-An indoors mapper robot Plucky is described here:
-[Docs/Plucky](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Plucky)
-
-### The Venerable _Create 1_ Turtlebot, now Jazzified
-
-Classic Turtlebot, a visitor from the ancient times, running on Raspberry 3B under ROS2 Jazzy:
+#### The Venerable _Create 1_ Turtlebot, now Jazzified
+- Classic Turtlebot, a visitor from the ancient times, running on Raspberry 3B under ROS2 Jazzy:
 [Docs/Create1](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Create1)
 
-### "Make Your Own" robot
+#### "Make Your Own" robot
+- This section describes how to make a differential drive [robot](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/MakeYourOwn) "from scratch" - out of widely available parts.
 
-This section describes how to make a differential drive [robot](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/MakeYourOwn) "from scratch" - out of widely available parts.
+## PX4 Autopilot based robots:
+
+- A robotized *Husqvarna Z254F* zero-turn mower - a.k.a. "[Crazed Rhino](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Lawnmower/CrazedRhino.md)" - legacy, now retired
+
+- My current attempt to mow grass - [Grassroamer](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Lawnmower/README.md).
 
 ---------
 
