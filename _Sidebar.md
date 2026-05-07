@@ -52,6 +52,7 @@
   * Lawnmowers (under PX4 Autopilot)
     * [Crazed Rhino (retired)](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Lawnmower/CrazedRhino.md)
     * [GrassRoamer](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Lawnmower/README.md)
+    * [Path Planner](https://github.com/slgrobotics/path_planner/blob/main/README.md)
   * AI and Docker
     * [[Docker on a Desktop|Docker-on-a-Desktop]]
     * [[Ollama-in-Docker - isolated|Ollama-in-Docker-‐-isolated]]
