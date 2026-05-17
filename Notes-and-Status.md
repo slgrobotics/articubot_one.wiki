@@ -4,6 +4,16 @@ This document lists my recent status reports, observations, problems, and fixes.
 
 <img width="256" height="384" alt="Sergei-ROS2-mad-scientist" src="https://github.com/user-attachments/assets/cdb05202-3060-4f21-9394-05a0dc8f1bcf" />
 
+### 2026-05-17
+
+I am on a "*Grass Mowing Leave*" from ROS - periodically working on [GrassRoamer](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Lawnmower/README.md) and only occasionally on ROS2 projects.
+
+Ubuntu 26.04 is full steam, and ROS2 [Lyrical Luth](https://docs.ros.org/en/rolling/Releases/Release-Lyrical-Luth.html) LTS is expected soon.
+
+**Note:** it is not yet possible to do `apt release-update` 24.04 -> 26.04 - until 26.04.01 is released, likely in September. Only clean installs supported so far.
+
+Meanwhile, please visit [HB Robotics Knowledge Base](https://wimblerobotics.github.io/) - star it and [contribute](https://wimblerobotics.github.io/contributing/).
+
 ### 2026-03-23
 Working on a "stereo streamer" (Jetson Nano/RPi 5) with dual cameras feeding ROS2 PointCloud2 for navigation.
 
