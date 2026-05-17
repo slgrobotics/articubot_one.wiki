@@ -2,6 +2,8 @@
 
 ## Robots Bringup - Wiki
 
+> **Important:** This guide provides educational information for DIY robotics projects, which carry inherent risks, including electrical, battery, and mechanical hazards. **_The author assumes no liability for damages or injuries resulting from the use or misuse of this information_**. Users proceed entirely at their own risk.
+
 **Note:**
 - please take a moment to review [[current Notes and Project status|Notes-and-Status]]
 - the sidebar on the right mostly links to legacy documentation repository. Its content will be ultimately moved here; meanwhile use *"back"* button or keep this page in a separate tab. 
