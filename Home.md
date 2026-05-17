@@ -111,6 +111,10 @@ Enjoy, and have fun! Build more robots! ;-)
 
 ## Useful links
 
+**HB Robotics Knowledge Base (Michael Wimble):**
+
+https://wimblerobotics.github.io/
+
 **Articulated Robotics (Josh Newans):**
 
 https://articulatedrobotics.xyz/category/build-a-mobile-robot-with-ros
