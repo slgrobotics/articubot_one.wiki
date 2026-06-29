@@ -23,6 +23,7 @@
     * [Plucky (retired)](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Plucky)
   * Make Your Own Robot
     * [How To](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/MakeYourOwn)
+    * [MockBots](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Create1/MockBots.md)
   * Sensors
     * IMUs
       * [[Tips and Lessons|IMUs-‐-Tips-and-Lessons]]
