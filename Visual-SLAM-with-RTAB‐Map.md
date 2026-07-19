@@ -13,7 +13,7 @@ sudo apt install ros-$ROS_DISTRO-rtabmap-ros
 ```
 Note, that *rtabmap_rviz* GUI is also installed (to be used on Dev machine).
 
-### On Seggy robot ([dev](https://github.com/slgrobotics/articubot_one/tree/dev) branch)
+### On [Seggy](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy) robot - indoors ([dev](https://github.com/slgrobotics/articubot_one/tree/dev) branch)
 There are three common launch files:
 - `launch/oakd.launch.py`
 - `launch/rtabmap.launch.py`
@@ -31,13 +31,125 @@ ros2 launch articubot_one rtabmap.launch.py delete_db_on_start:=true database_pa
 ```
 
 #### Quick Topics Check:
-Your robot should publish the following topics:
-- `/odometry/local`  (originally `/odometry/filtered`)
-- `/oak/rgb/image_rect`
-- `/oak/stereo/image_raw`
-- `/oak/rgb/camera_info`
+Your robot should at least publish the following topics:
+- `/odometry/local`  (originally `/odometry/filtered`) type: `nav_msgs/msg/Odometry`
+- `/oak/rgb/image_rect` type: `sensor_msgs/msg/Image`
+- `/oak/stereo/image_raw` type: `sensor_msgs/msg/Image`
+- `/oak/rgb/camera_info` type: `sensor_msgs/msg/CameraInfo`
 
 The other subscribers, such as `/gps/fix`, `/imu/data`, AprilTag topics, and goal topics, are optional interfaces provided by the RTAB-Map node. You only need to publish to them if you want to use the corresponding functionality.
+
+Full list:
+```
+ros@seggy:~/robot_ws$ ros2 node info /rtabmap/rtabmap
+/rtabmap/rtabmap
+  Subscribers:
+    /detections: apriltag_msgs/msg/AprilTagDetectionArray
+    /gps/fix: sensor_msgs/msg/NavSatFix
+    /imu/data: sensor_msgs/msg/Imu
+    /oak/rgb/camera_info: sensor_msgs/msg/CameraInfo
+    /oak/rgb/image_rect: sensor_msgs/msg/Image
+    /oak/stereo/image_raw: sensor_msgs/msg/Image
+    /odometry/local: nav_msgs/msg/Odometry
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rtabmap/apriltag/detections: apriltag_msgs/msg/AprilTagDetectionArray
+    /rtabmap/aruco/detections: aruco_msgs/msg/MarkerArray
+    /rtabmap/aruco_opencv/detections: aruco_opencv_msgs/msg/ArucoDetection
+    /rtabmap/global_pose: geometry_msgs/msg/PoseWithCovarianceStamped
+    /rtabmap/goal: geometry_msgs/msg/PoseStamped
+    /rtabmap/goal_node: rtabmap_msgs/msg/Goal
+    /rtabmap/initialpose: geometry_msgs/msg/PoseWithCovarianceStamped
+    /rtabmap/landmark_detection: rtabmap_msgs/msg/LandmarkDetection
+    /rtabmap/landmark_detections: rtabmap_msgs/msg/LandmarkDetections
+    /rtabmap/rtabmap/republish_node_data: std_msgs/msg/Int32MultiArray
+    /user_data_async: rtabmap_msgs/msg/UserData
+  Publishers:
+    /diagnostics: diagnostic_msgs/msg/DiagnosticArray
+    /goal_pose: geometry_msgs/msg/PoseStamped
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+    /rtabmap/cloud_ground: sensor_msgs/msg/PointCloud2
+    /rtabmap/cloud_map: sensor_msgs/msg/PointCloud2
+    /rtabmap/cloud_obstacles: sensor_msgs/msg/PointCloud2
+    /rtabmap/global_path: nav_msgs/msg/Path
+    /rtabmap/global_path_nodes: rtabmap_msgs/msg/Path
+    /rtabmap/goal_reached: std_msgs/msg/Bool
+    /rtabmap/grid_prob_map: nav_msgs/msg/OccupancyGrid
+    /rtabmap/info: rtabmap_msgs/msg/Info
+    /rtabmap/labels: visualization_msgs/msg/MarkerArray
+    /rtabmap/landmarks: geometry_msgs/msg/PoseArray
+    /rtabmap/local_grid_empty: sensor_msgs/msg/PointCloud2
+    /rtabmap/local_grid_ground: sensor_msgs/msg/PointCloud2
+    /rtabmap/local_grid_obstacle: sensor_msgs/msg/PointCloud2
+    /rtabmap/local_path: nav_msgs/msg/Path
+    /rtabmap/local_path_nodes: rtabmap_msgs/msg/Path
+    /rtabmap/localization_pose: geometry_msgs/msg/PoseWithCovarianceStamped
+    /rtabmap/map: nav_msgs/msg/OccupancyGrid
+    /rtabmap/mapData: rtabmap_msgs/msg/MapData
+    /rtabmap/mapGraph: rtabmap_msgs/msg/MapGraph
+    /rtabmap/mapOdomCache: rtabmap_msgs/msg/MapGraph
+    /rtabmap/mapPath: nav_msgs/msg/Path
+    /rtabmap/octomap_binary: octomap_msgs/msg/Octomap
+    /rtabmap/octomap_empty_space: sensor_msgs/msg/PointCloud2
+    /rtabmap/octomap_full: octomap_msgs/msg/Octomap
+    /rtabmap/octomap_global_frontier_space: sensor_msgs/msg/PointCloud2
+    /rtabmap/octomap_grid: nav_msgs/msg/OccupancyGrid
+    /rtabmap/octomap_ground: sensor_msgs/msg/PointCloud2
+    /rtabmap/octomap_obstacles: sensor_msgs/msg/PointCloud2
+    /rtabmap/octomap_occupied_space: sensor_msgs/msg/PointCloud2
+    /tf: tf2_msgs/msg/TFMessage
+  Service Servers:
+    /rtabmap/rtabmap/add_link: rtabmap_msgs/srv/AddLink
+    /rtabmap/rtabmap/backup: std_srvs/srv/Empty
+    /rtabmap/rtabmap/cancel_goal: std_srvs/srv/Empty
+    /rtabmap/rtabmap/cleanup_local_grids: rtabmap_msgs/srv/CleanupLocalGrids
+    /rtabmap/rtabmap/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /rtabmap/rtabmap/detect_more_loop_closures: rtabmap_msgs/srv/DetectMoreLoopClosures
+    /rtabmap/rtabmap/get_map: nav_msgs/srv/GetMap
+    /rtabmap/rtabmap/get_map_data: rtabmap_msgs/srv/GetMap
+    /rtabmap/rtabmap/get_map_data2: rtabmap_msgs/srv/GetMap2
+    /rtabmap/rtabmap/get_node_data: rtabmap_msgs/srv/GetNodeData
+    /rtabmap/rtabmap/get_nodes_in_radius: rtabmap_msgs/srv/GetNodesInRadius
+    /rtabmap/rtabmap/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /rtabmap/rtabmap/get_parameters: rcl_interfaces/srv/GetParameters
+    /rtabmap/rtabmap/get_plan: nav_msgs/srv/GetPlan
+    /rtabmap/rtabmap/get_plan_nodes: rtabmap_msgs/srv/GetPlan
+    /rtabmap/rtabmap/get_prob_map: nav_msgs/srv/GetMap
+    /rtabmap/rtabmap/get_type_description: type_description_interfaces/srv/GetTypeDescription
+    /rtabmap/rtabmap/global_bundle_adjustment: rtabmap_msgs/srv/GlobalBundleAdjustment
+    /rtabmap/rtabmap/list_labels: rtabmap_msgs/srv/ListLabels
+    /rtabmap/rtabmap/list_parameters: rcl_interfaces/srv/ListParameters
+    /rtabmap/rtabmap/load_database: rtabmap_msgs/srv/LoadDatabase
+    /rtabmap/rtabmap/log_debug: std_srvs/srv/Empty
+    /rtabmap/rtabmap/log_error: std_srvs/srv/Empty
+    /rtabmap/rtabmap/log_info: std_srvs/srv/Empty
+    /rtabmap/rtabmap/log_warning: std_srvs/srv/Empty
+    /rtabmap/rtabmap/octomap_binary: octomap_msgs/srv/GetOctomap
+    /rtabmap/rtabmap/octomap_full: octomap_msgs/srv/GetOctomap
+    /rtabmap/rtabmap/pause: std_srvs/srv/Empty
+    /rtabmap/rtabmap/publish_map: rtabmap_msgs/srv/PublishMap
+    /rtabmap/rtabmap/remove_label: rtabmap_msgs/srv/RemoveLabel
+    /rtabmap/rtabmap/reset: std_srvs/srv/Empty
+    /rtabmap/rtabmap/resume: std_srvs/srv/Empty
+    /rtabmap/rtabmap/set_goal: rtabmap_msgs/srv/SetGoal
+    /rtabmap/rtabmap/set_label: rtabmap_msgs/srv/SetLabel
+    /rtabmap/rtabmap/set_mode_localization: std_srvs/srv/Empty
+    /rtabmap/rtabmap/set_mode_mapping: std_srvs/srv/Empty
+    /rtabmap/rtabmap/set_parameters: rcl_interfaces/srv/SetParameters
+    /rtabmap/rtabmap/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+    /rtabmap/rtabmap/trigger_new_map: std_srvs/srv/Empty
+    /rtabmap/rtabmap/update_parameters: std_srvs/srv/Empty
+  Service Clients:
+    /rtabmap/rtabmap/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /rtabmap/rtabmap/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /rtabmap/rtabmap/get_parameters: rcl_interfaces/srv/GetParameters
+    /rtabmap/rtabmap/list_parameters: rcl_interfaces/srv/ListParameters
+    /rtabmap/rtabmap/set_parameters: rcl_interfaces/srv/SetParameters
+    /rtabmap/rtabmap/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Action Servers:
+
+  Action Clients:
+```
 
 #### Running GUI on the Dev machine:
 ```
@@ -45,7 +157,7 @@ ros2 launch articubot_one rtabmap_viz.launch.py
 ```
 <img src="https://github.com/user-attachments/assets/b1cca4da-163e-4982-a32a-c9744371a337" />
 
-### On Dragger robot - outdoors ([dev](https://github.com/slgrobotics/articubot_one/tree/dev) branch)
+### On [Dragger](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Dragger) robot - outdoors ([dev](https://github.com/slgrobotics/articubot_one/tree/dev) branch)
 
 TBD
 
