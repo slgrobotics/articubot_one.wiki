@@ -66,3 +66,4 @@
     * [Behavior Trees in Nav2](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README-BT.md)
     * [[Behavior Tree for Gesture and Face Detection Sensor|Behavior-Tree-for-Gesture-and-Face-Detection-Sensor]]
     * [Husarnet Global VPN](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README-Husarnet.md)
+    * [[Visual SLAM with RTAB Map|Visual-SLAM-with-RTAB‐Map]]
