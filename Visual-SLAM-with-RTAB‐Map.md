@@ -11,7 +11,7 @@ Use the binaries, on robot's RPi and on Dev machine:
 ```
 sudo apt install ros-$ROS_DISTRO-rtabmap-ros
 ```
-Note, that rtabmap_rviz GUI is also installed (to be used on Dev machine).
+Note, that *rtabmap_rviz* GUI is also installed (to be used on Dev machine).
 
 ### On Seggy robot ([dev](https://github.com/slgrobotics/articubot_one/tree/dev) branch)
 There are three common launch files:
@@ -25,7 +25,7 @@ Seggy's launch files are modified to start:
 
 **Note:** RTAB-Map is disabled by default: `'rtabmap_enabled', default='false'`
 
-On Seggy you can either set 'rtabmap_enabled', or run RTAB-Map from a separate terminal:
+On Seggy you can either set `'rtabmap_enabled'` to `true`, or run RTAB-Map from a separate terminal:
 ```
 ros2 launch articubot_one rtabmap.launch.py delete_db_on_start:=true database_path:=$HOME/.ros/seggy_lab.db
 ```
@@ -35,6 +35,10 @@ Running GUI on the Dev machine:
 ros2 launch articubot_one rtabmap_viz.launch.py
 ```
 <img src="https://github.com/user-attachments/assets/b1cca4da-163e-4982-a32a-c9744371a337" />
+
+### On Dragger robot - outdoors ([dev](https://github.com/slgrobotics/articubot_one/tree/dev) branch)
+
+TBD
 
 ## RTAB-Map ROS2 and Nav2 Integration *(AI generated notes)*
 
