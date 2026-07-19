@@ -13,11 +13,11 @@ sudo apt install ros-$ROS_DISTRO-rtabmap-ros
 ```
 Note, that rtabmap_rviz GUI is also installed (to be used on Dev machine).
 
-### On Seggy robot (dev branch)
+### On Seggy robot ([dev](https://github.com/slgrobotics/articubot_one/tree/dev) branch)
 There are three common launch files:
-- launch/oakd.launch.py
-- launch/rtabmap.launch.py
-- launch/rtabmap_viz.launch.py   (use on Dev machine)
+- `launch/oakd.launch.py`
+- `launch/rtabmap.launch.py`
+- `launch/rtabmap_viz.launch.py`   (use on Dev machine)
 
 Seggy's launch files are modified to start:
 - OAK-D Lite: `robots/seggy/launch/seggy.sensors.launch.py`
@@ -34,8 +34,9 @@ Running GUI on the Dev machine:
 ```
 ros2 launch articubot_one rtabmap_viz.launch.py
 ```
+<img src="https://github.com/user-attachments/assets/b1cca4da-163e-4982-a32a-c9744371a337" />
 
-## RTAB-Map ROS2 and Nav2 Integration
+## RTAB-Map ROS2 and Nav2 Integration *(AI generated notes)*
 
 RTAB-Map integrates very well with Nav2 and is one of the most commonly used SLAM systems for camera-based navigation in ROS 2.
 
