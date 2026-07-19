@@ -30,7 +30,16 @@ On Seggy you can either set `'rtabmap_enabled'` to `true`, or run RTAB-Map from 
 ros2 launch articubot_one rtabmap.launch.py delete_db_on_start:=true database_path:=$HOME/.ros/seggy_lab.db
 ```
 
-Running GUI on the Dev machine:
+#### Quick Topics Check:
+Your robot should publish the following topics:
+- `/odometry/local`  (originally `/odometry/filtered`)
+- `/oak/rgb/image_rect`
+- `/oak/stereo/image_raw`
+- `/oak/rgb/camera_info`
+
+The other subscribers, such as `/gps/fix`, `/imu/data`, AprilTag topics, and goal topics, are optional interfaces provided by the RTAB-Map node. You only need to publish to them if you want to use the corresponding functionality.
+
+#### Running GUI on the Dev machine:
 ```
 ros2 launch articubot_one rtabmap_viz.launch.py
 ```
