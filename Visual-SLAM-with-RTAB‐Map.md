@@ -33,11 +33,13 @@ ros2 launch articubot_one rtabmap.launch.py delete_db_on_start:=true database_pa
 #### Quick Topics Check:
 Your robot should at least publish the following topics:
 - `/odometry/local`  (originally `/odometry/filtered`) type: `nav_msgs/msg/Odometry`
-- `/oak/rgb/image_rect` type: `sensor_msgs/msg/Image`
-- `/oak/stereo/image_raw` type: `sensor_msgs/msg/Image`
+- `/oak/rgb/image_rect` type: `sensor_msgs/msg/Image` - regular RGB image
+- `/oak/stereo/image_raw` type: `sensor_msgs/msg/Image` - this is actually **depth image**
 - `/oak/rgb/camera_info` type: `sensor_msgs/msg/CameraInfo`
 
 The other subscribers, such as `/gps/fix`, `/imu/data`, AprilTag topics, and goal topics, are optional interfaces provided by the RTAB-Map node. You only need to publish to them if you want to use the corresponding functionality.
+
+Viewing images: `ros2 run rqt_image_view rqt_image_view`
 
 Full list:
 ```
