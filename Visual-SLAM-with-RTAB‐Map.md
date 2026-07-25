@@ -27,7 +27,7 @@ Seggy's launch files are modified to start:
 
 On Seggy you can either set `'rtabmap_enabled'` to `true`, or run RTAB-Map from a separate terminal:
 ```
-ros2 launch articubot_one rtabmap.launch.py delete_db_on_start:=true database_path:=$HOME/.ros/seggy_lab.db
+ros2 launch articubot_one rtabmap.launch.py delete_db_on_start:=true database_path:=$HOME/.ros/rtabmap.db
 ```
 
 #### Quick Topics Check:
@@ -161,7 +161,31 @@ ros2 launch articubot_one rtabmap_viz.launch.py
 
 ### On [Dragger](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Dragger) robot - outdoors ([dev](https://github.com/slgrobotics/articubot_one/tree/dev) branch)
 
-TBD
+Unlike Seggy, Dragger relies on video, camera info and depth topics published by a separate Raspberry Pi with dual cameras.
+
+Dragger's launch files are modified to start:
+- RTAB-Map: `robots/dragger/launch/dragger.localizers.launch.py`
+
+**Note:** RTAB-Map is disabled by default: `'rtabmap_enabled', default='false'`
+
+On Dragger you can either set `'rtabmap_enabled'` to `true`, or run RTAB-Map from a separate terminal:
+```
+ros2 launch articubot_one rtabmap.launch.py delete_db_on_start:=true database_path:=$HOME/.ros/rtabmap.db \
+    rgb_topic:=/camera/image_raw \
+    depth_topic:=/stereo/depth/image_rect_raw \
+    camera_info_topic:=/camera/camera_info
+```
+
+#### Quick Topics Check:
+Dragger at least publish the following topics:
+- `/odometry/local`  (originally `/odometry/filtered`) type: `nav_msgs/msg/Odometry`
+- `/camera/image_raw` type: `sensor_msgs/msg/Image` - regular RGB image
+- `/stereo/depth/image_rect_raw` type: `sensor_msgs/msg/Image` - this is actually **depth image**
+- `/camera/camera_info` type: `sensor_msgs/msg/CameraInfo`
+
+The other subscribers, such as `/gps/fix`, `/imu/data`, AprilTag topics, and goal topics, are optional interfaces provided by the RTAB-Map node. You only need to publish to them if you want to use the corresponding functionality.
+
+Viewing images: `ros2 run rqt_image_view rqt_image_view`
 
 ## RTAB-Map ROS2 and Nav2 Integration *(AI generated notes)*
 
