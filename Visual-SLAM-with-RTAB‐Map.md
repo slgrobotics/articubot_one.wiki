@@ -199,18 +199,19 @@ Dragger's launch files are modified to start:
 
 On Dragger you can either set `'rtabmap_enabled'` to `true`, or run RTAB-Map from a separate terminal:
 ```
-ros2 launch articubot_one rtabmap.launch.py delete_db_on_start:=true database_path:=$HOME/.ros/rtabmap.db \
-    rgb_topic:=/camera/image_raw \
-    depth_topic:=/stereo/depth/image_rect_raw \
-    camera_info_topic:=/camera/camera_info
+ros2 launch articubot_one rtabmap.launch.py \
+ delete_db_on_start:=true database_path:=$HOME/.ros/rtabmap.db \
+ rgb_topic:=/camera_stereo/rgb/image_raw \
+ depth_topic:=/camera_stereo/depth/image_rect_raw \
+ camera_info_topic:=/camera_stereo/camera_info \
 ```
 
 #### Quick Topics Check:
 Dragger at least publish the following topics:
 - `/odometry/local`  (originally `/odometry/filtered`) type: `nav_msgs/msg/Odometry`
-- `/camera/image_raw` type: `sensor_msgs/msg/Image` - regular RGB image
-- `/stereo/depth/image_rect_raw` type: `sensor_msgs/msg/Image` - this is actually **depth image**
-- `/camera/camera_info` type: `sensor_msgs/msg/CameraInfo`
+- `/camera_stereo/image_raw` type: `sensor_msgs/msg/Image` - regular RGB image
+- `/camera_stereo/depth/image_rect_raw` type: `sensor_msgs/msg/Image` - this is actually **depth image**
+- `/camera_stereo/camera_info` type: `sensor_msgs/msg/CameraInfo`
 
 The other subscribers, such as `/gps/fix`, `/imu/data`, AprilTag topics, and goal topics, are optional interfaces provided by the RTAB-Map node. You only need to publish to them if you want to use the corresponding functionality.
 
