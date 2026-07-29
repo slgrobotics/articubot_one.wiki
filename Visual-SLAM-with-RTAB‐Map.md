@@ -17,6 +17,8 @@ Note, that *rtabmap_rviz* GUI is also installed (to be used on Dev machine).
 
 See [this guide](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/OAK-D_Lite.md#simulation-in-gazebo) - Seggy uses simulated OAK-D Lite camera.
 
+<img alt="Seggy_rtabmap_sim" src="https://github.com/user-attachments/assets/ac1edf87-0e1c-4fc2-979f-ff75f93daa31" />
+
 On Dragger commands are slightly different, as it runs [camera_stereo](https://github.com/slgrobotics/articubot_one/blob/dev/description/camera_stereo.xacro) simulation:
 ```
 cd robot_ws
