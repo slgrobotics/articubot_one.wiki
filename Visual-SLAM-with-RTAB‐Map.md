@@ -13,6 +13,33 @@ sudo apt install ros-$ROS_DISTRO-rtabmap-ros
 ```
 Note, that *rtabmap_rviz* GUI is also installed (to be used on Dev machine).
 
+### Running Gazebo simulation ([dev](https://github.com/slgrobotics/articubot_one/tree/dev) branch)
+
+See [this guide](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/OAK-D_Lite.md#simulation-in-gazebo) - Seggy uses simulated OAK-D Lite camera.
+
+On Dragger commands are slightly different, as it runs [camera_stereo](https://github.com/slgrobotics/articubot_one/blob/dev/description/camera_stereo.xacro) simulation:
+```
+cd robot_ws
+colcon build;
+source install/setup.bash;
+ros2 launch articubot_one dragger_sim.launch.py
+```
+
+In a fresh terminal run RTAB-Map (Dragger's `camera_stereo` is described [here](https://github.com/slgrobotics/ros2_inference_stereo)):
+```
+ros2 launch articubot_one rtabmap.launch.py \
+ delete_db_on_start:=true database_path:=$HOME/.ros/rtabmap.db \
+ rgb_topic:=/camera_stereo/rgb/image_raw \
+ depth_topic:=/camera_stereo/depth/image_rect_raw \
+ camera_info_topic:=/camera_stereo/camera_info \
+ use_sim_time:=true
+```
+
+And in anoter terminal - RTAB-Map viewer:
+```
+ros2 launch articubot_one rtabmap_viz.launch.py
+```
+
 ### On [Seggy](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy) robot - indoors ([dev](https://github.com/slgrobotics/articubot_one/tree/dev) branch)
 There are three common launch files:
 - `launch/oakd.launch.py`
@@ -161,7 +188,7 @@ ros2 launch articubot_one rtabmap_viz.launch.py
 
 ### On [Dragger](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Dragger) robot - outdoors ([dev](https://github.com/slgrobotics/articubot_one/tree/dev) branch)
 
-Unlike Seggy, Dragger relies on video, camera info and depth topics published by a separate Raspberry Pi with dual cameras.
+Unlike Seggy, Dragger relies on video, camera info and depth topics published by a separate Raspberry Pi with [dual cameras](https://github.com/slgrobotics/ros2_inference_stereo).
 
 Dragger's launch files are modified to start:
 - RTAB-Map: `robots/dragger/launch/dragger.localizers.launch.py`
