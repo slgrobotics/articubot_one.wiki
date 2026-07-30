@@ -202,10 +202,11 @@ Dragger's launch files are modified to start:
 On Dragger you can either set `'rtabmap_enabled'` to `true`, or run RTAB-Map from a separate terminal:
 ```
 ros2 launch articubot_one rtabmap.launch.py \
- delete_db_on_start:=true database_path:=$HOME/.ros/rtabmap.db \
- rgb_topic:=/camera_stereo/rgb/image_raw \
- depth_topic:=/camera_stereo/depth/image_rect_raw \
- camera_info_topic:=/camera_stereo/camera_info \
+   delete_db_on_start:=true database_path:=$HOME/.ros/rtabmap.db \
+   rgb_topic:=/camera_stereo/rgb/image_raw \
+   depth_topic:=/camera_stereo/depth/image_rect_raw \
+   camera_info_topic:=/camera_stereo/camera_info \
+   publish_tf_map:=false
 ```
 
 #### Quick Topics Check:
