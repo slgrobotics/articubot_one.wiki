@@ -37,12 +37,12 @@ ros2 launch articubot_one rtabmap.launch.py \
  use_sim_time:=true
 ```
 
-And in anoter terminal - RTAB-Map viewer:
+And in another terminal - RTAB-Map viewer:
 ```
 ros2 launch articubot_one rtabmap_viz.launch.py
 ```
 
-### On [Seggy](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy) robot - indoors ([dev](https://github.com/slgrobotics/articubot_one/tree/dev) branch)
+## On [Seggy](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy) robot - indoors ([dev](https://github.com/slgrobotics/articubot_one/tree/dev) branch)
 There are three common launch files:
 - `launch/oakd.launch.py`
 - `launch/rtabmap.launch.py`
@@ -72,7 +72,11 @@ The other subscribers, such as `/gps/fix`, `/imu/data`, AprilTag topics, and goa
 
 Viewing images: `ros2 run rqt_image_view rqt_image_view`
 
-Full list:
+**Full list:**
+
+<details>
+<summary>Click to expand the list</summary>
+
 ```
 ros@seggy:~/robot_ws$ ros2 node info /rtabmap/rtabmap
 /rtabmap/rtabmap
@@ -184,17 +188,35 @@ ros@seggy:~/robot_ws$ ros2 node info /rtabmap/rtabmap
   Action Clients:
 ```
 
+</details>
+
 #### Running GUI on the Dev machine:
 ```
 ros2 launch articubot_one rtabmap_viz.launch.py
 ```
 <img src="https://github.com/user-attachments/assets/b1cca4da-163e-4982-a32a-c9744371a337" />
 
-### On [Dragger](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Dragger) robot - outdoors ([dev](https://github.com/slgrobotics/articubot_one/tree/dev) branch)
+## On [Dragger](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Dragger) robot - outdoors ([dev](https://github.com/slgrobotics/articubot_one/tree/dev) branch)
 
-Unlike Seggy, Dragger relies on video, camera info and depth topics published by a separate Raspberry Pi with [dual cameras](https://github.com/slgrobotics/ros2_inference_stereo).
+<img alt="Screenshot from 2026-08-07 11-10-10" src="https://github.com/user-attachments/assets/d879a22e-a026-411e-bf84-97871b54dc25" />
 
-Dragger's launch files are modified to start:
+Unlike Seggy, Dragger relies on video, camera info and depth topics published by a separate Raspberry Pi.
+
+It can either use OAK-D Lite, or [dual cameras](https://github.com/slgrobotics/ros2_inference_stereo).
+
+### Option 1: using OAK-D Lite
+
+The second Raspbberry Pi 5 runs DepthAI [stack](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/OAK-D_Lite.md) and common RTAB-Map launch:
+```
+ros2 launch articubot_one dragger.oakd.launch.py
+ros2 launch articubot_one rtabmap.launch.py delete_db_on_start:=true
+```  
+A Gigabit [Ethernet hub](https://www.amazon.com/dp/B00A121WN6) between the RPi's ensures fast connection (ping < 0.2 ms),
+and travel router - reliable [WiFi link](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/WiFi_Logger_Visualizer.md#wifi-testing-and-benchmarking).
+
+### Option 2: using [Dual cameras](https://github.com/slgrobotics/ros2_inference_stereo)
+
+Dragger's [launch files](https://github.com/slgrobotics/articubot_one/tree/dev/robots/dragger/launch) are modified to start dual cameras:
 - RTAB-Map: `robots/dragger/launch/dragger.localizers.launch.py`
 
 **Note:** RTAB-Map is disabled by default: `'rtabmap_enabled', default='false'`
