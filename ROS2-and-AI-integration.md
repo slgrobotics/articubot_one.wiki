@@ -72,9 +72,9 @@ Allowing a generative AI model to send raw commands directly to hardware is inhe
 - **Enforce Middleware Clamping:** Ensure your MCP server or a separate ROS node acts as a safety guardrail—clamping the maximum linear/angular velocities (cmd_vel) and checking for immediate proximity to obstacles.
 - **Semantic Constraints:** Rather than letting the AI input arbitrary $(x,y)$ coordinates, consider exposing tools that only accept pre-defined semantic locations (e.g., *go_to_location(zone="kitchen"))* so the AI cannot command the robot to drive off a ledge or into a restricted area.
 
-## DFRobot HUSKYLENS 2 as an MCP Server
+## Using DFRobot _HUSKYLENS 2_ as an MCP Server
 
-> How does DFRobot HUSKYLENS 2 fits into this arhitecture?
+> How does DFRobot HUSKYLENS 2 fit into this architecture?
 
 The [DFRobot HUSKYLENS 2](https://www.dfrobot.com/product-2995.html) fits into this setup perfectly by serving as an edge-AI hardware accelerator and specialized sensor node for your robot. It acts as a dedicated bridge for the robot's physical perception, while your Nav2 workspace acts as the bridge for its physical actions.
 
@@ -96,7 +96,7 @@ If you combine your _Nav2 MCP server_ with the _HuskyLens 2 MCP sensor_, you cre
 ```
                     ┌──────────────────────────────┐
                     │      AI Agent / LLM          │
-                    │  (e.g., Claude 3.5 Sonnet)    │
+                    │  (e.g., Claude 3.5 Sonnet)   │
                     └──────────────┬───────────────┘
                                    │
               ┌────────────────────┴────────────────────┐
