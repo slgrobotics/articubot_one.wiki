@@ -14,22 +14,22 @@ Sources:
 An MCP Server (*Model Context Protocol Server*) is a specialized backend service that acts as a universal adapter, securely connecting AI models to external data sources, APIs, and software tools. Originally introduced by [[Anthropic](https://www.anthropic.com/news/model-context-protocol)](https://www.anthropic.com/news/model-context-protocol), it functions like a "USB-C port for AI tools," giving Large Language Models (LLMs) a standardized way to read fresh data and take real-world actions without needing custom, brittle integration code for every single app.
 
 #### 💡 Why Do We Need MCP Servers?
-Before MCP, developers faced a massive scalability issue called the N × M integration problem. If you had 5 different AI models (like Claude, GPT-4, Gemini) and 5 external tools (like GitHub, PostgreSQL, Slack), you had to write 25 separate, custom integrations to make them all talk to each other.
-With MCP, you write one MCP Server for your tool. Any AI client or model that understands the protocol can immediately discover and use that tool, dropping the integrations down to a simple N + M equation.
+_Before MCP_, developers faced a massive scalability issue called the N × M integration problem. If you had 5 different AI models (like Claude, GPT-4, Gemini) and 5 external tools (like GitHub, PostgreSQL, Slack), you had to write 25 separate, custom integrations to make them all talk to each other.
+_With MCP_, you write one MCP Server for your tool. Any AI client or model that understands the protocol can immediately discover and use that tool, dropping the integrations down to a simple N + M equation.
 
 #### ⚙️ How an MCP Server Works
 The architecture utilizes a straightforward client-server setup:
 
-* The MCP Host / Client: This is the AI application you interact with (e.g., an AI-powered IDE like Cursor, or a chatbot). It translates your natural language requests into structured protocol commands.
-* The MCP Server: This is a lightweight, standalone service sitting in front of your data. It tells the AI exactly what capabilities it has and handles the heavy lifting of fetching data or running commands.
-* The Communication: They talk using standard, lightweight JSON-RPC 2.0 messages over simple command-line streams (stdio) or web connections (HTTP/SSE).
+* The MCP **Host** / Client: This is the AI application you interact with (e.g., an AI-powered IDE like Cursor, or a chatbot). It translates your natural language requests into structured protocol commands.
+* The MCP **Server**: This is a lightweight, standalone service sitting in front of your data. It tells the AI exactly what capabilities it has and handles the heavy lifting of fetching data or running commands.
+* The **Communication**: They talk using standard, lightweight JSON-RPC 2.0 messages over simple command-line streams (stdio) or web connections (HTTP/SSE).
 
 #### 🛠️ What Does an MCP Server Expose to AI?
 An MCP server serves three core building blocks to an AI model:
 
-* Resources: Raw, read-only data data sources that the AI can look at for context (e.g., local files, database logs, API documentation).
-* Tools: Executable functions that allow the AI to actively do things (e.g., compile code, write a file, send a Slack message, calculate a budget).
-* Prompts: Pre-defined templates or shortcuts that guide how the AI interacts with the tool or frames its questions.
+* **Resources**: Raw, read-only data data sources that the AI can look at for context (e.g., local files, database logs, API documentation).
+* **Tools**: Executable functions that allow the AI to actively do things (e.g., compile code, write a file, send a Slack message, calculate a budget).
+* **Prompts**: Pre-defined templates or shortcuts that guide how the AI interacts with the tool or frames its questions.
 
 ## ROS2/Nav2 robot as an MCP Server 
 
@@ -41,11 +41,11 @@ An MCP server serves three core building blocks to an AI model:
 
 Instead of building an MCP server from scratch, you can deploy a ready-made bridge that connects your running Nav2 stack to an LLM:
 
-- [nav2_mcp_server](https://github.com/ajtudela/nav2_mcp_server) (by Alberto Tudela)
+- [nav2_mcp_server](https://github.com/ajtudela/nav2_mcp_server) (by *Alberto Tudela*)
 This is a dedicated, open-source MCP server explicitly tailored for Nav2. It sits on top of your ROS 2 workspace, interacts with rclpy, and exposes Nav2 functionalities directly to MCP clients.
 - [ros-mcp-server / RobotMCP](https://github.com/robotmcp/ros-mcp-server)
    A broader ecosystem that connects LLMs (like Claude, ChatGPT, or Gemini) to any ROS/ROS 2 robot. It has built-in examples showing an AI agent executing high-level tasks like "Grab a Coke from the fridge and go to the living room" by stringing together Nav2 goals and MoveIt manipulation commands.
-- [Amazing-ROS-2-MCP](https://discourse.openrobotics.org/t/amazing-ros-2-mcp-native-ros-2-mcp-server-for-ai-assisted-robotics-agents/55270) A native rclpy implementation that doesn't rely on rosbridge. It handles native ROS 2 graph introspection, Nav2 waypoint following, and includes built-in hardware safety guardrails (like velocity clamping so the AI can't accidentally command your robot to crash at full speed).
+- [Amazing-ROS-2-MCP](https://github.com/proxi666/amazing-ros2-mcp) A native rclpy implementation that doesn't rely on rosbridge. It handles native ROS 2 graph introspection, Nav2 waypoint following, and includes built-in hardware safety guardrails (like velocity clamping so the AI can't accidentally command your robot to crash at full speed).
 
 #### 🗺️ How the AI "Sees" and "Commands" Your Nav2 Stack
 
