@@ -239,9 +239,19 @@ You can write a short Python script that registers both your Nav2 actions and yo
 
 Here is a conceptual example using the FastMCP framework:
 ```
-from mcp.server.fastmcp import FastMCPfrom huskylib import HuskyLensLibrary # Standard library to talk to HuskyLens over I2C/UARTimport rclpyfrom geometry_msgs.msg import PoseStamped
-# Initialize MCP Servermcp = FastMCP("Robot_Unified_Server")
-# Initialize HuskyLens via I2C (adjust protocol/address as needed)hl = HuskyLensLibrary("I2C", "", address=0x32) 
+# --- Unified MCP Server: HUSKYLENS and Nav2 Tools ---
+
+import rclpyfrom geometry_msgs.msg
+import PoseStamped
+from mcp.server.fastmcp import FastMCP
+# Standard library to talk to HuskyLens over I2C/UART
+from huskylib import HuskyLensLibrary
+
+# Initialize MCP Server
+mcp = FastMCP("Robot_Unified_Server")
+# Initialize HuskyLens via I2C (adjust protocol/address as needed)
+hl = HuskyLensLibrary("I2C", "", address=0x32) 
+
 # --- HUSKYLENS TOOLS (Bridged over I2C) ---
 
 @mcp.tool()def get_camera_vision_results() -> str:
@@ -276,12 +286,14 @@ from mcp.server.fastmcp import FastMCPfrom huskylib import HuskyLensLibrary # St
         hl.algorithmSelect(mode_mapping[mode])
         return f"Successfully switched camera to {mode} mode."
     return "Invalid mode requested."
+
 # --- NAV2 TOOLS (Bridged over ROS 2) ---
 
 @mcp.tool()def navigate_to_waypoint(x: float, y: float) -> str:
     """Commands the robot to drive to a specific map coordinate."""
     # Your existing ROS2 rclpy code to send a Nav2 Goal goes here...
     return f"Robot navigation to X:{x}, Y:{y} initiated."
+
 if __name__ == "__main__":
     mcp.run(transport="stdio")
 ```
