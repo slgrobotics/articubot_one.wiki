@@ -119,9 +119,178 @@ If you combine your _Nav2 MCP server_ with the _HuskyLens 2 MCP sensor_, you cre
 #### 🛠️ Hardware Integration with ROS 2
 To get this hardware talking to your robot, you would typically connect the HuskyLens 2 to your main robot controller via its standard UART or I2C interface.
 
-You can then write a lightweight ROS 2 node that reads the sensor data and exposes it to your central MCP environment.
-
 Because the HuskyLens 2 handles all the heavy 6 TOPS AI lifting locally, your main robot CPU stays completely free to handle real-time Nav2 costmap updates, SLAM, and localization.
+
+## How HuskyLens 2 built-in MCP server is used
+
+> HuskyLens 2 has an MCP server built-in. How it will be used in this architecture?
+
+Because the HuskyLens 2 has a built-in MCP server, it does not need to pass raw image pixels or data over _I2C/UART_ to a middleman just to talk to an AI. Instead, it becomes a first-class network citizen in your architecture.
+
+By installing the optional Wi-Fi 6 module, the HuskyLens 2 connects directly to your local network and hosts a Server-Sent Events (SSE) HTTP endpoint (typically `http://<huskylens_ip>:3000/sse`).
+
+Here is exactly how this built-in server is used and integrated into your robot's architecture:
+
+#### 📡 1. The Multi-Server Architecture
+Instead of having one massive server, your architecture will use a Multi-Server Client Setup.
+Your central AI agent framework (running in the cloud or on a powerful local machine using an MCP client like [Cherry Studio](https://wiki.dfrobot.com/sen0638/docs/22605) or an agent framework like LangChain) connects to both servers simultaneously:
+
+   1. Your Nav2 MCP Server: Connected via stdio/network to handle robot movement (navigate_to_pose).
+   2. The HuskyLens 2 Built-in MCP Server: Connected via Wi-Fi SSE to handle visual perception.
+```
+                      ┌────────────────────────┐
+                      │    AI Central Client   │
+                      │  (e.g., Cherry Studio) │
+                      └───────────┬────────────┘
+                                  │
+         ┌────────────────────────┴────────────────────────┐
+ (Via Local Network)                               (Via Wi-Fi SSE)
+         │                                                 │
+┌────────▼──────────────┐                         ┌────────▼──────────────┐
+│  Robot PC (Nav2 Stack)│                         │      HUSKYLENS 2      │
+│  Exposes Action Tools │                         │ Exposes Vision Tools  │
+└───────────────────────┘                         └───────────────────────┘
+```
+#### 🛠️ 2. The Native MCP Tools Exposed by HuskyLens 2
+When the AI client hooks into the HuskyLens 2 URL, the device natively feeds the LLM a set of pre-defined, executable Tools:
+
+* get_result: This is the primary perception tool. When called by the AI, HuskyLens 2 bypasses raw streaming and returns a clean, structured JSON "brief" summarizing exactly what its 6 TOPS chip is seeing:
+```
+{
+  "timestamp": 17183920,
+  "current_algorithm": "object_recognition",
+  "matches": [
+    {"label": "delivery_box", "confidence": 0.92, "bbox": [120, 45, 50, 50]},
+    {"label": "human_face", "id": 1, "name": "John", "emotion": "neutral"}
+  ]
+}
+```
+
+* switch_application & application_list: The AI can actively reconfigure the camera on the fly. If the AI is looking for lines, it commands the camera to switch to line_tracking. If it's verifying an ID card, it commands it to switch to ocr or qr_code.
+* take_photo: Triggers the onboard camera to capture an image and store it to its SD card, or feeds the snapshot back to a Vision-LLM for complex reasoning.
+
+#### 🔄 3. How the LLM Orchestrates Both Servers
+Because both your navigation stack and your camera speak the exact same language (MCP), the AI agent can intelligently orchestrate them in a sequential chain.
+
+#### The Execution Flow:
+
+   1. The **Prompt**: You tell the AI: _"Go check if John is in the office, and if he looks happy."_
+   2. **Navigation**: The AI scans its tools, chooses the Nav2 server, and calls navigate_to_pose(office_x, office_y). It waits for the robot to arrive.
+   3. **Configuration**: Once at the office, the AI calls the HuskyLens tool `switch_application(application="face_recognition")`.
+   4. **Perception**: The AI calls get_result. The HuskyLens 2 returns: `{"name": "John", "emotion": "happy"}`.
+   5. The **Final Report**: The AI concludes the loop and responds to you in plain English: _"I have navigated to the office. I found John, and he appears to be in a good mood!"_
+
+#### 💡 Why this is a Breakthrough for Robotics
+Traditionally, to achieve this, you had to write a massive ROS node that listened to custom camera topics, filtered out bounding boxes, mapped IDs to names, and then sent a custom payload to an AI.
+
+With the built-in MCP server on the HuskyLens 2, the sensor handles its own AI communication layer. Your ROS 2 robot stack is completely unburdened by video processing pipelines, allowing your main robot CPU to focus entirely on deterministic control, safety limits, and navigation.
+
+To get started, do you want to look at how to configure Cherry Studio to pair the HuskyLens 2 network address with your LLM API keys, or would you prefer to see how to align your robot's semantic maps with the coordinate space the camera sees?
+
+**Useful links:**
+- https://www.youtube.com/watch?v=mrrSIrVURC8&t=138
+- https://www.electromaker.io/blog/article/huskylens-2-plus-vs-huskylens-2-are-the-add-ons-worth-it
+- https://wiki.dfrobot.com/sen0638/docs/22605
+- https://www.hackster.io/roni-bandini/huskylens-2-model-context-protocol-mcp-3675ac
+- https://www.dfrobot.com/huskylens/huskylens2
+- https://www.youtube.com/watch?v=wylEehOJMps&t=360
+- https://www.youtube.com/watch?v=buPT0hNFsJ8
+- https://www.dfrobot.com/blog-18898.html
+
+## When HuskyLens 2 cannot use its WiFi interface
+
+> What if I don't want to use HuskyLens 2 WiFi, it is connected to I2C, but need to use its MCP Server?
+
+If you want to keep the HuskyLens 2 isolated from your Wi-Fi network and connected purely via I2C or UART, you can still use its MCP features!
+However, because the built-in MCP server relies on the Wi-Fi module to host its network endpoints, you will need to use a Proxy Architecture. 
+
+Your main Robot PC (the one running Nav2) will act as a bridge: it reads the raw data over I2C, wraps it, and hosts a combined local MCP server on behalf of the camera.
+
+Here is how you can set this up efficiently:
+
+#### 📡 The Proxy Architecture
+Instead of the AI Client talking directly to two separate network devices, it talks to a single, unified MCP Server running locally on your Robot PC.
+```
+┌────────────────────────┐
+│    AI Central Client   │ (e.g., Claude Desktop, Cherry Studio)
+└───────────┬────────────┘
+            │
+            │ (Local network / stdio transport)
+┌───────────▼────────────┐
+│      Robot PC          │ ◄─── Runs your Unified MCP Server (Python/C++)
+└─────┬────────────▲─────┘
+      │            │
+      │ (Internal) │ (Physical I2C / UART Bus)
+      ▼            ▼
+┌───────────┐┌───────────┐
+│Nav2 Stack ││HUSKYLENS 2│
+└───────────┘└───────────┘
+```
+
+#### 🛠️ Step-by-Step Implementation
+To build this, you will write a lightweight Python MCP server on your robot using the official Python MCP SDK.
+#### 1. Install the Dependencies
+On your robot PC, install the MCP library and the HuskyLens Python library (which handles reading the I2C registers):
+```
+pip install mcp huskylib
+```
+#### 2. Write the Unified MCP Server
+You can write a short Python script that registers both your Nav2 actions and your HuskyLens I2C readings as MCP tools.
+
+Here is a conceptual example using the FastMCP framework:
+```
+from mcp.server.fastmcp import FastMCPfrom huskylib import HuskyLensLibrary # Standard library to talk to HuskyLens over I2C/UARTimport rclpyfrom geometry_msgs.msg import PoseStamped
+# Initialize MCP Servermcp = FastMCP("Robot_Unified_Server")
+# Initialize HuskyLens via I2C (adjust protocol/address as needed)hl = HuskyLensLibrary("I2C", "", address=0x32) 
+# --- HUSKYLENS TOOLS (Bridged over I2C) ---
+
+@mcp.tool()def get_camera_vision_results() -> str:
+    """Gets the tracked objects, faces, or lines currently seen by the HuskyLens camera."""
+    # Read the hardware directly over I2C
+    blocks = hl.command_request_blocks()
+    
+    if not blocks:
+        return "Camera sees nothing in its current mode."
+        
+    # Format the physical I2C payload into clean JSON text for the LLM
+    results = []
+    for block in blocks:
+        results.append({
+            "id": block.ID,
+            "x_center": block.xCenter,
+            "y_center": block.yCenter,
+            "width": block.width,
+            "height": block.height
+        })
+    return str(results)
+
+@mcp.tool()def change_camera_mode(mode: str) -> str:
+    """Changes the HuskyLens AI algorithm. Options: face_recognition, object_tracking, line_tracking."""
+    # Map the LLM's text request to the camera's hardware commands
+    mode_mapping = {
+        "face_recognition": "ALGORITHM_FACE_RECOGNITION",
+        "object_tracking": "ALGORITHM_OBJECT_TRACKING",
+        "line_tracking": "ALGORITHM_LINE_TRACKING"
+    }
+    if mode in mode_mapping:
+        hl.algorithmSelect(mode_mapping[mode])
+        return f"Successfully switched camera to {mode} mode."
+    return "Invalid mode requested."
+# --- NAV2 TOOLS (Bridged over ROS 2) ---
+
+@mcp.tool()def navigate_to_waypoint(x: float, y: float) -> str:
+    """Commands the robot to drive to a specific map coordinate."""
+    # Your existing ROS2 rclpy code to send a Nav2 Goal goes here...
+    return f"Robot navigation to X:{x}, Y:{y} initiated."
+if __name__ == "__main__":
+    mcp.run(transport="stdio")
+```
+
+#### 🏆 Advantages of this Approach
+
+* **Air-gapped / Secure**: Your camera has zero network footprint. It cannot be scanned, hacked, or lose Wi-Fi connection in a dead zone.
+* **Unified State**: Because one python script controls both Nav2 and the camera, you can write "macro" tools. For example, you could create a tool called search_room_for_object() that rotates the robot 360 degrees while continuously reading the HuskyLens I2C data, returning a single final answer to the LLM.
+* **Lower Latency**: I2C/UART communication between the camera and your single-board computer is incredibly fast and immune to local Wi-Fi congestion.
 
 --------------------------
 
