@@ -185,14 +185,12 @@ Traditionally, to achieve this, you had to write a massive ROS node that listene
 
 With the built-in MCP server on the HuskyLens 2, the sensor handles its own AI communication layer. Your ROS 2 robot stack is completely unburdened by video processing pipelines, allowing your main robot CPU to focus entirely on deterministic control, safety limits, and navigation.
 
-To get started, do you want to look at how to configure Cherry Studio to pair the HuskyLens 2 network address with your LLM API keys, or would you prefer to see how to align your robot's semantic maps with the coordinate space the camera sees?
-
 **Useful links:**
+- https://www.dfrobot.com/huskylens/huskylens2
 - https://www.youtube.com/watch?v=mrrSIrVURC8&t=138
 - https://www.electromaker.io/blog/article/huskylens-2-plus-vs-huskylens-2-are-the-add-ons-worth-it
 - https://wiki.dfrobot.com/sen0638/docs/22605
 - https://www.hackster.io/roni-bandini/huskylens-2-model-context-protocol-mcp-3675ac
-- https://www.dfrobot.com/huskylens/huskylens2
 - https://www.youtube.com/watch?v=wylEehOJMps&t=360
 - https://www.youtube.com/watch?v=buPT0hNFsJ8
 - https://www.dfrobot.com/blog-18898.html
@@ -229,11 +227,13 @@ Instead of the AI Client talking directly to two separate network devices, it ta
 
 #### 🛠️ Step-by-Step Implementation
 To build this, you will write a lightweight Python MCP server on your robot using the official Python MCP SDK.
+
 #### 1. Install the Dependencies
 On your robot PC, install the MCP library and the HuskyLens Python library (which handles reading the I2C registers):
 ```
 pip install mcp huskylib
 ```
+
 #### 2. Write the Unified MCP Server
 You can write a short Python script that registers both your Nav2 actions and your HuskyLens I2C readings as MCP tools.
 
