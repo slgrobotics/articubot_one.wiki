@@ -7,9 +7,10 @@
 > what is MCP server in AI?
 
 Sources: 
-[1](https://cloud.google.com/discover/what-is-model-context-protocol)
-[2](https://youtu.be/cGuyrANVi4A?si=3gp_kqUvccnkIyaw)
-[3](https://www.databricks.com/blog/what-is-model-context-protocol)
+[1](https://www.youtube.com/watch?v=oblaHqULUHk)
+[2](https://cloud.google.com/discover/what-is-model-context-protocol)
+[3](https://youtu.be/cGuyrANVi4A?si=3gp_kqUvccnkIyaw)
+[4](https://www.databricks.com/blog/what-is-model-context-protocol)
 
 An MCP Server (*Model Context Protocol Server*) is a specialized backend service that acts as a universal adapter, securely connecting AI models to external data sources, APIs, and software tools. Originally introduced by [[Anthropic](https://www.anthropic.com/news/model-context-protocol)](https://www.anthropic.com/news/model-context-protocol), it functions like a "USB-C port for AI tools," giving Large Language Models (LLMs) a standardized way to read fresh data and take real-world actions without needing custom, brittle integration code for every single app.
 
