@@ -55,6 +55,7 @@
     * [GrassRoamer](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Lawnmower/README.md)
     * [Path Planner](https://github.com/slgrobotics/path_planner/blob/main/README.md)
   * AI and Docker
+    * [[ROS2/Nav2 and AI Integration|ROS2-and-AI-integration]]
     * [[Docker on a Desktop|Docker-on-a-Desktop]]
     * [[Ollama-in-Docker - isolated|Ollama-in-Docker-‐-isolated]]
     * [[Ollama on Jetson Nano|Ollama-on-Jetson-Nano]]
