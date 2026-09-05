@@ -84,15 +84,15 @@ The device fits into your AI-commanded robot ecosystem in two distinct ways:
 
 #### 1. The Local MCP Sensor Node (Providing "Structured" Context)
 When you connect an LLM to a robot, sending a raw, continuous HD video feed over the network to the AI cloud is slow, expensive, and latency-heavy.
-The HuskyLens 2 has a built-in MCP service designed specifically to solve this. Instead of sending a raw image snapshot, it processes the video locally and exposes structured MCP Resources to the LLM.
+The HuskyLens 2 has a **built-in MCP service** designed specifically to solve this. Instead of sending a raw image snapshot, it processes the video locally and exposes structured MCP Resources to the LLM.
 
 - The **Raw View**: A standard camera sends a massive grid of pixels.
 - The **HuskyLens MCP View**: The sensor tells the LLM through the Model Context Protocol: "I currently see a delivery_box at bounding box [X, Y] and User_John standing 2 meters away."
 
-This structured text/JSON data is exactly what LLMs need to make fast, context-aware decisions.
+This structured _text/JSON_ data is exactly what LLMs need to make fast, context-aware decisions.
 
 #### 2. Upgrading the AI Robot's Runtime Loop
-If you combine your Nav2 MCP server with the HuskyLens 2 MCP sensor, you create a highly efficient, bidirectional loop where the AI can seamlessly observe and act:
+If you combine your _Nav2 MCP server_ with the _HuskyLens 2 MCP sensor_, you create a highly efficient, bidirectional loop where the AI can seamlessly observe and act:
 ```
                     ┌──────────────────────────────┐
                     │      AI Agent / LLM          │
@@ -110,11 +110,11 @@ If you combine your Nav2 MCP server with the HuskyLens 2 MCP sensor, you create 
 
 #### Example Scenario: _"Go find my keys"_
 
-   1. The **Observation**: The LLM queries the HuskyLens 2 MCP resource: get_visible_objects().
-   2. The **Processing**: The HuskyLens 2 uses its local object-tracking or custom YOLO model to scan the room. It replies to the LLM: {"objects": ["couch", "coffee_table"], "keys_detected": false}.
-   3. The **Logic**: The LLM reasons: "I don't see the keys in the living room. I need to check the kitchen."
-   4. The **Action**: The LLM invokes your Nav2 MCP tool: navigate_to_pose(kitchen_x, kitchen_y).
-   5. The Loop Repeats: Once Nav2 signals that the robot has arrived, the LLM queries the HuskyLens 2 again to scan the new room.
+   1. The **Observation**: The LLM queries the HuskyLens 2 MCP resource: `get_visible_objects()`.
+   2. The **Processing**: The HuskyLens 2 uses its local object-tracking or custom YOLO model to scan the room. It replies to the LLM: `{"objects": ["couch", "coffee_table"], "keys_detected": false}`.
+   3. The **Logic**: The LLM reasons: _"I don't see the keys in the living room. I need to check the kitchen."_
+   4. The **Action**: The LLM invokes your Nav2 MCP tool: `navigate_to_pose(kitchen_x, kitchen_y)`.
+   5. The Loop Repeats: 🔄 Once Nav2 signals that the robot has arrived, the LLM queries the HuskyLens 2 again to scan the new room.
 
 #### 🛠️ Hardware Integration with ROS 2
 To get this hardware talking to your robot, you would typically connect the HuskyLens 2 to your main robot controller via its standard UART or I2C interface.
