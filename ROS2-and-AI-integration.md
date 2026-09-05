@@ -72,6 +72,57 @@ Allowing a generative AI model to send raw commands directly to hardware is inhe
 - **Enforce Middleware Clamping:** Ensure your MCP server or a separate ROS node acts as a safety guardrail—clamping the maximum linear/angular velocities (cmd_vel) and checking for immediate proximity to obstacles.
 - **Semantic Constraints:** Rather than letting the AI input arbitrary $(x,y)$ coordinates, consider exposing tools that only accept pre-defined semantic locations (e.g., *go_to_location(zone="kitchen"))* so the AI cannot command the robot to drive off a ledge or into a restricted area.
 
+## DFRobot HUSKYLENS 2 as an MCP Server
+
+> How does DFRobot HUSKYLENS 2 fits into this arhitecture?
+
+The [DFRobot HUSKYLENS 2](https://www.dfrobot.com/product-2995.html) fits into this setup perfectly by serving as an edge-AI hardware accelerator and specialized sensor node for your robot. It acts as a dedicated bridge for the robot's physical perception, while your Nav2 workspace acts as the bridge for its physical actions.
+
+Instead of your robot's main computer (like a _Raspberry Pi_ or _Jetson_) burning CPU cycles running heavy computer vision models, the HuskyLens 2 uses its onboard 6 TOPS AI processor to detect objects, faces, or gestures entirely on-device.
+
+The device fits into your AI-commanded robot ecosystem in two distinct ways:
+
+#### 1. The Local MCP Sensor Node (Providing "Structured" Context)
+When you connect an LLM to a robot, sending a raw, continuous HD video feed over the network to the AI cloud is slow, expensive, and latency-heavy.
+The HuskyLens 2 has a built-in MCP service designed specifically to solve this. Instead of sending a raw image snapshot, it processes the video locally and exposes structured MCP Resources to the LLM.
+
+- The **Raw View**: A standard camera sends a massive grid of pixels.
+- The **HuskyLens MCP View**: The sensor tells the LLM through the Model Context Protocol: "I currently see a delivery_box at bounding box [X, Y] and User_John standing 2 meters away."
+
+This structured text/JSON data is exactly what LLMs need to make fast, context-aware decisions.
+
+#### 2. Upgrading the AI Robot's Runtime Loop
+If you combine your Nav2 MCP server with the HuskyLens 2 MCP sensor, you create a highly efficient, bidirectional loop where the AI can seamlessly observe and act:
+```
+                    ┌──────────────────────────────┐
+                    │      AI Agent / LLM          │
+                    │  (e.g., Claude 3.5 Sonnet)    │
+                    └──────────────┬───────────────┘
+                                   │
+              ┌────────────────────┴────────────────────┐
+       MCP Resources (Perception)                 MCP Tools (Action)
+              │                                         │
+   ┌──────────▼──────────┐                   ┌──────────▼──────────┐
+   │    HUSKYLENS 2      │                   │  ROS 2 / Nav2 Stack │
+   │  AI Vision Sensor   │                   │  Robot Movement     │
+   └─────────────────────┘                   └─────────────────────┘
+```
+
+#### Example Scenario: _"Go find my keys"_
+
+   1. The **Observation**: The LLM queries the HuskyLens 2 MCP resource: get_visible_objects().
+   2. The **Processing**: The HuskyLens 2 uses its local object-tracking or custom YOLO model to scan the room. It replies to the LLM: {"objects": ["couch", "coffee_table"], "keys_detected": false}.
+   3. The **Logic**: The LLM reasons: "I don't see the keys in the living room. I need to check the kitchen."
+   4. The **Action**: The LLM invokes your Nav2 MCP tool: navigate_to_pose(kitchen_x, kitchen_y).
+   5. The Loop Repeats: Once Nav2 signals that the robot has arrived, the LLM queries the HuskyLens 2 again to scan the new room.
+
+#### 🛠️ Hardware Integration with ROS 2
+To get this hardware talking to your robot, you would typically connect the HuskyLens 2 to your main robot controller via its standard UART or I2C interface.
+
+You can then write a lightweight ROS 2 node that reads the sensor data and exposes it to your central MCP environment.
+
+Because the HuskyLens 2 handles all the heavy 6 TOPS AI lifting locally, your main robot CPU stays completely free to handle real-time Nav2 costmap updates, SLAM, and localization.
+
 --------------------------
 
 *To Be Continued*
