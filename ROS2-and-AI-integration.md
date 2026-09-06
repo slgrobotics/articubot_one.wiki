@@ -2,6 +2,14 @@
 
 > this page is a result of research, mostly including AI chats
 
+Contents:
+- [Foundation: What is MCP Server](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#foundation-what-is-mcp-server)
+- [ROS2/Nav2 robot as an MCP Server](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#ros2nav2-robot-as-an-mcp-server)
+- [Using DFRobot HUSKYLENS 2 as an MCP Server](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#using-dfrobot-huskylens-2-as-an-mcp-server)
+- [How HuskyLens 2 built-in MCP server is used](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#how-huskylens-2-built-in-mcp-server-is-used)
+- [When HuskyLens 2 cannot use its WiFi interface](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#when-huskylens-2-cannot-use-its-wifi-interface)
+- [Best MCP Server Solution](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#best-mcp-server-solution)
+
 ## Foundation: What is MCP Server
 
 > what is MCP server in AI?
