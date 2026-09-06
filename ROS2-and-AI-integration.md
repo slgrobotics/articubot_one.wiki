@@ -251,7 +251,10 @@ pip install mcp huskylib
 You can write a short Python script that registers both your Nav2 actions and your HuskyLens I2C readings as MCP tools.
 
 Here is a conceptual example using the FastMCP framework:
-```
+<details>
+<summary>Click <b>here</b> to expand the code</summary>
+
+```python
 # --- Unified MCP Server: HUSKYLENS and Nav2 Tools ---
 
 import rclpyfrom geometry_msgs.msg
@@ -310,6 +313,8 @@ hl = HuskyLensLibrary("I2C", "", address=0x32)
 if __name__ == "__main__":
     mcp.run(transport="stdio")
 ```
+
+</details>
 
 #### 🏆 Advantages of this Approach
 
@@ -459,7 +464,12 @@ Here is how the LLM, MCP, Nav2 Behavior Tree, and HuskyLens 2 handle a complex c
 #### Code Implementation Example
 The _nav2_mcp_server_ project allows you to pass a custom behavior_tree file path as part of your navigation goals.
 Here is how your Python MCP bridge registers and maps a custom behavior tree execution tool:
-```
+
+<details>
+<summary>Click <b>here</b> to expand the code</summary>
+
+```python
+
 from mcp.server.fastmcp import FastMCP
 from nav2_msgs.action import NavigateToPose
 from rclpy.action import ActionClient
@@ -492,6 +502,9 @@ from rclpy.action import ActionClient
 if __name__ == "__main__":
     mcp.run(transport="stdio")
 ```
+
+</details>
+
 #### Why This Pattern Survives Long-Term
 Routing custom behaviors through Nav2 Behavior Trees rather than coding raw loops directly into the LLM protects your hardware. 
 If the network drops or the cloud AI stalls mid-task, your robot will not get stuck blindly driving forward into an obstacle. 
