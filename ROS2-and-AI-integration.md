@@ -503,7 +503,7 @@ The local Nav2 BT will immediately detect the timeout or costmap obstacle and sa
 
 > Explain to a 5 years old why directly commanding `cmd_vel` by LLM via MCP is a really bad idea.
 
-<img width="1312" height="1199" alt="ChatGPT Image Sep 6, 2026, 10_59_30 AM" src="https://github.com/user-attachments/assets/a17cfe76-e37b-4957-9ab9-c1f2d0df43df" />
+<img alt="robot_puppy_safety" src="https://github.com/user-attachments/assets/a17cfe76-e37b-4957-9ab9-c1f2d0df43df" />
 
 Imagine a large, heavy robot driving around the house. Now imagine a tiny, real living puppy sleeping on the rug.
 If the cloud AI (the LLM) commands the wheels directly by screaming instructions like _"Go forward at full speed!"_ over the network (via MCP), it creates a critical safety hazard.
