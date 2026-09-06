@@ -8,7 +8,8 @@ Contents:
 - [Using DFRobot HUSKYLENS 2 as an MCP Server](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#using-dfrobot-huskylens-2-as-an-mcp-server)
 - [How HuskyLens 2 built-in MCP server is used](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#how-huskylens-2-built-in-mcp-server-is-used)
 - [When HuskyLens 2 cannot use its WiFi interface](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#when-huskylens-2-cannot-use-its-wifi-interface)
-- [Best MCP Server Solution](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#best-mcp-server-solution)
+- [Best MCP Server Solution (general purpose)](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#best-mcp-server-solution)
+- Best MCP Server Solution for Nav2 and HuskyLens 2 over I2C
 
 ## Foundation: What is MCP Server
 
@@ -361,6 +362,56 @@ Sources:
 - https://github.com/kakimochi/ros2-mcp-server
 - https://mcpmarket.com/server/ros2
 - https://www.trossenrobotics.com/post/introducing-the-trossen-mcp-server
+
+## Best MCP Server Solution for Nav2 and HuskyLens 2 over I2C
+
+I skipped [nav2_mcp_server](https://github.com/ajtudela/nav2_mcp_server) by _ajtudela_ in the previous section because it serves a fundamentally different purpose in your architecture rather than competing with the three options mentioned. 
+
+It isn't a general-purpose ROS 2-to-MCP bridge; it is a highly specialized, high-level application server built exclusively for Nav2 operations.
+
+If we look at how this repository is built, it actually changes the long-term outlook of your specific architecture significantly.
+
+#### Why nav2_mcp_server is Different
+The previous three options (_amazing-ros2-mcp, ros-mcp-server,_ and _ros2-mcp-server_) act as open-ended translation layers. They look at any generic ROS 2 topic, service, or action on your robot and expose them dynamically to an LLM.
+
+In contrast, _nav2_mcp_server_ hardcodes deep, native integration for the Nav2 lifecycle, _costmaps_, and _action servers_. Instead of forcing an LLM to figure out how to manually construct a `nav2_msgs/action/NavigateToPose` goal payload, this server exposes clean, explicitly engineered tools like:
+
+* `navigate_to_pose(x, y, yaw)`
+* `follow_waypoints(waypoints)`
+* `clear_costmaps(costmap_type)`
+* `nav2_lifecycle(action)`
+
+It handles the asynchronous ROS 2 action states, cancellations, and feedback internally, exposing only clean primitives to the Model Context Protocol.
+
+#### Updated Long-Term Outlook: The Ideal Setup
+Because _nav2_mcp_server_ is a dedicated navigation gateway, it shouldn't be compared as an "either/or" choice against a general ROS 2 bridge. In fact, _nav2_mcp_server_ is the absolute best choice to survive long-term for your navigation stack specifically, because it is built on _fastmcp_ and handles the complex asynchronous states of Nav2 out of the box.
+
+However, because it is hyper-focused on Nav2, it cannot see your HuskyLens 2 I2C data. It has no tools to read arbitrary hardware registers or generic topics.
+
+Therefore, your ultimate long-term architecture changes from choosing one server to running a _Dual-Server Layout_:
+```
+                       ┌────────────────────────┐
+                       │    AI Central Client   │
+                       │  (e.g., Claude Desktop)│
+                       └───────────┬────────────┘
+                                   │
+         ┌─────────────────────────┴─────────────────────────┐
+  (Local Stdio / HTTP)                                (Local Stdio / HTTP)
+         │                                                   │
+┌────────▼─────────────────────┐                    ┌────────▼────────────────┐
+│    nav2_mcp_server           │                    │   Your Custom Python    │
+│     (by ajtudela)            │                    │    I2C HuskyLens Server │
+├──────────────────────────────┤                    ├─────────────────────────┤
+│ Exposes Nav2 tools natively; |                    │ Exposes HuskyLens tools │
+│ Handles actions, costmaps,   |                    │ via direct I2C readings │
+│ and waypoints.               │                    │ (`huskylib`).           │
+└──────────────────────────────┘                    └─────────────────────────┘
+```
+#### Why this Dual Approach Wins
+
+   1. **Zero Reinvented Wheels**: You don't have to write a single line of ROS 2 action client boilerplate to handle navigation. nav2_mcp_server handles the entire navigation lifecycle flawlessly.
+   2. **Clean Separation of Concerns**: Your navigation stack logic is cleanly isolated from your vision sensor hardware logic. If you change your camera to a different sensor later, your navigation MCP server configuration remains completely untouched.
+   3. **Ease of Setup**: You can spin up nav2_mcp_server instantly using its pre-built Docker image or uv run, leaving you to only write the lightweight Python I2C wrapper scripts for the camera hardware.
 
 --------------------------
 
