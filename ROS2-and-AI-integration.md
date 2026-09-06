@@ -10,8 +10,8 @@ Contents:
 - [When HuskyLens 2 cannot use its WiFi interface](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#when-huskylens-2-cannot-use-its-wifi-interface)
 - [Best MCP Server Solution (general purpose)](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#best-mcp-server-solution)
 - [Best MCP Server Solution for Nav2 and HuskyLens 2 over I2C](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#best-mcp-server-solution-for-nav2-and-huskylens-2-over-i2c)
-- Behavior Trees, Nav2, and LLM Strategy
-- Why an AI should never drive the robot's wheels directly
+- [Behavior Trees, Nav2, and LLM Strategy](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#behavior-trees-nav2-and-llm-strategy)
+- [Why an AI should never drive the robot's wheels directly](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#why-an-ai-should-never-drive-the-robots-wheels-directly)
 
 ## Foundation: What is MCP Server
 
@@ -503,28 +503,30 @@ The local Nav2 BT will immediately detect the timeout or costmap obstacle and sa
 
 > Explain to a 5 years old why directly commanding `cmd_vel` by LLM via MCP is a really bad idea.
 
+<img width="1312" height="1199" alt="ChatGPT Image Sep 6, 2026, 10_59_30 AM" src="https://github.com/user-attachments/assets/a17cfe76-e37b-4957-9ab9-c1f2d0df43df" />
+
 Imagine a large, heavy robot driving around the house. Now imagine a tiny, real living puppy sleeping on the rug.
-If the cloud AI (the LLM) commands the wheels directly by screaming instructions like "Go forward at full speed!" over the network (via MCP), it creates a critical safety hazard.
+If the cloud AI (the LLM) commands the wheels directly by screaming instructions like _"Go forward at full speed!"_ over the network (via MCP), it creates a critical safety hazard.
 
 Here is exactly why bypassing the robot's local safety systems risks running over and injuring a puppy:
 
 #### 1. Internet Lag Creates a Blind Driver
-When the AI sends a movement command, that message has to travel across the internet, through your router, and into the robot. This takes time (latency).
+When the AI sends a movement command, that message has to travel across the internet, through your router, and into the robot. This takes time (_latency_).
 
-* **The Trap**: The AI scans the room, sees an empty hallway, and commands: "Drive forward for 5 seconds."
+* **The Trap**: The AI scans the room, sees an empty hallway, and commands: _"Drive forward for 5 seconds."_
 * **The Danger**: One second later, a puppy bolts into the hallway right in front of the robot.
-* **The Disaster**: Even if the robot's camera catches the puppy and alerts the cloud AI, the AI's emergency "STOP!" command is still stuck traveling over the internet. The robot will blindly execute the original instruction and run right over the puppy.
+* **The Disaster**: Even if the robot's camera catches the puppy and alerts the cloud AI, the AI's emergency _"STOP!"_ command is still stuck traveling over the internet. The robot will blindly execute the original instruction and run right over the puppy.
 
-#### 2. AI "Thinks" Too Slowly for Emergencies
+#### 2. AI _"Thinks"_ Too Slowly for Emergencies
 Large Language Models do not possess instant reflexes. They process information by reading data, predicting tokens, and generating responses. This pipeline can take anywhere from 500 milliseconds to several seconds.
 
 In the physical world, a safety reflex must happen in less than 50 milliseconds. If a puppy rolls over or steps in front of a moving robot, the AI cannot process the visual frame and calculate a braking response fast enough to stop the heavy momentum of the hardware.
 
-#### 3. The Local "Guardian Angel" (Nav2 & Behavior Trees)
+#### 3. The Local _"Guardian Angel"_ (_Nav2 & Behavior Trees_)
 To protect pets and people, the AI must never be allowed to touch the raw wheel controls (`cmd_vel`). Instead, the AI must only suggest a destination, while a local, real-time computer system inside the robot (the Nav2 _Behavior Tree_) actually drives.
 
-* **How it saves the puppy**: If the AI says "Go to the kitchen," the local Nav2 system begins driving the wheels.
-* **Instant Reflexes**: The moment the robot's laser sensors or local camera (like the HuskyLens 2) detect a tiny living obstacle on the floor, the local Behavior Tree ticks a Safety Brake node.
+* **How it saves the puppy**: If the AI says _"Go to the kitchen,"_ the local Nav2 system begins driving the wheels.
+* **Instant Reflexes**: The moment the robot's laser sensors or local camera (like the HuskyLens 2) detect a tiny living obstacle on the floor, the local Behavior Tree ticks a _Safety Brake node_.
 * **The Result**: The robot halts its wheels instantly on a hardware level, completely overriding the cloud AI's path until the puppy safely walks away.
 
 --------------------------
