@@ -13,6 +13,7 @@ Contents:
 - [Behavior Trees, Nav2, and LLM Strategy](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#behavior-trees-nav2-and-llm-strategy)
 - [Why an AI should never drive the robot's wheels directly](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#why-an-ai-should-never-drive-the-robots-wheels-directly)
 
+--------------------------------
 ## Foundation: What is MCP Server
 
 > what is MCP server in AI?
@@ -43,6 +44,7 @@ An MCP server serves three core building blocks to an AI model:
 * **Tools**: Executable functions that allow the AI to actively do things (e.g., compile code, write a file, send a Slack message, calculate a budget).
 * **Prompts**: Pre-defined templates or shortcuts that guide how the AI interacts with the tool or frames its questions.
 
+--------------------------------
 ## ROS2/Nav2 robot as an MCP Server 
 
 > I have a full Nav2 stack ROS2 robot capable of moving around and navigating.
@@ -72,7 +74,7 @@ When you expose your robot via an MCP server, the protocol maps the capabilities
 | Resources | /tf, /amcl_pose, or /odom | The AI can query read-only data to see where the robot currently is on the map. |
 | Resources | sensor_msgs/msg/Image | If your robot has a camera, an MCP tool can convert the ROS image to a base64 JPEG. A Vision-Language Model (like _Claude 3.5 Sonnet_) can literally "see" through the robot's eyes to identify objects or confirm it arrived at the right spot. |
 
-### 🔄 The Runtime Loop in Action
+#### 🔄 The Runtime Loop in Action
 
    1. The **User Prompt**: You tell an MCP-enabled AI client (like Claude Desktop or an AI agent framework): **_"Check if the loading dock is clear. If it's blocked, navigate to the secondary inspection bay."_**
    2. The **Discovery**: The AI checks its tools and sees it has an MCP server connected to your robot with _tools_ like `get_camera_feed()`, `get_robot_pose()`, and `navigate_to_pose()`.
@@ -80,11 +82,12 @@ When you expose your robot via an MCP server, the protocol maps the capabilities
    4. **Reasoning**: The vision model looks at the image matrix returned by MCP, notices a pallet blocking the dock, and decides: _"The loading dock is blocked."_
    5. Execution Part 2 (**Action**): The AI calls `navigate_to_pose` again with the coordinates for the secondary inspection bay.
 
-### ⚠️ Crucial Caveat: AI and Physical Safety
+#### ⚠️ Crucial Caveat: AI and Physical Safety
 Allowing a generative AI model to send raw commands directly to hardware is inherently risky. When setting this up on a physical robot:
 - **Enforce Middleware Clamping:** Ensure your MCP server or a separate ROS node acts as a safety guardrail—clamping the maximum linear/angular velocities (cmd_vel) and checking for immediate proximity to obstacles.
 - **Semantic Constraints:** Rather than letting the AI input arbitrary $(x,y)$ coordinates, consider exposing tools that only accept pre-defined semantic locations (e.g., *go_to_location(zone="kitchen"))* so the AI cannot command the robot to drive off a ledge or into a restricted area.
 
+--------------------------------
 ## Using DFRobot _HUSKYLENS 2_ as an MCP Server
 
 > How does DFRobot HUSKYLENS 2 fit into this architecture?
@@ -134,6 +137,7 @@ To get this hardware talking to your robot, you would typically connect the Husk
 
 Because the HuskyLens 2 handles all the heavy 6 TOPS AI lifting locally, your main robot CPU stays completely free to handle real-time Nav2 costmap updates, SLAM, and localization.
 
+--------------------------------
 ## How HuskyLens 2 built-in MCP server is used
 
 > HuskyLens 2 has an MCP server built-in. How it will be used in this architecture?
@@ -208,6 +212,7 @@ With the built-in MCP server on the HuskyLens 2, the sensor handles its own AI c
 - https://www.youtube.com/watch?v=buPT0hNFsJ8
 - https://www.dfrobot.com/blog-18898.html
 
+--------------------------------
 ## When HuskyLens 2 cannot use its WiFi interface
 
 > What if I don't want to use HuskyLens 2 WiFi, it is connected to I2C, but need to use its MCP Server?
@@ -322,9 +327,10 @@ if __name__ == "__main__":
 * **Unified State**: Because one python script controls both Nav2 and the camera, you can write "macro" tools. For example, you could create a tool called search_room_for_object() that rotates the robot 360 degrees while continuously reading the HuskyLens I2C data, returning a single final answer to the LLM.
 * **Lower Latency**: I2C/UART communication between the camera and your single-board computer is incredibly fast and immune to local Wi-Fi congestion.
 
+--------------------------------
 ## Best MCP Server Solution
 
-> Out of the three Existing Open-Source Options you found before - which one is the most likely to survive long term?
+> Out of the four Existing Open-Source Options you found before - which one is the most likely to survive long term?
 
 Based on the current open-source landscape for integrating robotics (specifically ROS 2 / Nav2) with the _Model Context Protocol_ (MCP), the three primary options that have emerged in the community are:
 
@@ -370,6 +376,7 @@ Sources:
 - https://mcpmarket.com/server/ros2
 - https://www.trossenrobotics.com/post/introducing-the-trossen-mcp-server
 
+--------------------------------
 ## Best MCP Server Solution for Nav2 and HuskyLens 2 over I2C
 
 I skipped [nav2_mcp_server](https://github.com/ajtudela/nav2_mcp_server) by _ajtudela_ in the previous section because it serves a fundamentally different purpose in your architecture rather than competing with the three options mentioned. 
@@ -420,6 +427,7 @@ Therefore, your ultimate long-term architecture changes from choosing one server
    2. **Clean Separation of Concerns**: Your navigation stack logic is cleanly isolated from your vision sensor hardware logic. If you change your camera to a different sensor later, your navigation MCP server configuration remains completely untouched.
    3. **Ease of Setup**: You can spin up nav2_mcp_server instantly using its pre-built Docker image or uv run, leaving you to only write the lightweight Python I2C wrapper scripts for the camera hardware.
 
+--------------------------------
 ## Behavior Trees, Nav2, and LLM Strategy
 
 > How do Behavior trees fit in the picture? What if I have custom behaviors which are also part of Nav2 sometimes?
@@ -511,7 +519,7 @@ If the network drops or the cloud AI stalls mid-task, your robot will not get st
 
 The local Nav2 BT will immediately detect the timeout or costmap obstacle and safely execute a braking or recovery sequence.
 
-
+--------------------------------
 ## Why an AI should never drive the robot's wheels directly
 
 > Explain to a 5 years old why directly commanding `cmd_vel` by LLM via MCP is a really bad idea.
