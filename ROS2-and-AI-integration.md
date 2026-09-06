@@ -9,7 +9,9 @@ Contents:
 - [How HuskyLens 2 built-in MCP server is used](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#how-huskylens-2-built-in-mcp-server-is-used)
 - [When HuskyLens 2 cannot use its WiFi interface](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#when-huskylens-2-cannot-use-its-wifi-interface)
 - [Best MCP Server Solution (general purpose)](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#best-mcp-server-solution)
-- Best MCP Server Solution for Nav2 and HuskyLens 2 over I2C
+- [Best MCP Server Solution for Nav2 and HuskyLens 2 over I2C](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#best-mcp-server-solution-for-nav2-and-huskylens-2-over-i2c)
+- Behavior Trees, Nav2, and LLM Strategy
+- Why an AI should never drive the robot's wheels directly
 
 ## Foundation: What is MCP Server
 
@@ -412,6 +414,118 @@ Therefore, your ultimate long-term architecture changes from choosing one server
    1. **Zero Reinvented Wheels**: You don't have to write a single line of ROS 2 action client boilerplate to handle navigation. nav2_mcp_server handles the entire navigation lifecycle flawlessly.
    2. **Clean Separation of Concerns**: Your navigation stack logic is cleanly isolated from your vision sensor hardware logic. If you change your camera to a different sensor later, your navigation MCP server configuration remains completely untouched.
    3. **Ease of Setup**: You can spin up nav2_mcp_server instantly using its pre-built Docker image or uv run, leaving you to only write the lightweight Python I2C wrapper scripts for the camera hardware.
+
+## Behavior Trees, Nav2, and LLM Strategy
+
+> How do Behavior trees fit in the picture? What if I have custom behaviors which are also part of Nav2 sometimes?
+
+In this architecture, _Behavior Trees_ (BTs) act as the operational brain of the robot, while the LLM acts as the strategic planner.
+
+Instead of the LLM micromanaging every motor command or recovery maneuver, the LLM selects a high-level behavioral goal via an MCP tool.
+
+The Nav2 Behavior Tree then takes over to execute that goal safely, handling real-time sensor updates, obstacle avoidance, and recovery behaviors locally on the physical hardware.
+
+#### The Separation of Concerns
+To keep your robot stable and prevent the LLM from crashing into walls due to network latency, duties are split cleanly into specialized layers:
+
+* **Strategic Layer** (LLM via MCP)
+   * Responsibility: High-level reasoning, semantic understanding, and task sequencing.
+   * Examples: _"Find the red delivery box and bring it to John."_
+* **Operational Layer** (Nav2 Behavior Tree)
+   * Responsibility: Deterministic execution, path planning, safety middleware, and local autonomy.
+   * Examples: Compute path, track global costmap, retry navigation if blocked by a human, or trigger recovery behaviors.
+* **Perception Layer** (HuskyLens 2 via I2C Proxy)
+   * Responsibility: Edge feature extraction and object localization.
+   * Examples: Detect a `delivery_box` at relative coordinates [X, Y, Z] from the camera sensor frame.
+
+#### Integrating Custom Behaviors Into Nav2
+If you have custom actions—such as waiting for a physical button press on the robot, or executing a precise infrared docking routine—they should be compiled as Nav2 BT Plugins (Action or Condition Nodes).
+
+Once registered within your Nav2 workspace, you expose these complex behaviors to the LLM by mapping them
+to explicit tools inside your local nav2_mcp_server.
+
+#### The Execution Flow
+Here is how the LLM, MCP, Nav2 Behavior Tree, and HuskyLens 2 handle a complex command like _"Go fetch the box"_:
+
+   1. **Strategic Command**: The LLM client calls the custom MCP tool: `fetch_object(target="red_box")`.
+   2. **BT Trigger**: The _nav2_mcp_server_ sends a standard ROS 2 _action goal_ to Nav2, but instead of specifying a generic coordinate, it specifies a custom Behavior Tree XML file (e.g., `fetch_object_tree.xml`).
+   3. **Local Tree Autonomy**: The Nav2 BT engine begins ticking at its local execution frequency (e.g., 20Hz):
+   * **Node A (Camera Condition)**: Ticks a node that checks the local proxy topic to see if the HuskyLens 2 currently detects the target `"red_box"`.
+      * **Node B (ComputePathToPose)**: Once spotted, it extracts the coordinates and generates a collision-free path.
+      * **Node C (FollowPath)**: Commands the local controllers to move the wheels.
+      * **Node D (Custom Docking/Grab Action)**: Once close, it runs your custom behavior plugin to secure the box.
+   4. **MCP Response**: Once the entire Behavior Tree succeeds or fails, the _nav2_mcp_server_ catches the result and returns a single structured response back to the LLM: `{"status": "success", "message": "Object fetched successfully"}`.
+
+#### Code Implementation Example
+The _nav2_mcp_server_ project allows you to pass a custom behavior_tree file path as part of your navigation goals.
+Here is how your Python MCP bridge registers and maps a custom behavior tree execution tool:
+```
+from mcp.server.fastmcp import FastMCP
+from nav2_msgs.action import NavigateToPose
+from rclpy.action import ActionClient
+
+# Initialize MCP Servermcp = FastMCP("Robot_Custom_Behavior_Server")
+
+@mcp.tool()def execute_custom_behavior(behavior_name: str, target_location: str) -> str:
+    """Triggers a complex local behavior tree (e.g., 'patrol', 'dock', 'fetch')."""
+    
+    # Map semantic names to your compiled Nav2 BT XML paths
+    bt_mappings = {
+        "fetch": "/path/to/my_robot_ws/src/nav2_trees/fetch_behavior.xml",
+        "dock": "/path/to/my_robot_ws/src/nav2_trees/dock_charging_station.xml"
+    }
+    
+    if behavior_name not in bt_mappings:
+        return f"Unknown behavior: {behavior_name}"
+        
+    # Construct the Nav2 NavigateToPose action goal, specifying the custom BT
+    goal_msg = NavigateToPose.Goal()
+    goal_msg.behavior_tree = bt_mappings[behavior_name]
+    
+    # Note: Parse your target_location semantic string to real coordinates here
+    
+    # Send asynchronously to Nav2 and wait for the tree to complete
+    # action_client.send_goal_async(goal_msg)
+    
+    return f"Successfully initiated the local Behavior Tree for {behavior_name}."
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")
+```
+#### Why This Pattern Survives Long-Term
+Routing custom behaviors through Nav2 Behavior Trees rather than coding raw loops directly into the LLM protects your hardware. 
+If the network drops or the cloud AI stalls mid-task, your robot will not get stuck blindly driving forward into an obstacle. 
+
+The local Nav2 BT will immediately detect the timeout or costmap obstacle and safely execute a braking or recovery sequence.
+
+
+## Why an AI should never drive the robot's wheels directly
+
+> Explain to a 5 years old why directly commanding `cmd_vel` by LLM via MCP is a really bad idea.
+
+Imagine a large, heavy robot driving around the house. Now imagine a tiny, real living puppy sleeping on the rug.
+If the cloud AI (the LLM) commands the wheels directly by screaming instructions like "Go forward at full speed!" over the network (via MCP), it creates a critical safety hazard.
+
+Here is exactly why bypassing the robot's local safety systems risks running over and injuring a puppy:
+
+#### 1. Internet Lag Creates a Blind Driver
+When the AI sends a movement command, that message has to travel across the internet, through your router, and into the robot. This takes time (latency).
+
+* **The Trap**: The AI scans the room, sees an empty hallway, and commands: "Drive forward for 5 seconds."
+* **The Danger**: One second later, a puppy bolts into the hallway right in front of the robot.
+* **The Disaster**: Even if the robot's camera catches the puppy and alerts the cloud AI, the AI's emergency "STOP!" command is still stuck traveling over the internet. The robot will blindly execute the original instruction and run right over the puppy.
+
+#### 2. AI "Thinks" Too Slowly for Emergencies
+Large Language Models do not possess instant reflexes. They process information by reading data, predicting tokens, and generating responses. This pipeline can take anywhere from 500 milliseconds to several seconds.
+
+In the physical world, a safety reflex must happen in less than 50 milliseconds. If a puppy rolls over or steps in front of a moving robot, the AI cannot process the visual frame and calculate a braking response fast enough to stop the heavy momentum of the hardware.
+
+#### 3. The Local "Guardian Angel" (Nav2 & Behavior Trees)
+To protect pets and people, the AI must never be allowed to touch the raw wheel controls (`cmd_vel`). Instead, the AI must only suggest a destination, while a local, real-time computer system inside the robot (the Nav2 _Behavior Tree_) actually drives.
+
+* **How it saves the puppy**: If the AI says "Go to the kitchen," the local Nav2 system begins driving the wheels.
+* **Instant Reflexes**: The moment the robot's laser sensors or local camera (like the HuskyLens 2) detect a tiny living obstacle on the floor, the local Behavior Tree ticks a Safety Brake node.
+* **The Result**: The robot halts its wheels instantly on a hardware level, completely overriding the cloud AI's path until the puppy safely walks away.
 
 --------------------------
 
