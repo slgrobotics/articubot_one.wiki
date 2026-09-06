@@ -43,9 +43,10 @@ An MCP server serves three core building blocks to an AI model:
 Instead of building an MCP server from scratch, you can deploy a ready-made bridge that connects your running Nav2 stack to an LLM:
 
 - [nav2_mcp_server](https://github.com/ajtudela/nav2_mcp_server) (by *Alberto Tudela*)
-This is a dedicated, open-source MCP server explicitly tailored for Nav2. It sits on top of your ROS 2 workspace, interacts with rclpy, and exposes Nav2 functionalities directly to MCP clients.
+This is a dedicated, open-source MCP server explicitly tailored for Nav2. It sits on top of your ROS 2 workspace, interacts with `rclpy`, and exposes Nav2 functionalities directly to MCP clients.
 - [ros-mcp-server / RobotMCP](https://github.com/robotmcp/ros-mcp-server)
-   A broader ecosystem that connects LLMs (like Claude, ChatGPT, or Gemini) to any ROS/ROS 2 robot. It has built-in examples showing an AI agent executing high-level tasks like "Grab a Coke from the fridge and go to the living room" by stringing together Nav2 goals and MoveIt manipulation commands.
+   A broader ecosystem that connects LLMs (like Claude, ChatGPT, or Gemini) to any ROS/ROS 2 robot. It has built-in examples showing an AI agent executing high-level tasks like _"Grab a Coke from the fridge and go to the living room"_ by stringing together Nav2 goals and _MoveIt_ manipulation commands.
+- [ros2-mcp-server](https://github.com/kakimochi/ros2-mcp-server) is a Python-based server that integrates the Model Context Protocol (MCP) with ROS 2, enabling AI assistants to control robots via ROS 2 topics. It processes commands through FastMCP and runs as a ROS 2 node, publishing `geometry_msgs/Twist` messages to the `/cmd_vel` topic to control robot movement.
 - [Amazing-ROS-2-MCP](https://github.com/proxi666/amazing-ros2-mcp) A native rclpy implementation that doesn't rely on rosbridge. It handles native ROS 2 graph introspection, Nav2 waypoint following, and includes built-in hardware safety guardrails (like velocity clamping so the AI can't accidentally command your robot to crash at full speed).
 
 #### 🗺️ How the AI "Sees" and "Commands" Your Nav2 Stack
@@ -58,15 +59,15 @@ When you expose your robot via an MCP server, the protocol maps the capabilities
 | Tools | nav2_msgs/action/FollowWaypoints | Give the AI a list of semantic points (e.g., "Patrol points A, B, and C") and it will format the waypoint sequence. |
 | Tools | nav2_msgs/srv/ClearEntireCostmap | If the AI reads a status error saying the robot is stuck, it can decide to call a tool to clear the local/global costmaps. |
 | Resources | /tf, /amcl_pose, or /odom | The AI can query read-only data to see where the robot currently is on the map. |
-| Resources | sensor_msgs/msg/Image | If your robot has a camera, an MCP tool can convert the ROS image to a base64 JPEG. A Vision-Language Model (like Claude 3.5 Sonnet) can literally "see" through the robot's eyes to identify objects or confirm it arrived at the right spot. |
+| Resources | sensor_msgs/msg/Image | If your robot has a camera, an MCP tool can convert the ROS image to a base64 JPEG. A Vision-Language Model (like _Claude 3.5 Sonnet_) can literally "see" through the robot's eyes to identify objects or confirm it arrived at the right spot. |
 
 ### 🔄 The Runtime Loop in Action
 
    1. The **User Prompt**: You tell an MCP-enabled AI client (like Claude Desktop or an AI agent framework): **_"Check if the loading dock is clear. If it's blocked, navigate to the secondary inspection bay."_**
-   2. The **Discovery**: The AI checks its tools and sees it has an MCP server connected to your robot with tools like get_camera_feed(), get_robot_pose(), and navigate_to_pose().
-   3. Execution Part 1 (**Observation**): The AI calls navigate_to_pose for the loading dock coordinates. It polls the action feedback until it arrives, then calls get_camera_feed().
+   2. The **Discovery**: The AI checks its tools and sees it has an MCP server connected to your robot with _tools_ like `get_camera_feed()`, `get_robot_pose()`, and `navigate_to_pose()`.
+   3. Execution Part 1 (**Observation**): The AI calls navigate_to_pose for the loading dock coordinates. It polls the action feedback until it arrives, then calls `get_camera_feed()`.
    4. **Reasoning**: The vision model looks at the image matrix returned by MCP, notices a pallet blocking the dock, and decides: _"The loading dock is blocked."_
-   5. Execution Part 2 (**Action**): The AI calls navigate_to_pose again with the coordinates for the secondary inspection bay.
+   5. Execution Part 2 (**Action**): The AI calls `navigate_to_pose` again with the coordinates for the secondary inspection bay.
 
 ### ⚠️ Crucial Caveat: AI and Physical Safety
 Allowing a generative AI model to send raw commands directly to hardware is inherently risky. When setting this up on a physical robot:
@@ -88,7 +89,7 @@ When you connect an LLM to a robot, sending a raw, continuous HD video feed over
 The HuskyLens 2 has a **built-in MCP service** designed specifically to solve this. Instead of sending a raw image snapshot, it processes the video locally and exposes structured MCP Resources to the LLM.
 
 - The **Raw View**: A standard camera sends a massive grid of pixels.
-- The **HuskyLens MCP View**: The sensor tells the LLM through the Model Context Protocol: "I currently see a delivery_box at bounding box [X, Y] and User_John standing 2 meters away."
+- The **HuskyLens MCP View**: The sensor tells the LLM through the Model Context Protocol: *"I currently see a delivery_box at bounding box [X, Y] and User_John standing 2 meters away."*
 
 This structured _text/JSON_ data is exactly what LLMs need to make fast, context-aware decisions.
 
@@ -134,9 +135,9 @@ Here is exactly how this built-in server is used and integrated into your robot'
 
 #### 📡 1. The Multi-Server Architecture
 Instead of having one massive server, your architecture will use a Multi-Server Client Setup.
-Your central AI agent framework (running in the cloud or on a powerful local machine using an MCP client like [Cherry Studio](https://wiki.dfrobot.com/sen0638/docs/22605) or an agent framework like LangChain) connects to both servers simultaneously:
+Your central AI agent framework (running in the cloud or on a powerful local machine using an MCP client like [Cherry Studio](https://wiki.dfrobot.com/sen0638/docs/22605) or an agent framework like [LangChain](https://www.langchain.com/)) connects to both servers simultaneously:
 
-   1. Your Nav2 MCP Server: Connected via stdio/network to handle robot movement (navigate_to_pose).
+   1. Your Nav2 MCP Server: Connected via stdio/network to handle robot movement (`navigate_to_pose`).
    2. The HuskyLens 2 Built-in MCP Server: Connected via Wi-Fi SSE to handle visual perception.
 ```
                       ┌────────────────────────┐
@@ -305,8 +306,57 @@ if __name__ == "__main__":
 * **Unified State**: Because one python script controls both Nav2 and the camera, you can write "macro" tools. For example, you could create a tool called search_room_for_object() that rotates the robot 360 degrees while continuously reading the HuskyLens I2C data, returning a single final answer to the LLM.
 * **Lower Latency**: I2C/UART communication between the camera and your single-board computer is incredibly fast and immune to local Wi-Fi congestion.
 
+## Best MCP Server Solution
+
+> Out of the three Existing Open-Source Options you found before - which one is the most likely to survive long term?
+
+Based on the current open-source landscape for integrating robotics (specifically ROS 2 / Nav2) with the _Model Context Protocol_ (MCP), the three primary options that have emerged in the community are:
+
+   1. [ros-mcp-server](https://github.com/robotmcp/ros-mcp-server) (by RobotMCP / Contoro)
+   2. [ros2-mcp-server](https://github.com/kakimochi/ros2-mcp-server) (by kakimochi)
+   3. [amazing-ros2-mcp](https://github.com/proxi666/amazing-ros2-mcp) (by proxi666) 
+
+Out of these three, _**amazing-ros2-mcp**_ is the most likely to survive and thrive long-term, closely followed by _ros-mcp-server_ for different strategic reasons. 
+
+> **Note:** I skipped [nav2_mcp_server](https://github.com/ajtudela/nav2_mcp_server) by ajtudela because it serves a fundamentally different purpose in your architecture rather than competing with the three options mentioned. It isn't a general-purpose _ROS 2-to-MCP bridge_; it is a highly specialized, high-level application server built _exclusively_ for Nav2 operations.
+
+#### Why amazing-ros2-mcp Wins Long-Term (Technical Architecture)
+In robotics, architecture and performance dictate longevity. _amazing-ros2-mcp_ addresses fundamental engineering flaws present in early implementations:
+
+* **Native _rclpy_ Integration**: Early alternatives (like _ros-mcp-server_) heavily relied on _rosbridge_ and _WebSockets_ to pass data between the MCP layer and the robot. This introduced severe serialization overhead, network latency, and complexity. _amazing-ros2-mcp_ embeds a native ROS 2 node using a background spin-thread pattern. This delivers single-digit millisecond latency for topic and action discovery, which is essential for real-time edge hardware like the HuskyLens. [1] 
+* **Auto-Workspace Discovery**: It automatically injects `AMENT_PREFIX_PATH`. This means as your custom Nav2 workspace or HuskyLens tracking nodes evolve, the LLM can immediately inspect and import your custom message types without manual re-configuration. [1] 
+* **Built-in Safety Guardrails**: It is the only option explicitly built with hardware safeguards (velocity clamping for `cmd_vel`, blocked topics, and dry-run modes). Giving an AI agent autonomous control over physical actuators is inherently risky, making safety middleware a prerequisite for long-term real-world deployment. [1, 2] 
+
+#### Direct Comparison Overview
+
+| Criteria | amazing-ros2-mcp (Winner) | ros-mcp-server (Runner-Up) | ros2-mcp-server |
+|---|---|---|---|
+| Communication | Native DDS (rclpy) | Hybrid / Rosbridge | FastMCP bridge |
+| Workspace Awareness | Automatic (Detects custom msgs) | Manual configuration | Manual configuration |
+| Safety Middleware | Yes (Velocity clamping, blocks) | No | No |
+| Primary Advantage | Performance & structural safety | Backed by a commercial entity | Lightweight for quick testing |
+
+------------------------------
+#### The Alternative Long-Term Contender: _ros-mcp-server_
+While technically outpaced by native DDS performance, _ros-mcp-server_ (by the RobotMCP team) has high survival odds because it is backed by a corporate entity ([Contoro](https://contoro.com/)). Corporate backing ensures dedicated maintenance, documentation, and funding, which community-driven solo projects sometimes lack.
+
+However, it is structurally designed to handle broad cloud-to-robot actions rather than tightly coupled edge-hardware loops.
+ 
+#### Conclusion
+For an edge-AI setup using a localized proxy (where your local computer bridges the HuskyLens 2 over I2C and commands Nav2 directly), _amazing-ros2-mcp_ provides the exact asynchronous performance and workspace discovery required to ensure your camera readings and navigation commands remain tightly synchronized without crashing.
+
+Sources:
+- https://www.reddit.com/r/ROS/comments/1t8gr99/built_a_native_ros_2_mcp_server_for_ai_agents_no/
+- https://discourse.openrobotics.org/t/amazing-ros-2-mcp-native-ros-2-mcp-server-for-ai-assisted-robotics-agents/55270
+- https://github.com/robotmcp/ros-mcp-server
+- https://robotmcp.ai/blog
+- https://github.com/kakimochi/ros2-mcp-server
+- https://mcpmarket.com/server/ros2
+- https://www.trossenrobotics.com/post/introducing-the-trossen-mcp-server
+
 --------------------------
 
 *To Be Continued*
 
+Back to the [Top](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#ros2nav2-and-ai-integration)
 
