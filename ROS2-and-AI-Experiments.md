@@ -98,9 +98,10 @@ It provides visual recognition by running VLMs. How does it fit into my architec
 
 #### Installation
 
-- Seggy is described [here](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy).
-It needs Rosbridge [installed](https://github.com/robotmcp/ros-mcp-server/blob/main/docs/install/installation.md#step-2-set-up-rosbridge-on-the-robot) to allow MCP server to connect to ROS2 over _WebSocket interface_.
-- ros-mcp-server install is described [here](https://github.com/robotmcp/ros-mcp-server/blob/main/docs/install/installation.md).
+I've chosen to install ChatGPT Desktop on my Intel I7 Ubuntu 24.04 workstation. You can use Claude Code, Codex, Gemini etc.
+
+I installed Rosbridge and MCP Server on Seggy.
+
 - [ChatGPT Desktop for Linux](https://learn.chatgpt.com/docs/linux/linux-app) installation on the Workstation:
   - go to ChatGPT download page: https://chatgpt.com/download/ and download a `.deb` file
   - Install it:
@@ -111,9 +112,71 @@ sudo apt install ./chatgpt*.deb
 # Some day you will need to upgrade it. Use package manager to install later updates:
 sudo apt update
 sudo apt install --only-upgrade chatgpt
+```
+- Seggy is described [here](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy).
+It needs _Rosbridge_ [installed](https://github.com/robotmcp/ros-mcp-server/blob/main/docs/install/installation.md#step-2-set-up-rosbridge-on-the-robot) to allow MCP server to connect to ROS2 over _WebSocket interface_.
+- _ros-mcp-server_ install on the workstation is described [here](https://github.com/robotmcp/ros-mcp-server/blob/main/docs/install/installation.md). I built it from sources on Seggy instead. The new [uv installer](https://docs.astral.sh/uv/) is used.
+```
+sudo apt install ros-${ROS_DISTRO}-rosbridge-server
 
+# install uv - replaces pip:
+curl -LsSf https://astral.sh/uv/install.sh | sh
+# re-login or run env setup, this was added to ~/.bashrc:
+. "$HOME/.local/bin/env"
+
+# build MCP Server from sources:
+mkdir -p ~/mcp_ws/src
+cd ~/mcp_ws/src
+git clone https://github.com/robotmcp/ros-mcp-server.git
+cd ros-mcp-server/
+uv sync
+uv run server.py --help
 ```
 
+#### Running Rosbridge and MCP Server on Seggy
+
+```
+ros2 launch rosbridge_server rosbridge_websocket_launch.xml
+
+cd ~/mcp_ws/src/ros-mcp-server
+# Note the "--host 0.0.0.0" part - it allows connections across LAN:
+uv run server.py --transport streamable-http --host 0.0.0.0 --port 9000
+```
+
+#### Querying MCP Server for its capabilities as a ROS2 "tool"
+
+In _ChatGPT Desktop_ type:
+- Connect to the MCP server at http://seggy.local:9000/mcp and query its capabilities
+```
+Connected successfully. It’s `ros-mcp-server` v2.13.0, with 31 tools for ROS/ROS 2 robot inspection and control.
+
+You can:
+
+- Discover connected robots, test ROSbridge connectivity, and detect the ROS version.
+- Inspect ROS nodes, topics, services, actions, message types, and parameters.
+- Read camera/image-topic data and retrieve saved images.
+- Subscribe to topic messages once or over a time window.
+- Inspect action state, send action goals, and cancel running goals.
+- Call ROS services.
+- Change or delete parameters.
+- Publish individual messages or timed command sequences—for example, send velocity commands to `/cmd_vel`.
+
+The server marks robot-affecting operations as destructive, including publishing commands, action goals, service calls, and parameter changes. Read-only discovery and monitoring tools are separately labeled.
+```
+- What ROS2 topics can you see?
+
+```
+The server currently sees four ROS 2 topics:
+
+     Topic         |    Message type
+------------------ | ------------------------------------
+/client_count      | std_msgs/msg/Int32
+/connected_clients | rosbridge_msgs/msg/ConnectedClients
+/parameter_events  | rcl_interfaces/msg/ParameterEvent
+/rosout            | rcl_interfaces/msg/Log
+
+These are ROS/rosbridge system topics; no robot sensor or command topics are visible yet.
+```
 
 #### Exploring examples
 
