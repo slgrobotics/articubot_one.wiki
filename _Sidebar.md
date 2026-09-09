@@ -56,6 +56,7 @@
     * [Path Planner](https://github.com/slgrobotics/path_planner/blob/main/README.md)
   * AI and Docker
     * [[ROS2/Nav2 and AI Integration|ROS2-and-AI-integration]]
+    * [[ROS2 and AI Experiments|ROS2-and-AI-Experiments]]
     * [[Docker on a Desktop|Docker-on-a-Desktop]]
     * [[Ollama-in-Docker - isolated|Ollama-in-Docker-‐-isolated]]
     * [[Ollama on Jetson Nano|Ollama-on-Jetson-Nano]]
