@@ -10,6 +10,7 @@ Contents:
 - [When HuskyLens 2 cannot use its WiFi interface](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#when-huskylens-2-cannot-use-its-wifi-interface)
 - [Best MCP Server Solution (general purpose)](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#best-mcp-server-solution)
 - [Best MCP Server Solution for Nav2 and HuskyLens 2 over I2C](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#best-mcp-server-solution-for-nav2-and-huskylens-2-over-i2c)
+- [Best MCP Server solution for a beginner](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration/#best-mcp-server-solution-for-a-beginner)
 - [Behavior Trees, Nav2, and LLM Strategy](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#behavior-trees-nav2-and-llm-strategy)
 - [Why an AI should never drive the robot's wheels directly](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#why-an-ai-should-never-drive-the-robots-wheels-directly)
 
@@ -426,6 +427,17 @@ Therefore, your ultimate long-term architecture changes from choosing one server
    1. **Zero Reinvented Wheels**: You don't have to write a single line of ROS 2 action client boilerplate to handle navigation. nav2_mcp_server handles the entire navigation lifecycle flawlessly.
    2. **Clean Separation of Concerns**: Your navigation stack logic is cleanly isolated from your vision sensor hardware logic. If you change your camera to a different sensor later, your navigation MCP server configuration remains completely untouched.
    3. **Ease of Setup**: You can spin up nav2_mcp_server instantly using its pre-built Docker image or uv run, leaving you to only write the lightweight Python I2C wrapper scripts for the camera hardware.
+
+--------------------------------
+## Best MCP Server Solution for a Beginner
+
+After examining the repositories of currently available Model Context Protocol (MCP) servers, I made the following observations:
+* **Stale Development:** Most repositories show few signs of active development, with minor commits dating back several months.
+* **Sparse Documentation:** Documentation is often limited to a single root README file, and installation instructions are sparse.
+
+In contrast, the [ros-mcp-server](https://github.com/robotmcp/ros-mcp-server) (by RobotMCP / Contoro) offers comprehensive documentation and a rich collection of well-described examples. The trade-off is that it is not tightly integrated with native ROS2, relying instead on a *Websockets* interface.
+
+**Conclusion:** For my current use case (learning and prototyping), `ros-mcp-server` is the clear winner. I can revisit this architectural choice in the future as my requirements change.
 
 --------------------------------
 ## Behavior Trees, Nav2, and LLM Strategy
