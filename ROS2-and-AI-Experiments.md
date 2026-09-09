@@ -32,8 +32,9 @@ sudo apt install --only-upgrade chatgpt
 
 Examples are located in [this folder](https://github.com/robotmcp/ros-mcp-server/tree/main/examples) of the repository.
 
+------------------
 
 To Be Continued
-------------------
+
 Back to the [Top](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-Experiments)
 
