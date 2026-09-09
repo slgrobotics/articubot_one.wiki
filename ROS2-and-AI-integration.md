@@ -1,6 +1,8 @@
 # ROS2/Nav2 and AI integration
 
-> this page is a result of research, mostly including AI chats
+> This page is a result of research, mostly including AI chats
+>
+> See my [notes](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-Experiments) on *Experimenting with pipeline: LLM -> ros-mcp-server -> ROS2/Nav2*
 
 Contents:
 - [Foundation: What is MCP Server](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#foundation-what-is-mcp-server)
