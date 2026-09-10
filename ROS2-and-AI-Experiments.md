@@ -6,8 +6,8 @@
 
 - robot Seggy, a general purpose wheeled base, Raspberry Pi 5, LIDAR, Nav2, custom behaviors
 - HuskyLens 2 with WiFi adapter, capable of running its built-in MCP Server (over WiFi) and connected via I2C. It provides visual recognition by running VLMs
-- [ros-mcp-server](https://github.com/robotmcp/ros-mcp-server) by RobotMCP / Contoro is a broad ecosystem that connects LLMs (like Claude, ChatGPT, or Gemini) to any ROS/ROS 2 robot. It has built-in examples showing an AI agent executing high-level tasks like "Grab a Coke from the fridge and go to the living room" by stringing together Nav2 goals and MoveIt manipulation commands.
-- LLM - TBD. Can be running on an Intel workstation with Nvidia 3060 video card, or in the Cloud
+- [ros-mcp-server](https://github.com/robotmcp/ros-mcp-server) by RobotMCP / Contoro is a broad ecosystem that connects LLMs (like Claude, ChatGPT, or Gemini) to any ROS/ROS 2 robot. It has built-in examples showing an AI agent executing high-level tasks like _"Grab a Coke from the fridge and go to the living room"_ by stringing together Nav2 goals and MoveIt manipulation commands.
+- LLM - ChatGPT Desktop. Runs on an Intel workstation with Nvidia 3060 video card, connects to the Cloud.
 
 #### Using ChatGPT Desktop and other LLM options
 
