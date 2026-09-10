@@ -2,7 +2,7 @@
 
 > See my notes on ROS2/Nav2 and AI integration [here](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration).
 
-#### Components used
+### Components used
 
 - robot Seggy, a general purpose wheeled base, Raspberry Pi 5, LIDAR, Nav2, custom behaviors
 - HuskyLens 2 with WiFi adapter, capable of running its built-in MCP Server (over WiFi) and connected via I2C. It provides visual recognition by running VLMs
@@ -96,7 +96,9 @@ It provides visual recognition by running VLMs. How does it fit into my architec
 
 </details>
 
-#### Installation
+**Note:** you will run out of tokens really fast on a free tier. Be prepared to pay.
+
+### Installation
 
 I've chosen to install ChatGPT Desktop on my Intel I7 Ubuntu 24.04 workstation. You can use Claude Code, Codex, Gemini etc.
 
@@ -133,7 +135,7 @@ uv sync
 uv run server.py --help
 ```
 
-#### Running Rosbridge and MCP Server on Seggy
+### Running Rosbridge and MCP Server on Seggy
 
 ```
 ros2 launch rosbridge_server rosbridge_websocket_launch.xml
@@ -143,7 +145,7 @@ cd ~/mcp_ws/src/ros-mcp-server
 uv run server.py --transport streamable-http --host 0.0.0.0 --port 9000
 ```
 
-#### Querying MCP Server for its capabilities as a ROS2 "tool"
+### Querying MCP Server for its capabilities as a ROS2 "tool"
 
 Let's make Seggy execute commands issued in ChatGPT Desktop in human language.
 
@@ -218,7 +220,34 @@ It stopped about 11 cm short of the exact Nav2 target while the original goal re
 
 </details>
 
-#### Exploring examples
+### Querying *HuskyLens 2* built-in MCP server
+
+**Note:** my [HUSKYLENS 2 Plus Kit](https://www.amazon.com/dp/B0H1Q77BTR) was a bit of a pain to set up:
+- When you open the case, the thermal pads tear off — be ready to replace them.
+- The WiFi module doesn't fit easily in its socket, you have to press *really* hard
+- It shipped with firmware v1.2.1, which requires an [upgrade](https://wiki.dfrobot.com/sen0638/docs/22673):
+  - Download the firmware image.
+  - Download the upgrade tool for Linux. You don't need the *Zadig - Driver Installation Tool* - that's for Windows.
+  - Connect the device to your PC using a high-quality USB-C cable while holding the A button.
+  - Running `lsusb` should display:
+    - `ID 29f1:0230 Canaan Creative Co., Ltd K230 USB Boot Device`
+  - Run the upgrade tool with `sudo`, otherwise it will fail to connect.
+  - After rebooting, set up the Wi-Fi connection and enable the MCP server in the on-screen menu.
+
+In _ChatGPT Desktop_ type:
+- **I have a Huskylens 2 camera MCP server at `http://*.*.*.167:3000/sse`  Query its capabilities** (use actual IP address)
+```
+Repeated successfully. The HuskyLens MCP server is online as v1.0.1 and exposes the same capabilities:
+- Real-time recognition results and image data
+- Algorithm listing, switching, parameters, and multi-algorithm mode
+- Object learning, naming, and forgetting
+- Photo, screenshot, audio recording, and music playback
+- Display overlays: draw/clear text and rectangles
+- Device controls: backlight, flashlight, volume
+- Knowledge-base load/save and scheduled camera tasks
+```
+
+### Exploring examples
 
 Examples are located in [this folder](https://github.com/robotmcp/ros-mcp-server/tree/main/examples) of the repository.
 
