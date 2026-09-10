@@ -145,8 +145,15 @@ uv run server.py --transport streamable-http --host 0.0.0.0 --port 9000
 
 #### Querying MCP Server for its capabilities as a ROS2 "tool"
 
+Let's make Seggy execute commands issued in ChatGPT Desktop in human language.
+
+<details>
+<summary>Click <b>here</b> to expand</summary>
+
+----------------------
+
 In _ChatGPT Desktop_ type:
-- Connect to the MCP server at http://seggy.local:9000/mcp and query its capabilities
+- **Connect to the MCP server at http://seggy.local:9000/mcp and query its capabilities**
 ```
 Connected successfully. It’s `ros-mcp-server` v2.13.0, with 31 tools for ROS/ROS 2 robot inspection and control.
 
@@ -161,9 +168,11 @@ You can:
 - Change or delete parameters.
 - Publish individual messages or timed command sequences—for example, send velocity commands to `/cmd_vel`.
 
-The server marks robot-affecting operations as destructive, including publishing commands, action goals, service calls, and parameter changes. Read-only discovery and monitoring tools are separately labeled.
+The server marks robot-affecting operations as destructive, including publishing commands,
+ action goals, service calls, and parameter changes. 
+Read-only discovery and monitoring tools are separately labeled.
 ```
-- What ROS2 topics can you see?
+- **What ROS2 topics can you see?**
 
 ```
 The server currently sees four ROS 2 topics:
@@ -177,6 +186,37 @@ The server currently sees four ROS 2 topics:
 
 These are ROS/rosbridge system topics; no robot sensor or command topics are visible yet.
 ```
+- **query again** *(this time I ran Seggy's full stack on its RPi5)*
+```
+Refresh succeeded: the ROS graph now exposes **133 topics**—a Nav2 mobile-robot stack is active.
+
+Key topics include:
+
+- Motion commands: `/cmd_vel`, `/cmd_vel_nav`, `/cmd_vel_teleop`, `/cmd_vel_smoothed`
+- Localization/navigation: `/amcl_pose`, `/map`, `/scan`, `/goal_pose`, `/plan`, `/waypoints`
+- Robot state: `/odometry/local`, `/odometry/global`, `/joint_states`, `/imu/data`, `/battery/battery_state`
+- Navigation costmaps: `/global_costmap/*`, `/local_costmap/*`
+- Transforms: `/tf`, `/tf_static`
+- Vision/interaction: `/face_gesture_detections`, `/fgs/*`, `/joy`
+- Docking and safety: `/dock_pose`, `/docking_trajectory`, `/collision_monitor_state`, `/geofence/*`
+
+The change from four system topics means the robot/navigation system has since come online.
+```
+- **Move the robot forward for 2 seconds**
+```
+Moved forward at 0.1 m/s for 2 seconds, then sent a zero-velocity stop.
+The ROS server confirmed 21 messages published to `/cmd_vel` with no errors.
+```
+- **Plan and execute a path via Nav2. I want the robot move 1 meter forward. Use `/odometry/local` for position queries.**
+```
+Nav2 planned a valid 40-pose path and began executing it.
+The robot moved approximately **1.00 m** from its starting odometry position.
+
+It stopped about 11 cm short of the exact Nav2 target while the original goal remained active,
+ so I cancelled that lingering goal. Nav2 confirms that original goal is now **aborted**.
+```
+
+</details>
 
 #### Exploring examples
 
