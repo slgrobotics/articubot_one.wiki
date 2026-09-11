@@ -260,7 +260,7 @@ Repeated successfully. The HuskyLens MCP server is online as v1.0.1 and exposes 
 - Knowledge-base load/save and scheduled camera tasks
 ```
 
-### Using I2C interface
+### Using *HuskyLens 2* I2C interface
 
 If you haven't done it before, install *uv* (a *pip* replacement):
 ```
@@ -309,19 +309,22 @@ except KeyboardInterrupt:
 ```
 </details>
 
+Run the script:
+```
+cd ~/husky2_project
+source husky2_env/bin/activate
+python3 ./test_husky2.py 
+   Initializing HuskyLens 2 on I2C...
+   Success! Connected to HuskyLens 2.
+   Streaming object data... Press Ctrl+C to stop.
+   ID: 0 | CenterX: 340 | CenterY: 243 | Width: 311 | Height: 472
+   ID: 0 | CenterX: 244 | CenterY: 111 | Width: 155 | Height: 223
+   ...
+```
+
 While the script is running press the "A" button and use HuskyLens screen to select *"Object Recognition"* mode.
 Place something (chair, keyboard, computer monitor) in front of the camera.
 
-```
-(husky2_env) ros@seggy:~/husky2_project$ ll husky2_env/
-Initializing HuskyLens 2 on I2C...
-Success! Connected to HuskyLens 2.
-Streaming object data... Press Ctrl+C to stop.
-Streaming object data... Press Ctrl+C to stop.
-ID: 0 | CenterX: 340 | CenterY: 243 | Width: 311 | Height: 472
-ID: 0 | CenterX: 244 | CenterY: 111 | Width: 155 | Height: 223
-...
-```
 See [this repository](https://github.com/DFRobot/DFRobot_HuskylensV2/tree/master/python/smbus2) for more information and examples.
 
 
