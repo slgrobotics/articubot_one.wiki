@@ -284,6 +284,11 @@ Create and run a script:
 ```
 import time
 from pyhuskylens import HuskyLens
+from pyhuskylens import (
+    HuskyLens,
+    ALGORITHM_OBJECT_RECOGNITION,
+    ALGORITHM_OBJECT_CLASSIFICATION,
+)
 
 print("Initializing HuskyLens 2 on I2C...")
 # Pass 1 for /dev/i2c-1. The library automatically looks for the 0x50 address.
@@ -295,6 +300,13 @@ except Exception as e:
     print("Double check that your port light is BLUE and i2cdetect shows 0x50.")
     exit()
 
+print("IP: setting OBJECT_RECOGNITION algorithm...")
+hl.set_alg(ALGORITHM_OBJECT_RECOGNITION)
+
+# For "learned" objects:
+# print("IP: setting ALGORITHM_OBJECT_CLASSIFICATION algorithm...")
+# hl.set_alg(ALGORITHM_OBJECT_CLASSIFICATION)
+
 print("Streaming object data... Press Ctrl+C to stop.")
 try:
     while True:
@@ -302,7 +314,19 @@ try:
         blocks = hl.get_blocks()
         if blocks:
             for block in blocks:
-                print(f"ID: {block.ID} | CenterX: {block.x} | CenterY: {block.y} | Width: {block.width} | Height: {block.height}")
+                # name       → semantic class ("chair")
+                # ID         → learned-object/category ID
+                # classID    → classification class ID (where supported)
+                # confidence → model confidence, but not necessarily retrievable
+                print(f"Name: {getattr(block, 'name', None)}  \t" \
+                      f"Center: ({block.x}, {block.y})  " \
+                      f"Size: {block.width} x {block.height}     " \
+                      f"Type: {getattr(block, 'type', None)}  " \
+                      f"ID: {getattr(block, 'ID', None)}  " \
+                      f"Learned: {getattr(block, 'learned', None)}  " \
+                      f"Confidence: {getattr(block, 'confidence', None)}  " \
+                      f"Content: {getattr(block, 'content', None)}")
+                # print("------------------------------")
         time.sleep(0.2)
 except KeyboardInterrupt:
     print("\nExiting script.")
@@ -314,12 +338,14 @@ Run the script:
 cd ~/husky2_project
 source husky2_env/bin/activate
 python3 ./test_husky2.py 
-   Initializing HuskyLens 2 on I2C...
-   Success! Connected to HuskyLens 2.
-   Streaming object data... Press Ctrl+C to stop.
-   ID: 0 | CenterX: 340 | CenterY: 243 | Width: 311 | Height: 472
-   ID: 0 | CenterX: 244 | CenterY: 111 | Width: 155 | Height: 223
-   ...
+  Initializing HuskyLens 2 on I2C...
+  Success! Connected to HuskyLens 2.
+  Streaming object data... Press Ctrl+C to stop.
+  Name: tv  	    Center: (503, 369)  Size: 176 x 122  Type: BLOCK  ID: 0  Learned: False  Confidence: 2  Content: 
+  Name: keyboard    Center: (149, 365)  Size: 298 x 130  Type: BLOCK  ID: 0  Learned: False  Confidence: 2  Content: 
+  Name: chair  	    Center: (143, 60)   Size: 169 x 121  Type: BLOCK  ID: 0  Learned: False  Confidence: 2  Content: 
+  Name: sports ball Center: (319, 327)  Size: 51 x 52    Type: BLOCK  ID: 0  Learned: False  Confidence: 2  Content: 
+  ...
 ```
 
 While the script is running press the "A" button and use HuskyLens screen to select *"Object Recognition"* mode.
