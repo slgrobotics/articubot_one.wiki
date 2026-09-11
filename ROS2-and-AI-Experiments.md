@@ -223,8 +223,9 @@ It stopped about 11 cm short of the exact Nav2 target while the original goal re
 ### Querying *HuskyLens 2* built-in MCP server
 
 **Note:** my [HUSKYLENS 2 Plus Kit](https://www.amazon.com/dp/B0H1Q77BTR) was a bit of a pain to set up:
-- When you open the case, the thermal pads tear off — be ready to replace them.
+- When you open the case, the thermal pads tear off — be ready to replace them. Spares are not included in the kit.
 - The WiFi module doesn't fit easily in its socket, you have to press *really* hard
+- According to [this guide](https://www.makerguides.com/getting-started-with-huskylens-2-and-arduino-esp32/) the camera consumes less than 500 mA at 5V. Use a 5V power supply with at least 2A rating.
 - It shipped with firmware v1.2.1, which requires an [upgrade](https://wiki.dfrobot.com/sen0638/docs/22673):
   - Download the firmware image.
   - Download the upgrade tool for Linux. You don't need the *Zadig - Driver Installation Tool* - that's for Windows.
