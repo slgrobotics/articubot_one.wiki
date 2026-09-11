@@ -233,6 +233,15 @@ It stopped about 11 cm short of the exact Nav2 target while the original goal re
     - `ID 29f1:0230 Canaan Creative Co., Ltd K230 USB Boot Device`
   - Run the upgrade tool with `sudo`, otherwise it will fail to connect.
   - After rebooting, set up the Wi-Fi connection and enable the MCP server in the on-screen menu.
+- The I2C (a.k.a. *Gravity*) interface on the [power board](https://wiki.dfrobot.com/sen0638/docs/22601) is 3.3V.
+Connect it to Raspberry Pi header pins:
+  - Ground marked as "-" to any Ground pin (e.g. 06 or 09)
+  - VCC marked as "+" leave not connected. It measures 0V.
+  - SCL marked as "C/R" to pin 05 (GPIO03, SCL1)
+  - SDA marked as "D/T" to pin 03 (GPIO02, SDA1)
+  - Run `i2cdetect -y 1` - the device shows on address 0x50
+
+Here is DFRobot's guide on [MCP Server use](https://wiki.dfrobot.com/sen0638/docs/22605).
 
 In _ChatGPT Desktop_ type:
 - **I have a Huskylens 2 camera MCP server at `http://*.*.*.167:3000/sse`  Query its capabilities** (use actual IP address)
@@ -245,6 +254,69 @@ Repeated successfully. The HuskyLens MCP server is online as v1.0.1 and exposes 
 - Display overlays: draw/clear text and rectangles
 - Device controls: backlight, flashlight, volume
 - Knowledge-base load/save and scheduled camera tasks
+```
+
+### Using I2C interface
+
+If you haven't done it before, install *uv* (a *pip* replacement):
+```
+curl -LsSf https://astral.sh | sh
+```
+re-login to enable environment variables
+
+Create an environment and install libraries:
+```
+mkdir ~/husky2_project && cd ~/husky2_project
+uv venv husky2_env
+source husky2_env/bin/activate
+
+uv pip install pyhuskylens smbus2
+```
+Create and run a script:
+
+<details>
+<summary>Click <b>here</b> to expand code</summary>
+
+```
+import time
+from pyhuskylens import HuskyLens
+
+print("Initializing HuskyLens 2 on I2C...")
+# Pass 1 for /dev/i2c-1. The library automatically looks for the 0x50 address.
+try:
+    hl = HuskyLens(1)
+    print("Success! Connected to HuskyLens 2.")
+except Exception as e:
+    print(f"Connection Failed: {e}")
+    print("Double check that your port light is BLUE and i2cdetect shows 0x50.")
+    exit()
+
+print("Streaming object data... Press Ctrl+C to stop.")
+try:
+    while True:
+        # Grab any active bounding boxes/blocks from the screen
+        blocks = hl.get_blocks()
+        if blocks:
+            for block in blocks:
+                print(f"ID: {block.ID} | CenterX: {block.x} | CenterY: {block.y} | Width: {block.width} | Height: {block.height}")
+        time.sleep(0.2)
+except KeyboardInterrupt:
+    print("\nExiting script.")
+```
+</details>
+
+While the script is running press the "A" button and use HuskyLens screen to select *"Object Recognition"* mode.
+Place something (chair, keyboard, computer monitor) in front of the camera.
+
+```
+(husky2_env) ros@seggy:~/husky2_project$ ll husky2_env/
+Initializing HuskyLens 2 on I2C...
+Success! Connected to HuskyLens 2.
+Streaming object data... Press Ctrl+C to stop.
+Streaming object data... Press Ctrl+C to stop.
+ID: 0 | CenterX: 340 | CenterY: 243 | Width: 311 | Height: 472
+ID: 0 | CenterX: 244 | CenterY: 111 | Width: 155 | Height: 223
+...
 ```
 
 ### Exploring examples
