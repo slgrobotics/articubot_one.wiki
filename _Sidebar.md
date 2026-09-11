@@ -40,6 +40,7 @@
       * [FPV Analog](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/Camera_FPV.md)
       * [Face & Gesture](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/FaceGesture.md)
       * [OAK-D Lite](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/OAK-D_Lite.md)
+      * [HUSKYLENS 2 Plus Kit](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-Experiments#querying-huskylens-2-built-in-mcp-server)
     * Other
       * [Battery State](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/BatteryStateBroadcaster.md)
       * [Current Sensors](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/CurrentSensors.md)
