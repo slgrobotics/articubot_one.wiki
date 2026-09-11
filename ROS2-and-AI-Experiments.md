@@ -222,7 +222,7 @@ It stopped about 11 cm short of the exact Nav2 target while the original goal re
 
 ### Querying *HuskyLens 2* built-in MCP server
 
-See this "[Getting Started](https://wiki.dfrobot.com/sen0638/docs/22599)" guide first.
+See this "[Getting Started](https://wiki.dfrobot.com/sen0638/docs/22599)" guide first. More info [here](https://wiki.dfrobot.com/sen0638/docs/22608).
 
 **Note:** my [HUSKYLENS 2 Plus Kit](https://www.amazon.com/dp/B0H1Q77BTR) was a bit of a pain to set up:
 - When you open the case, the thermal pads tear off — be ready to replace them. Spares are not included in the kit.
@@ -276,7 +276,7 @@ source husky2_env/bin/activate
 
 uv pip install pyhuskylens smbus2
 ```
-Create and run a script:
+#### Create script:
 
 <details>
 <summary>Click <b>here</b> to expand code</summary>
@@ -333,7 +333,102 @@ except KeyboardInterrupt:
 ```
 </details>
 
-Run the script:
+Place something (*chair, keyboard, computer monitor*) in front of the camera.
+
+<img alt="HuskyLens Screen" src="https://github.com/user-attachments/assets/74c46430-34fb-478b-b927-2b0be78c0966" />
+
+**Note:** HuskyLens 2 `ALGORITHM_OBJECT_RECOGNITION` recognizes exactly 80 built-in object categories.
+ DFRobot says the model is trained on `MS COCO80`, and its current [documentation](https://wiki.dfrobot.com/sen0638/docs/22608) provides the complete list:
+
+<details>
+<summary>Click <b>here</b> to expand list</summary>
+
+```
+person
+bicycle
+car
+motorcycle
+airplane
+bus
+train
+truck
+boat
+traffic light
+fire hydrant
+stop sign
+parking meter
+bench
+bird
+cat
+dog
+horse
+sheep
+cow
+elephant
+bear
+zebra
+giraffe
+backpack
+umbrella
+handbag
+tie
+suitcase
+frisbee
+skis
+snowboard
+sports ball
+kite
+baseball bat
+baseball glove
+skateboard
+surfboard
+tennis racket
+bottle
+wine glass
+cup
+fork
+knife
+spoon
+bowl
+banana
+apple
+sandwich
+orange
+broccoli
+carrot
+hot dog
+pizza
+donut
+cake
+chair
+couch
+potted plant
+bed
+dining table
+toilet
+tv
+laptop
+mouse
+remote
+keyboard
+cell phone
+microwave
+oven
+toaster
+sink
+refrigerator
+book
+clock
+vase
+scissors
+teddy bear
+hair drier
+toothbrush
+```
+</details>
+
+Run the script. The script selects *"Object Recognition"* mode.
+
 ```
 cd ~/husky2_project
 source husky2_env/bin/activate
@@ -347,9 +442,6 @@ python3 ./test_husky2.py
   Name: sports ball Center: (319, 327)  Size: 51 x 52    Type: BLOCK  ID: 0  Learned: False  Confidence: 2  Content: 
   ...
 ```
-
-While the script is running press the "A" button and use HuskyLens screen to select *"Object Recognition"* mode.
-Place something (chair, keyboard, computer monitor) in front of the camera.
 
 See [this repository](https://github.com/DFRobot/DFRobot_HuskylensV2/tree/master/python/smbus2) for more information and examples.
 
