@@ -117,8 +117,14 @@ depth_tensor = torch.nn.functional.interpolate(
 depth = depth_tensor.squeeze().cpu().numpy()
 print(f"Center depth: {depth[depth.shape[0] // 2, depth.shape[1] // 2]:.2f} m")
 
+# Exact floating-point model result
 np.save("depth.npy", depth)
 print("Saved depth.npy")
+
+# Machine-readable 16-bit depth image, millimeters (16UC1 - ROS convention)
+depth_mm = np.round(depth * 1000.0).astype(np.uint16)
+cv2.imwrite("depth_16.png", depth_mm)
+print("Saved depth_16.png")
 
 # Produce a visualization.
 depth_vis = depth.copy()
@@ -185,7 +191,15 @@ A staged indoors 640x480 image retrieved via MCP Server from HuskyLens 2 camera 
 
 ### Inspecting depth image
 
-The following script opens previously saved *depth.npy* (*numpy* array, not image) and allows inspecting its pixels by hovering cursor over it.
+The previous script saved three files. They serve different purposes:
+
+File | Contents | Purpose
+-- | -- | --
+depth.npy | float32 meters | Preserve model output
+depth_16.png | uint16 millimeters | Portable machine-readable depth image
+depth.jpg | colorized 8-bit RGB | Human visualization
+
+The following script opens previously saved *depth.npy* (*numpy* array, not image) or *depth_16.png* (ROS style depth image) and allows inspecting its pixels by hovering cursor over it.
 
 <details>
 <summary>Click <b>here</b> to expand code</summary>
@@ -194,21 +208,84 @@ The following script opens previously saved *depth.npy* (*numpy* array, not imag
 #!/usr/bin/env python3
 
 import argparse
+from pathlib import Path
+
 import cv2
 import numpy as np
 
+
 PANEL_WIDTH = 320
+
+
+def load_depth(filename):
+    """
+    Load a metric depth map.
+
+    Supported formats:
+      .npy  - floating-point depth in meters
+      .png  - 16-bit unsigned depth in millimeters
+
+    Returns:
+      depth      - float32 NumPy array containing depth in meters
+      raw_depth  - original stored values
+      source     - description of the source format
+    """
+
+    path = Path(filename)
+    extension = path.suffix.lower()
+
+    if extension == ".npy":
+        raw_depth = np.load(filename)
+
+        if raw_depth.ndim != 2:
+            raise RuntimeError(
+                f"Expected a 2-D depth array, got shape {raw_depth.shape}"
+            )
+
+        depth = raw_depth.astype(np.float32)
+
+        source = "NumPy float depth (meters)"
+
+    elif extension == ".png":
+        raw_depth = cv2.imread(filename, cv2.IMREAD_UNCHANGED)
+
+        if raw_depth is None:
+            raise RuntimeError(f"Unable to read {filename}")
+
+        if raw_depth.ndim != 2:
+            raise RuntimeError(
+                f"Expected a single-channel depth PNG, "
+                f"got shape {raw_depth.shape}"
+            )
+
+        if raw_depth.dtype != np.uint16:
+            raise RuntimeError(
+                f"Expected a 16-bit depth PNG, got {raw_depth.dtype}"
+            )
+
+        # PNG stores depth in millimeters.
+        depth = raw_depth.astype(np.float32) / 1000.0
+
+        source = "16-bit PNG depth (millimeters)"
+
+    else:
+        raise RuntimeError(
+            f"Unsupported depth file format: {extension}\n"
+            "Supported formats are .npy and 16-bit .png"
+        )
+
+    return depth, raw_depth, source
+
 
 def create_depth_visualization(depth):
     """
     Convert the floating-point depth map to a color visualization.
-    The original depth array remains unchanged and contains meters.
     """
 
-    valid = np.isfinite(depth)
+    valid = np.isfinite(depth) & (depth > 0)
 
     if not np.any(valid):
-        raise RuntimeError("Depth image array contains no valid values.")
+        raise RuntimeError("Depth image contains no valid values.")
 
     min_depth = np.min(depth[valid])
     max_depth = np.max(depth[valid])
@@ -221,8 +298,8 @@ def create_depth_visualization(depth):
             (max_depth - min_depth)
         )
 
-    # Invert so nearer objects are brighter/warmer.
-    depth_norm = 1.0 - depth_norm
+    # Near = bright/hot, far = dark.
+    depth_norm[valid] = 1.0 - depth_norm[valid]
 
     depth_u8 = (depth_norm * 255).astype(np.uint8)
 
@@ -238,49 +315,42 @@ def main():
         "depth_file",
         nargs="?",
         default="depth.npy",
-        help="Depth map saved as a NumPy .npy file (default: depth.npy)"
+        help="Depth map (.npy meters or 16-bit .png millimeters)"
     )
 
     args = parser.parse_args()
 
     print(f"Loading {args.depth_file}...")
 
-    depth = np.load(args.depth_file)
-
-    if depth.ndim != 2:
-        raise RuntimeError(
-            f"Expected a 2-D depth array, got shape {depth.shape}"
-        )
+    depth, raw_depth, source = load_depth(args.depth_file)
 
     height, width = depth.shape
 
+    valid = np.isfinite(depth) & (depth > 0)
+
+    print(f"Source: {source}")
     print(f"Depth image: {width} x {height}")
-    print(f"Minimum depth: {np.nanmin(depth):.3f} m")
-    print(f"Maximum depth: {np.nanmax(depth):.3f} m")
+    print(f"Data type: {raw_depth.dtype}")
+    print(f"Minimum depth: {np.min(depth[valid]):.3f} m")
+    print(f"Maximum depth: {np.max(depth[valid]):.3f} m")
 
     depth_vis = create_depth_visualization(depth)
 
-    # Complete window = depth image + information panel.
     display = np.zeros(
         (height, width + PANEL_WIDTH, 3),
         dtype=np.uint8
     )
 
-    display[:, :width] = depth_vis
-
     window_name = "Depth Inspector"
 
-    # Current mouse position.
     mouse_x = -1
     mouse_y = -1
 
 
     def redraw():
-        nonlocal display
-
         display[:, :width] = depth_vis
 
-        # Clear panel.
+        # Clear information panel.
         display[:, width:] = 30
 
         panel_x = width + 20
@@ -309,7 +379,8 @@ def main():
 
         cv2.putText(
             display,
-            f"Range: {np.nanmin(depth):.2f} - {np.nanmax(depth):.2f} m",
+            f"Range: {np.min(depth[valid]):.2f} - "
+            f"{np.max(depth[valid]):.2f} m",
             (panel_x, 100),
             cv2.FONT_HERSHEY_SIMPLEX,
             0.5,
@@ -321,13 +392,13 @@ def main():
         if 0 <= mouse_x < width and 0 <= mouse_y < height:
 
             z = depth[mouse_y, mouse_x]
+            raw = raw_depth[mouse_y, mouse_x]
 
-            # Colorized display pixel.
             b, g, r = depth_vis[mouse_y, mouse_x]
 
             cv2.putText(
                 display,
-                f"Pixel X: {mouse_x}",
+                f"Pixel: ({mouse_x}, {mouse_y})",
                 (panel_x, 155),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.6,
@@ -336,13 +407,21 @@ def main():
                 cv2.LINE_AA,
             )
 
+            #
+            # Display the actual stored value.
+            #
+            if raw_depth.dtype == np.uint16:
+                raw_text = f"Raw: {int(raw)} mm"
+            else:
+                raw_text = f"Raw: {float(raw):.6f}"
+
             cv2.putText(
                 display,
-                f"Pixel Y: {mouse_y}",
-                (panel_x, 185),
+                raw_text,
+                (panel_x, 195),
                 cv2.FONT_HERSHEY_SIMPLEX,
-                0.6,
-                (255, 255, 255),
+                0.55,
+                (220, 220, 220),
                 1,
                 cv2.LINE_AA,
             )
@@ -352,13 +431,14 @@ def main():
                 f"RGB: ({r}, {g}, {b})",
                 (panel_x, 230),
                 cv2.FONT_HERSHEY_SIMPLEX,
-                0.55,
-                (255, 255, 255),
+                0.5,
+                (180, 180, 180),
                 1,
                 cv2.LINE_AA,
             )
 
-            if np.isfinite(z):
+            if np.isfinite(z) and z > 0:
+
                 cv2.putText(
                     display,
                     f"Depth: {z:.3f} m",
@@ -382,6 +462,7 @@ def main():
                 )
 
             else:
+
                 cv2.putText(
                     display,
                     "Depth: INVALID",
@@ -393,7 +474,6 @@ def main():
                     cv2.LINE_AA,
                 )
 
-            # Crosshair.
             cv2.drawMarker(
                 display,
                 (mouse_x, mouse_y),
@@ -434,6 +514,7 @@ def main():
             mouse_y = y
             redraw()
 
+
     cv2.namedWindow(window_name, cv2.WINDOW_NORMAL)
     cv2.setMouseCallback(window_name, mouse_callback)
 
@@ -459,6 +540,8 @@ if __name__ == "__main__":
 Run it:
 ```
 python3 inspect_depth.py
+   or
+python3 inspect_depth.py depth_16.png
 ```
 
 ------------------
