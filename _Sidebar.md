@@ -58,6 +58,7 @@
   * AI and Docker
     * [[ROS2/Nav2 and AI Integration|ROS2-and-AI-integration]]
     * [[ROS2 and AI Experiments|ROS2-and-AI-Experiments]]
+    * [[Trying Depth Anything V2|Depth-Anything-V2]]
     * [[Docker on a Desktop|Docker-on-a-Desktop]]
     * [[Ollama-in-Docker - isolated|Ollama-in-Docker-‐-isolated]]
     * [[Ollama on Jetson Nano|Ollama-on-Jetson-Nano]]
