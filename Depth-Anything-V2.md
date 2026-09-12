@@ -360,9 +360,9 @@ def main():
             "DEPTH INSPECTOR",
             (panel_x, 35),
             cv2.FONT_HERSHEY_SIMPLEX,
-            0.65,
+            1.0,
             (255, 255, 255),
-            1,
+            2,
             cv2.LINE_AA,
         )
 
@@ -486,7 +486,7 @@ def main():
         cv2.putText(
             display,
             "Move mouse over image",
-            (panel_x, height - 55),
+            (panel_x, height - 65),
             cv2.FONT_HERSHEY_SIMPLEX,
             0.45,
             (180, 180, 180),
@@ -499,9 +499,9 @@ def main():
             "ESC or Q to exit",
             (panel_x, height - 30),
             cv2.FONT_HERSHEY_SIMPLEX,
-            0.45,
+            1.0,
             (180, 180, 180),
-            1,
+            2,
             cv2.LINE_AA,
         )
 
@@ -522,6 +522,9 @@ def main():
 
     while True:
         cv2.imshow(window_name, display)
+
+        # Set initial window size
+        cv2.resizeWindow(window_name, 1400, 900)
 
         key = cv2.waitKey(20) & 0xFF
 
