@@ -108,7 +108,21 @@ print("Saved depth.jpg")
 cd ~/depth_anything_test
 source venv/bin/activate
 vi test_depth.py
-python3 test_depth.py 
+...
+(venv) xxx@xxx:~/depth_anything_test$ python3 test_depth.py
+Device: cuda
+GPU: NVIDIA GeForce RTX 3060 Ti
+Loading model...
+Warning: You are sending unauthenticated requests to the HF Hub.
+         Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights: 100%|███████████████████████| 287/287 [00:00<00:00, 4887.33it/s]
+Model loaded.
+Inference time: 87.9 ms
+Depth shape: (518, 686)
+Minimum depth: 0.76 m
+Maximum depth: 7.61 m
+Center depth: 1.74 m
+Saved depth.jpg
 ```
 
 Here is a scene outdoors (2129x1602) with processed depth representation (686x518):
