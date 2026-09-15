@@ -224,26 +224,7 @@ It stopped about 11 cm short of the exact Nav2 target while the original goal re
 
 See this "[Getting Started](https://wiki.dfrobot.com/sen0638/docs/22599)" guide first. More info [here](https://wiki.dfrobot.com/sen0638/docs/22608).
 
-**Note:** my [HUSKYLENS 2 Plus Kit](https://www.amazon.com/dp/B0H1Q77BTR) was a bit of a pain to set up:
-- When you open the case, the thermal pads tear off — be ready to replace them. Spares are not included in the kit.
-- The WiFi module doesn't fit easily in its socket, you have to press *really* hard.
-- According to [this guide](https://www.makerguides.com/getting-started-with-huskylens-2-and-arduino-esp32/) the camera consumes less than 500 mA at 5V. Use a 5V power supply with at least 2A rating.
-- It shipped with firmware v1.2.1, which requires an [upgrade](https://wiki.dfrobot.com/sen0638/docs/22673):
-  - Download the firmware image.
-  - Download the upgrade tool for Linux. You don't need the *Zadig - Driver Installation Tool* - that's for Windows.
-  - Connect the device to your PC using a high-quality USB-C cable while holding the A button.
-  - Running `lsusb` should display:
-    - `ID 29f1:0230 Canaan Creative Co., Ltd K230 USB Boot Device`
-  - Run the upgrade tool with `sudo`, otherwise it will fail to connect.
-  - After rebooting, set up the Wi-Fi connection and enable the MCP server in the on-screen menu.
-- You don't need I2C connection to use MCP Server over the WiFi, just connect a 5V source to USB-C power.
-- The I2C (a.k.a. *Gravity*) interface on the [power board](https://wiki.dfrobot.com/sen0638/docs/22601) is 3.3V.
-Connect it to Raspberry Pi header pins:
-  - Ground marked as "-" to any Ground pin (e.g. 06 or 09)
-  - VCC marked as "+" leave not connected. It measures 0V.
-  - SCL marked as "C/R" to pin 05 (GPIO03, SCL1)
-  - SDA marked as "D/T" to pin 03 (GPIO02, SDA1)
-  - Run `i2cdetect -y 1` - the device shows on address 0x50
+Check out my [ROS 2 package for HuskyLens 2](https://github.com/slgrobotics/huskylens2_ros2) for device setup and other info.
 
 Here is DFRobot's guide on [MCP Server use](https://wiki.dfrobot.com/sen0638/docs/22605).
 
