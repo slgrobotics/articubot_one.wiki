@@ -4,6 +4,9 @@ Depth Anything V2:
 - https://github.com/DepthAnything/Depth-Anything-V2
 - https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Indoor-Base-hf
 
+Check out a ROS2 package with a *Depth Anything V2 HTTP Server*
+- https://github.com/slgrobotics/huskylens2_ros2
+
 ### Requirements
 
 In my case it is Intel I7 machine with *Nvidia Geforce RTX 3060 Ti 8GB*, Ubuntu 24.04
@@ -546,6 +549,10 @@ python3 inspect_depth.py
    or
 python3 inspect_depth.py depth_16.png
 ```
+
+## Depth Anything V2 HTTP Server
+
+Check out [this guide](https://github.com/slgrobotics/huskylens2_ros2#depth-anything-v2-http-server).
 
 ------------------
 
