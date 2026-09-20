@@ -5,7 +5,7 @@ Depth Anything V2:
 - https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Indoor-Base-hf
 
 Check out a ROS2 package with a *Depth Anything V2 HTTP Server*
-- https://github.com/slgrobotics/huskylens2_ros2
+- https://github.com/slgrobotics/image_to_3d
 
 ### Requirements
 
@@ -552,7 +552,7 @@ python3 inspect_depth.py depth_16.png
 
 ## Depth Anything V2 HTTP Server
 
-Check out [this guide](https://github.com/slgrobotics/huskylens2_ros2#depth-anything-v2-http-server).
+Check out [this guide](https://github.com/slgrobotics/image_to_3d#depth-anything-v2-http-server).
 
 ------------------
 
