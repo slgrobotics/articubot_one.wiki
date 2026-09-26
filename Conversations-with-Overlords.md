@@ -161,12 +161,22 @@ I have a ROS2 robot that operates outdoors using GPS, Nav2, Behavior trees. I ma
 -------------
 
 #### Question 17:
+Is this factually true, when talking about two computers on the LAN, one publishing camera stream, another has several subscribers?
+> `"ROS' DDS system will only send the data once even if there are 20 subscribers to the message"`
+
+Once you set `export FASTDDS_BUILTIN_TRANSPORTS=LARGE_DATA` (i.e. use TCP, if I understand correctly) - the streams separate.
+
+**A:** https://chatgpt.com/s/t_6ab71bd9bda88191bea299b9724a4627
+
+-------------
+
+#### Question 18:
 
 **A:** 
 
 -------------
 
-#### Question 18:
+#### Question 19:
 
 **A:** 
 
