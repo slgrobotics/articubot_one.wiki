@@ -51,6 +51,34 @@
     * [RoboClaw](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Actuators/RoboClaw.md)
     * [[Mecanum and Omni wheels|Mecanum-and-Omni-wheels]]
     * [Other](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Actuators/README.md)
+  * My ROS2 Packages and Forks
+    * Robot components
+      * [articubot_one](https://github.com/slgrobotics/articubot_one)
+      * [diffdrive_arduino](https://github.com/slgrobotics/diffdrive_arduino)
+      * [ros_arduino_bridge](https://github.com/slgrobotics/ros_arduino_bridge)
+      * [Arduino Sketchbook](https://github.com/slgrobotics/Misc/tree/master/Arduino/Sketchbook)
+      * [libcreate](https://github.com/slgrobotics/libcreate) - Roombas interface
+      * [outdoors_loc_nav](https://github.com/slgrobotics/outdoors_loc_nav)
+      * [ros_battery_monitoring](https://github.com/slgrobotics/ros_battery_monitoring)
+      * [slg_bt_plugins](https://github.com/slgrobotics/slg_bt_plugins) - Behavior Trees 
+    * Sensors
+      * [ldlidar_sl_ros2](https://github.com/slgrobotics/ldlidar_sl_ros2)
+      * [xv_11_driver](https://github.com/slgrobotics/xv_11_driver)
+      * [depthai-ros](https://github.com/slgrobotics/depthai-ros) - OAK-D
+      * [depthai_rospi](https://github.com/slgrobotics/depthai_rospi)
+      * [huskylens2_ros2](https://github.com/slgrobotics/huskylens2_ros2)
+      * [camera_publisher](https://github.com/slgrobotics/camera_publisher)
+      * [face_gesture_sensor](https://github.com/slgrobotics/face_gesture_sensor)
+      * [ros2_inference_stereo](https://github.com/slgrobotics/ros2_inference_stereo)
+      * [scan_to_range](https://github.com/slgrobotics/scan_to_range)
+      * [bno08x_ros2_driver](https://github.com/slgrobotics/bno08x_ros2_driver)
+      * [bno055](https://github.com/slgrobotics/bno055)
+      * [ros2_icm20948](https://github.com/slgrobotics/ros2_icm20948)
+      * [mpu9250](https://github.com/slgrobotics/mpu9250)
+    * AI
+      * [image_to_3d](https://github.com/slgrobotics/image_to_3d)
+    * Other
+      * [wifi_logger_visualizer](https://github.com/slgrobotics/wifi_logger_visualizer)
   * Lawnmowers (under PX4 Autopilot)
     * [Crazed Rhino (retired)](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Lawnmower/CrazedRhino.md)
     * [GrassRoamer](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Lawnmower/README.md)
