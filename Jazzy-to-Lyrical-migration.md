@@ -1,5 +1,3 @@
-## Jazzy to Lyrical migration
-
 ### Upgrading Ubuntu 24.04 to 26.04.1
 
 Here are commands to perform in-place upgrade:
