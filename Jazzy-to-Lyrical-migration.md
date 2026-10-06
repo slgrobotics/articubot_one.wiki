@@ -2,6 +2,9 @@
 
 ## Upgrading Ubuntu 24.04 to 26.04.1
 
+> when upgrading a "headless" Raspberry Pi, connect a keyboard and monitor to it.
+> Mouse is needed for Desktop version of OS.
+
 Here are commands to perform **in-place** upgrade:
 
 **1. Clean up ROS (Jazzy, Kilted...):**
