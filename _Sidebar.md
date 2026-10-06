@@ -1,6 +1,7 @@
   * [[Introduction|Home]]
   * [[Notes and Status|Notes-and-Status]]
   * Machine Setup
+    * [[Jazzy to Lyrical migration|Jazzy-to-Lyrical-migration]]
     * Desktop
       * [Installation](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README.md)
       * [Simulation (Gazebo)](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README.md#bringing-up-robot-simulation-in-gazebo)
