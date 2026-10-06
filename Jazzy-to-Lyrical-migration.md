@@ -1,6 +1,8 @@
+> This is not a quick and painless process. You've been warned ;-)
+
 ### Upgrading Ubuntu 24.04 to 26.04.1
 
-Here are commands to perform in-place upgrade:
+Here are commands to perform **in-place** upgrade:
 
 **1. Clean up ROS (Jazzy, Kilted...):**
 ```
@@ -38,13 +40,13 @@ sudo do-release-upgrade
 ```
 sudo apt install avahi-daemon
 ```
+### Setting up ROS 2 Lyrical
 
-**7. Follow this guide to install ROS2 Lyrical:**
+**1. Follow this guide to install ROS2 Lyrical:**
 
 - https://docs.ros.org/en/lyrical/Get-Started/Installation/Ubuntu-Install-Debs.html
 
-
-**8. In your project directories run Rosdep:**
+**2. In your project directories run Rosdep:**
 ```
 cd ~/robot_ws
 rm -rf install/ build/ log/
@@ -52,12 +54,80 @@ source /opt/ros/$ROS_DISTRO/setup.bash
 rosdep update
 rosdep install --from-paths src --ignore-src -r -y
 ```
+If using GPS, install:
+```
+sudo apt install ros-${ROS_DISTRO}-nmea-navsat-driver
+```
 
-**9. Now you can build your packages:**
+**3. Now you can build your packages:**
 ```
 colcon build
 ```
 
+### Tips & Gotchas
+
+RViz blinking fix:
+```
+export QT_ENABLE_HIGHDPI_SCALING=0
+```
+Fixing RQT:
+```
+export QT_QPA_PLATFORM=xcb
+```
+
+New Nav2 Follower motion_model:
+```
+mppi::DiffDriveMotionModel
+```
+
+Nav2 *Kilted to Lyrical* migration info: https://docs.nav2.org/rolling/configuration_and_development/migration_guides/kilted/Kilted/
+
+#### The "apt" magic:
+
+Use `sudo apt clean` and `sudo apt update` if in doubt about your current cache state.
+
+- `sudo apt clean` clears out the local repository cache of downloaded package files (*.deb* files stored in `/var/cache/apt/archives/`). It forces apt to fetch fresh packages from the remote mirror on your next install or upgrade, which is great for clearing corrupted downloads or freeing up disk space.
+- `sudo apt update` re-downloads the package index files from your configured repositories, giving apt a fresh list of available packages and dependencies.
+- Reset package indexes completely:
+  - `sudo rm -rf /var/lib/apt/lists/* && sudo apt update` - clears corrupted index files if apt update throws hash sum mismatch or sync errors.
+
+#### CMakefile changes:
+
+Lyrical `ament_cmake` changed.
+In Jazzy, `ament_target_dependencies()` was supplied by `ament_cmake` and commonly used like this:
+```
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(sensor_msgs REQUIRED)
+
+add_executable(bno08x_driver src/bno08x_driver.cpp)
+
+ament_target_dependencies(bno08x_driver
+  rclcpp
+  sensor_msgs
+)
+```
+
+In Lyrical, the `ament_target_dependencies` legacy macro has been removed from the normal `ament_cmake` interface.
+
+Preferred Lyrical fix - replace:
+```
+ament_target_dependencies(bno08x_driver
+  rclcpp
+  sensor_msgs
+  geometry_msgs
+)
+```
+with modern CMake target linking:
+```
+target_link_libraries(bno08x_driver PRIVATE
+  rclcpp::rclcpp
+  ${sensor_msgs_TARGETS}
+  ${geometry_msgs_TARGETS}
+)
+```
+
+The exact target names depend on your dependencies. For ROS interface packages, Lyrical commonly exports `${package_TARGETS}`, whereas libraries such as `rclcpp` provide proper namespaced targets such as `rclcpp::rclcpp`.
 
 ---------------------------------
 
