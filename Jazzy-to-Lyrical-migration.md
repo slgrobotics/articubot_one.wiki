@@ -48,7 +48,9 @@ sudo apt install avahi-daemon
 ```
 cd ~/robot_ws
 rm -rf install/ build/ log/
-rosdep install --from-paths src --ignore-src --rosdistro=${ROS_DISTRO} -r -y
+source /opt/ros/$ROS_DISTRO/setup.bash
+rosdep update
+rosdep install --from-paths src --ignore-src -r -y
 ```
 
 **9. Now you can build your packages:**
