@@ -1,6 +1,6 @@
-> This is not a quick and painless process. You've been warned ;-)
+> This is **not** a quick and painless process. You've been warned ;-)
 
-### Upgrading Ubuntu 24.04 to 26.04.1
+## Upgrading Ubuntu 24.04 to 26.04.1
 
 Here are commands to perform **in-place** upgrade:
 
@@ -40,11 +40,13 @@ sudo do-release-upgrade
 ```
 sudo apt install avahi-daemon
 ```
-### Setting up ROS 2 Lyrical
+## Setting up ROS 2 Lyrical
 
 **1. Follow this guide to install ROS2 Lyrical:**
 
 - https://docs.ros.org/en/lyrical/Get-Started/Installation/Ubuntu-Install-Debs.html
+  - Consider using plain default DDS at least at the beginning, it works fine.
+  - Don't expect to see your "Lyrical" topics from a "Jazzy" workstation. They are not compatible.
 
 **2. In your project directories run Rosdep:**
 ```
@@ -64,7 +66,7 @@ sudo apt install ros-${ROS_DISTRO}-nmea-navsat-driver
 colcon build
 ```
 
-### Tips & Gotchas
+## Tips & Gotchas
 
 RViz blinking fix:
 ```
@@ -82,16 +84,16 @@ mppi::DiffDriveMotionModel
 
 Nav2 *Kilted to Lyrical* migration info: https://docs.nav2.org/rolling/configuration_and_development/migration_guides/kilted/Kilted/
 
-#### The "apt" magic:
+### The "apt" magic:
 
 Use `sudo apt clean` and `sudo apt update` if in doubt about your current cache state.
 
 - `sudo apt clean` clears out the local repository cache of downloaded package files (*.deb* files stored in `/var/cache/apt/archives/`). It forces apt to fetch fresh packages from the remote mirror on your next install or upgrade, which is great for clearing corrupted downloads or freeing up disk space.
 - `sudo apt update` re-downloads the package index files from your configured repositories, giving apt a fresh list of available packages and dependencies.
 - Reset package indexes completely:
-  - `sudo rm -rf /var/lib/apt/lists/* && sudo apt update` - clears corrupted index files if apt update throws hash sum mismatch or sync errors.
+  - `sudo rm -rf /var/lib/apt/lists/* && sudo apt clean && sudo apt update` - clears corrupted index files if apt update throws hash sum mismatch or sync errors.
 
-#### CMakefile changes:
+### CMakefile changes:
 
 Lyrical `ament_cmake` changed.
 In Jazzy, `ament_target_dependencies()` was supplied by `ament_cmake` and commonly used like this:
@@ -110,7 +112,7 @@ ament_target_dependencies(bno08x_driver
 
 In Lyrical, the `ament_target_dependencies` legacy macro has been removed from the normal `ament_cmake` interface.
 
-Preferred Lyrical fix - replace:
+Preferred Lyrical fix: replace
 ```
 ament_target_dependencies(bno08x_driver
   rclcpp
