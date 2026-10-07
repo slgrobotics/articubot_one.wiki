@@ -56,10 +56,19 @@ sudo apt install avahi-daemon
 cd ~/robot_ws
 rm -rf install/ build/ log/
 source /opt/ros/$ROS_DISTRO/setup.bash
+#sudo rosdep init    - do it only once
 rosdep update
 rosdep install --from-paths src --ignore-src -r -y
 ```
-If using GPS, install:
+This might take a while, as all dependencies are pulled.
+
+> **Tip:** you can always check which dependencies are not met:
+> ```
+> cd ~/robot_ws
+> rosdep check --from-paths src --ignore-src --rosdistro lyrical
+> ```
+
+If using GPS, install generic driver package:
 ```
 sudo apt install ros-${ROS_DISTRO}-nmea-navsat-driver
 ```
