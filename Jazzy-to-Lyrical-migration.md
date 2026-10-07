@@ -1,9 +1,9 @@
-> This is **not** a quick and painless process. You've been warned ;-)
+> - This is **not** a quick and painless process. You've been warned ;-)
+> - To set up a machine from scratch see [this guide](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README.md)
+> - When upgrading a "headless" Raspberry Pi, connect a keyboard and monitor to it.
+> Mouse is needed for Desktop version of OS.
 
 ## Upgrading Ubuntu 24.04 to 26.04.1
-
-> when upgrading a "headless" Raspberry Pi, connect a keyboard and monitor to it.
-> Mouse is needed for Desktop version of OS.
 
 Here are commands to perform **in-place** upgrade:
 
