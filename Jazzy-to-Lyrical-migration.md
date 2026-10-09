@@ -49,10 +49,18 @@ sudo do-release-upgrade
 
 **After the upgrade**
 
+You may want to clean your machine:
+```
+sudo apt autoremove
+```
+In the process the over-zealous apt might wipe out *avahi-daemon*
+
 Make sure your machine appears on the LAN by name:
 ```
 sudo apt install avahi-daemon
 ```
+See [Tips & Gotchas](tips--gotchas) below.
+
 > You can now use "headless" ssh login
 
 ## Setting up ROS 2 Lyrical
