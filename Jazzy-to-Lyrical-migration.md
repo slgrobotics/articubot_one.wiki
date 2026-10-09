@@ -4,6 +4,14 @@
 > A mouse is also needed if you're running the Desktop version of Ubuntu.
 > - An Ethernet connection is highly recommended. The Raspberry Pi's built-in Wi-Fi isn't your best option during an upgrade.
 
+Contents:
+- [Upgrading Ubuntu 24.04 to 26.04.1](https://github.com/slgrobotics/articubot_one/wiki/Jazzy-to-Lyrical-migration#upgrading-ubuntu-2404-to-26041)
+- []()
+- []()
+- [Setting up ROS 2 Lyrical](#setting-up-ros-2-lyrical)
+- []()
+- []()
+
 ## Upgrading Ubuntu 24.04 to 26.04.1
 
 Here are commands to perform **in-place** upgrade:
