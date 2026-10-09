@@ -32,17 +32,29 @@ cd
 vi .bashrc
 ```
 
-**5. Final checks and running the upgrade:**
+**5. Final checks:**
 ```
 lsb_release -a
 df -k
-sudo do-release-upgrade
 ```
 
-**6. Make sure your machine appears on the LAN by name:**
+**6. Run the upgrade:**
+> Use Console, not "headless" ssh login!
+```
+sudo do-release-upgrade
+```
+- It will take a while
+- There will be a couple of splash screens waiting for your input (just press Enter)
+- Keeping your current configuration files is generally safe
+
+**After the upgrade**
+
+Make sure your machine appears on the LAN by name:
 ```
 sudo apt install avahi-daemon
 ```
+> You can now use "headless" ssh login
+
 ## Setting up ROS 2 Lyrical
 
 **1. Follow this guide to install ROS2 Lyrical:**
