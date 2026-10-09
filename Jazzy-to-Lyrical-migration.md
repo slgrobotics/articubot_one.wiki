@@ -53,13 +53,13 @@ You may want to clean your machine:
 ```
 sudo apt autoremove
 ```
-In the process the over-zealous apt might wipe out *avahi-daemon*
+In the process the over-zealous *apt* might wipe out your *avahi-daemon*
 
-Make sure your machine appears on the LAN by name:
+Restore it, make sure your machine appears on the LAN by name:
 ```
 sudo apt install avahi-daemon
 ```
-See [Tips & Gotchas](tips--gotchas) below.
+See [Tips & Gotchas](https://github.com/slgrobotics/articubot_one/wiki/Jazzy-to-Lyrical-migration#tips--gotchas) below.
 
 > You can now use "headless" ssh login
 
