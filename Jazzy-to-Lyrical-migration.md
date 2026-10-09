@@ -143,6 +143,16 @@ target_link_libraries(bno08x_driver PRIVATE
 
 The exact target names depend on your dependencies. For ROS interface packages, Lyrical commonly exports `${package_TARGETS}`, whereas libraries such as `rclcpp` provide proper namespaced targets such as `rclcpp::rclcpp`.
 
+The [rviz_attitude_plugin](https://github.com/amgaber95/rviz_attitude_plugin/pull/3) doesn't come in binaries, it needs minor tweaks, so I created a fork:
+```
+cd ~/robot_ws/src
+git clone https://github.com/slgrobotics/rviz_attitude_plugin.git
+
+# Lyrical only: for rviz_attitude_plugin:
+sudo apt-get install -y qt6-base-dev
+```
+<img alt="Attitude plugin" src="https://github.com/user-attachments/assets/7dcba0bc-e391-46ba-b64e-804cb69323c0" />
+
 ---------------------------------
 
 Back to the [Top](jazzy-to-lyrical-migration)
