@@ -11,7 +11,7 @@ Contents:
 - [Upgrading Ubuntu 24.04 to 26.04.1](#upgrading-ubuntu-2404-to-26041)
 - [Setting up ROS 2 Lyrical Luth](#setting-up-ros-2-lyrical)
 - [Tips & Gotchas](#tips--gotchas)
-- [ROS Lyrical Breaking Changes](ros-lyrical-breaking-changes)
+- [ROS Lyrical Breaking Changes](#ros-lyrical-breaking-changes)
 
 ---------------------------------
 
