@@ -1,7 +1,8 @@
-> - This is **not** a quick and painless process. You've been warned ;-)
-> - To set up a machine from scratch see [this guide](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README.md)
-> - When upgrading a "headless" Raspberry Pi, connect a keyboard and monitor to it.
-> Mouse is needed for Desktop version of OS.
+> - This is **not** a quick and painless process. You've been warned! ;-)
+> - To set up a machine from scratch, see [this guide](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README.md).
+> - When upgrading a *headless* Raspberry Pi, connect a keyboard and monitor.
+> A mouse is also needed if you're running the Desktop version of Ubuntu.
+> - An Ethernet connection is highly recommended. The Raspberry Pi's built-in Wi-Fi isn't your best option during an upgrade.
 
 ## Upgrading Ubuntu 24.04 to 26.04.1
 
@@ -124,6 +125,24 @@ Use `sudo apt clean` and `sudo apt update` if in doubt about your current cache 
 - `sudo apt update` re-downloads the package index files from your configured repositories, giving apt a fresh list of available packages and dependencies.
 - Reset package indexes completely:
   - `sudo rm -rf /var/lib/apt/lists/* && sudo apt clean && sudo apt update` - clears corrupted index files if apt update throws hash sum mismatch or sync errors.
+
+### An unlikely *"kernel reverts to 6.8"* problem
+
+Check your kernel after reboots, it should *always* be 7.0.*:
+```
+ros@seggy:~$ uname -a
+Linux seggy 7.0.0-1020-raspi #20-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep 11 16:02:28 UTC 2026 aarch64 GNU/Linux
+```
+If you start seeing "Linux seggy 6.8.0-1065-raspi..." - here is a brute force fix:
+```
+sudo apt install --reinstall \
+    linux-image-7.0.0-1020-raspi \
+    linux-raspi \
+    piboot-try
+```
+- **Problem:** After upgrading a Raspberry Pi 5 (*Seggy*) to Ubuntu 26.04.1, it kept booting the old Linux 6.8 kernel instead of the installed Linux 7.0. The `piboot-try` A/B boot mechanism repeatedly marked the new kernel as bad and reverted to 6.8.
+- **Fix:** Reinstalling the kernel and boot-management packages resolved the issue. This likely regenerated the boot assets and reset the kernel upgrade process, allowing Linux 7.0 to boot successfully.
+
 
 ### CMakefile changes:
 
