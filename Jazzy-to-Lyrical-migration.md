@@ -219,6 +219,24 @@ sudo apt-get install -y qt6-base-dev
 ```
 <img alt="Attitude plugin" src="https://github.com/user-attachments/assets/7dcba0bc-e391-46ba-b64e-804cb69323c0" />
 
+#### DepthAI 2.x / 3.x incompatibility
+
+OAK-D cameras support is installed by:
+```
+sudo apt install ros-${ROS_DISTRO}-depthai-ros
+    Installing:                     
+      ros-lyrical-depthai-ros
+    Installing dependencies:
+      ros-lyrical-depthai-examples  ros-lyrical-depthai-filters
+```
+
+The old *Jazzy* DepthAI 2.x version is now replaced by:
+- DepthAI [version: 3.10.0](https://docs.luxonis.com/software-v3/depthai/)
+- DepthAI CMake directory: /opt/ros/lyrical/lib/aarch64-linux-gnu/cmake/depthai
+- `depthai_bridge`: 3.4.0
+
+This issue is under investigation.
+
 ---------------------------------
 
 Back to the [Top](jazzy-to-lyrical-migration)
