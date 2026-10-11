@@ -4,6 +4,13 @@ This document lists my recent status reports, observations, problems, and fixes.
 
 <img width="256" height="384" alt="Sergei-ROS2-mad-scientist" src="https://github.com/user-attachments/assets/cdb05202-3060-4f21-9394-05a0dc8f1bcf" />
 
+### 2026-10-11
+
+I am finishing transition to ROS2 Lyrical Luth and Ubuntu 26.04.1 for all my dev machines and robots.
+All is going well. Details are [here](https://github.com/slgrobotics/articubot_one/wiki/Jazzy-to-Lyrical-migration).
+
+Please note *"lyrical"* branch: https://github.com/slgrobotics/articubot_one/tree/lyrical - obviously, the most current and greatly improved.
+
 ### 2026-05-17
 
 I am on a "*Grass Mowing Leave*" from ROS - periodically working on [GrassRoamer](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Lawnmower/README.md) and only occasionally on ROS2 projects.
