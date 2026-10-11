@@ -20,12 +20,12 @@ Don't forget to properly setup your WiFi and feed your RPi 5 [properly](https://
 
 We assume:
 
-- On the Desktop machine (Intel, AMD) - Ubuntu 24.04 64-bit *desktop*, ROS Jazzy _desktop_
+- On the Workstation (usually a desktop machine - Intel, AMD) - Ubuntu 26.04 64-bit *desktop*, ROS Lyrical _desktop_ (*Jazzy* mostly OK)
 
-- On-board single board computer (SBC) - Raspberry Pi 5 8GB or similar, Ubuntu *server* 24.04 64-bit, ROS Jazzy _base_ (access via _ssh_)
+- On-board single board computer (SBC) - Raspberry Pi 5 8GB or similar, Ubuntu *server* 26.04 64-bit, ROS Lyrical _base_ (access via _ssh_)
 
-If you just want to run a **simulation in Gazebo**, or need to set up your Desktop with ROS Jazzy -
-see [ROS2 Jazzy Setup](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/ROS-Jazzy) (no robot hardware required).
+If you just want to run a **simulation in Gazebo**, or need to set up your Workstation with ROS Lyrical -
+see [ROS2 Workstation Setup](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/ROS-Jazzy) (no robot hardware required).
 
 ## Here are the ROS2 robots:
 
@@ -38,8 +38,8 @@ see [ROS2 Jazzy Setup](https://github.com/slgrobotics/robots_bringup/tree/main/D
 #### Plucky (retired)
 - An indoors mapper robot Plucky is described here: [Docs/Plucky](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Plucky)
 
-#### The Venerable _Create 1_ Turtlebot, now Jazzified
-- Classic Turtlebot, a visitor from the ancient times, running on Raspberry 3B under ROS2 Jazzy:
+#### The Venerable _Create 1_ Turtlebot
+- Classic Turtlebot, a visitor from the ancient times, running on Raspberry 4 under the latest ROS2:
 [Docs/Create1](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Create1)
 
 #### "Make Your Own" robot
@@ -53,9 +53,9 @@ see [ROS2 Jazzy Setup](https://github.com/slgrobotics/robots_bringup/tree/main/D
 
 ---------
 
-**Note:** Purpose and Limitations of this Project
-
-This software is not ready for production use. It has neither been developed nor tested for a specific use case. However, the license conditions of the applicable Open Source licenses allow you to adapt the software to your needs. Before using it in a safety relevant setting, make sure that the software fulfills your requirements and adjust it according to any applicable safety standards, e.g., ISO 26262.
+> **Note:** Purpose and Limitations of this Project
+> 
+> This software is not ready for production use. It has neither been developed nor tested for a specific use case. However, the license conditions of the applicable Open Source licenses allow you to adapt the software to your needs. Before using it in a safety relevant setting, make sure that the software fulfills your requirements and adjust it according to any applicable safety standards, e.g., ISO 26262.
 
 ---------
 
@@ -65,9 +65,9 @@ You are looking at the Wiki of this repository. Actual robots' code is [here](ht
 
 Here are the likely scenarios for your work.
 
-### 1. Just set up a "*Clean Machine*" to work with ROS2 Jazzy
+### 1. Just set up a "*Clean Machine*" to work with the latest ROS2 Lyrical:
 
-- Desktop workstation: see [Docs/ROS-Jazzy](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/ROS-Jazzy) (no robot hardware required).
+- Desktop workstation: see [Docs/ROS2-Latest](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/ROS-Jazzy) (no robot hardware required).
 
 - _Optional:_ Set up Raspberry *on-board* Raspberry Pi: see [Docs/Ubuntu-RPi](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Ubuntu-RPi)
 
@@ -75,7 +75,7 @@ Here are the likely scenarios for your work.
 
 - See the #1 above, then follow the build and run instructions there for _simulated_ Seggy, Dragger, Plucky or Turtle.
 
-- _Bonus:_ ROS2 Jazzy comes with _Turtlebot3_ simulation, try that to see _Nav2_ working.
+- _Bonus:_ ROS2 comes with _Turtlebot3_ simulation, try that to see _Nav2_ working.
 
 - To browse robot's code look under *~/robot_ws/src/articubot_one* - use VS Code or your favorite IDE.
 
@@ -103,7 +103,7 @@ For those wondering why things are the way they are here, I came up with this li
 - I tried to understand the difference between indoor and outdoor setup and behavior
 - I experimented with sensors, learn their quirks, and patch drivers when necessary (almost always)
 - I strive to write readable, “cookbook-style” notes so anyone can replicate my robots (or use as base for their own)
-- I try to future-proof the system by upgrading OS/ROS2 versions regularly (ROS Kilted works well)
+- I try to future-proof the system by upgrading OS/ROS2 versions regularly (ROS Lyrical works well)
 
 Enjoy, and have fun! Build more robots! ;-)
 
@@ -125,7 +125,7 @@ https://articulatedrobotics.xyz/mobile-robot-1-project-overview/
 
 https://articulatedrobotics.xyz/mobile-robot-13-ros2-control-real/
 
-https://control.ros.org/jazzy/index.html
+https://control.ros.org/lyrical/index.html
 
 https://www.youtube.com/@ArticulatedRobotics/videos
 
