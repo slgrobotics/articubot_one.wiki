@@ -10,7 +10,7 @@
 
 This Wiki contains (or links to) instructions and other documents related to my "[*articubot_one*](https://github.com/slgrobotics/articubot_one)" ROS2 project.
 
-It is intended to run navigation on my Turtlebot-like robots - in Gazebo simulation or with physical robots, indoors or outdoors.
+It is intended to run navigation on my Turtlebot-like robots - in Gazebo [simulation](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README.md#bringing-up-robot-simulation-in-gazebo) or with physical robots, indoors or outdoors.
 
 Some of the notes here deal with Desktop ("*Ground Station*") setup and operation, while others describe setup of on-board Raspberry Pi computers.
 
@@ -24,8 +24,8 @@ We assume:
 
 - On-board single board computer (SBC) - Raspberry Pi 5 8GB or similar, Ubuntu *server* 26.04 64-bit, ROS Lyrical _base_ (access via _ssh_)
 
-If you just want to run a **simulation in Gazebo**, or need to set up your Workstation with ROS Lyrical -
-see [ROS2 Workstation Setup](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/ROS-Jazzy) (no robot hardware required).
+If you just want to run a **[simulation in Gazebo](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README.md#bringing-up-robot-simulation-in-gazebo)**, or need to set up your Workstation with ROS Lyrical:
+- see [ROS2 Workstation Setup](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/ROS-Jazzy) (no robot hardware required).
 
 ## Here are the ROS2 robots:
 
@@ -71,7 +71,7 @@ Here are the likely scenarios for your work.
 
 - _Optional:_ Set up Raspberry *on-board* Raspberry Pi: see [Docs/Ubuntu-RPi](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Ubuntu-RPi)
 
-### 2. Try my robots in _Gazebo simulation_, browse the code (no robot hardware needed)
+### 2. Try my robots in _[Gazebo simulation](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README.md#bringing-up-robot-simulation-in-gazebo)_, browse the code (no robot hardware needed)
 
 - See the #1 above, then follow the build and run instructions there for _simulated_ Seggy, Dragger, Plucky or Turtle.
 
