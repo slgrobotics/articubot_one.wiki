@@ -280,20 +280,6 @@ changing full-charge capacity, additional integration will be required.
 SOC is not a separate BatteryState field: it is represented by `percentage`.
 The migration does not turn the driver's estimates into measured BMS values.
 
-### Why the adapter exists
-
-The official broadcaster uses prefixed interfaces such as
-`main_battery/battery_voltage` and a typed bool `battery_present` interface.
-Its percentage convention is 0..100. The driver exports that scale while
-keeping its internal SOC fraction for charge calculations.
-
-`battery_state_compat.py` selects `main_battery` from the official
-`battery/raw_battery_states` array, restores the public frame name and converts
-percentage back to the sensor message's 0..1 convention. It preserves all other
-fields. Selecting the per-battery message also preserves false presence and
-exact metadata strings; the official aggregate message does not do that.
-The aggregate remains available at `battery/aggregate_state` for diagnostics.
-
 ### Local package retirement and builds
 
 Only the local `ros_battery_monitoring/battery_state_broadcaster` is excluded
@@ -316,6 +302,20 @@ ros2 pkg prefix diffdrive_arduino
 Both sides of the interface migration must be deployed together on each robot.
 Do not use the old battery-free friend branches of [diffdrive_arduino](https://github.com/slgrobotics/diffdrive_arduino) with these
 robot configurations.
+
+### Why the `battery_state_compat` adapter exists
+
+The official broadcaster uses prefixed interfaces such as
+`main_battery/battery_voltage` and a typed bool `battery_present` interface.
+Its percentage convention is 0..100. The driver exports that scale while
+keeping its internal SOC fraction for charge calculations.
+
+`battery_state_compat.py` selects `main_battery` from the official
+`battery/raw_battery_states` array, restores the public frame name and converts
+percentage back to the sensor message's 0..1 convention. It preserves all other
+fields. Selecting the per-battery message also preserves false presence and
+exact metadata strings; the official aggregate message does not do that.
+The aggregate remains available at `battery/aggregate_state` for diagnostics.
 
 `battery_state_compat` runs onboard the real robot, alongside the official broadcaster. Its source belongs to `articubot_one`; the hardware driver is in [`diffdrive_arduino`](https://github.com/slgrobotics/diffdrive_arduino).
 
