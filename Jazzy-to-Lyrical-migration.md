@@ -324,6 +324,13 @@ Gazebo supplies the expected message through *ros_gz_bridge*, so simulation does
 
 <img alt="Battery Monitoring" src="https://github.com/user-attachments/assets/deb2a108-0106-4cfe-9560-b0ab25e5b33a" />
 
+**Note:** Turtle’s battery monitoring is unaffected by this migration.
+- Real hardware: Turtle launches `create_driver` directly. It doesn’t launch the official battery broadcaster or `battery_state_compat`, and doesn’t use `diffdrive_arduino`.
+- Gazebo: Battery messages still come through `ros_gz_bridge`; the adapter is bypassed.
+- RViz: The existing battery overlay and percentage relay remain unchanged.
+
+Turtle does include the shared `battery.xacro`, which changed. Both modes expand correctly: simulation retains its Gazebo battery plugin, while hardware mode adds no battery control interfaces.
+
 ### Validation
 
 The migration was built against ROS 2 Lyrical. Python tests cover normalization,
