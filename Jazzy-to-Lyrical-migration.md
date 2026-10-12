@@ -305,23 +305,22 @@ robot configurations.
 
 ### Why the `battery_state_compat` adapter exists
 
-The official broadcaster uses prefixed interfaces such as
-`main_battery/battery_voltage` and a typed bool `battery_present` interface.
-Its percentage convention is 0..100. The driver exports that scale while
-keeping its internal SOC fraction for charge calculations.
+`battery_state_compat` lets existing battery consumers use the official ROS 2 Lyrical battery broadcaster without changing their expected topic or message conventions.
 
-`battery_state_compat.py` selects `main_battery` from the official
-`battery/raw_battery_states` array, restores the public frame name and converts
-percentage back to the sensor message's 0..1 convention. It preserves all other
-fields. Selecting the per-battery message also preserves false presence and
-exact metadata strings; the official aggregate message does not do that.
-The aggregate remains available at `battery/aggregate_state` for diagnostics.
+The official broadcaster reads hardware interfaces exported by [diffdrive_arduino](https://github.com/slgrobotics/diffdrive_arduino), including prefixed names such as `main_battery/battery_voltage` and a typed Boolean `battery_present` interface. It uses a 0–100 percentage scale; the driver exports that scale while retaining its internal 0–1 SOC fraction for charge calculations.
 
-`battery_state_compat` runs onboard the real robot, alongside the official broadcaster. Its source belongs to `articubot_one`; the hardware driver is in [`diffdrive_arduino`](https://github.com/slgrobotics/diffdrive_arduino).
+The adapter:
+- Subscribes to `battery/raw_battery_states`, the official broadcaster’s per-battery array.
+- Selects the configured battery, normally `main_battery`, using its `header.frame_id`.
+- Converts percentage from 0–100 to the `sensor_msgs/BatteryState` convention of 0–1.
+- Sets `header.frame_id` to `battery_frame`.
+- Republishes the message on `battery/battery_state`, preserving all other fields.
 
-The adapter selects main_battery from the raw array, converts percentage from 0–100 to 0–1, and sets the frame to `battery_frame`. It preserves the other fields, including the actual *presence* flag.
+Using the per-battery output preserves the actual presence flag—including false—and the original metadata strings. The official aggregate output handles these differently and remains available at battery/aggregate_state for diagnostics.
 
-Gazebo already provides the expected message through its bridge, so simulation bypasses the adapter. Topic names shown are relative to the robot namespace.
+The adapter belongs to *articubot_one* package and runs onboard the real robot alongside the official broadcaster. This keeps existing RViz displays and other battery consumers working.
+
+Gazebo supplies the expected message through *ros_gz_bridge*, so simulation does not use the adapter. All topic names above are relative to the robot namespace.
 
 <img alt="Battery Monitoring" src="https://github.com/user-attachments/assets/deb2a108-0106-4cfe-9560-b0ab25e5b33a" />
 
