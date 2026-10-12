@@ -297,12 +297,12 @@ The aggregate remains available at `battery/aggregate_state` for diagnostics.
 ### Local package retirement and builds
 
 Only the local `ros_battery_monitoring/battery_state_broadcaster` is excluded
-using `COLCON_IGNORE`. Its modified source is preserved. Keep
-`battery_state_rviz_overlay`: it is a separate package used by the robot.
+using `COLCON_IGNORE`. Its modified source is preserved. We keep
+`battery_state_rviz_overlay`: it is a separate package used by the RViz only.
 The obsolete isolated install prefix must also be moved out of `install`,
 otherwise it can continue to override `/opt/ros/lyrical`.
 
-Build the updated robot driver and articubot package together, with `serial`
+On the robot, build the updated robot driver and articubot package together, with `serial`
 available in the underlay. After building, use a fresh terminal and source the
 workspace's `install/setup.bash`. Check resolution with:
 
@@ -314,8 +314,16 @@ ros2 pkg prefix diffdrive_arduino
 ```
 
 Both sides of the interface migration must be deployed together on each robot.
-Do not use the battery-free friend branches of diffdrive_arduino with these
+Do not use the old battery-free friend branches of [diffdrive_arduino](https://github.com/slgrobotics/diffdrive_arduino) with these
 robot configurations.
+
+`battery_state_compat` runs onboard the real robot, alongside the official broadcaster. Its source belongs to `articubot_one`; the hardware driver is in [`diffdrive_arduino`](https://github.com/slgrobotics/diffdrive_arduino).
+
+The adapter selects main_battery from the raw array, converts percentage from 0–100 to 0–1, and sets the frame to `battery_frame`. It preserves the other fields, including the actual *presence* flag.
+
+Gazebo already provides the expected message through its bridge, so simulation bypasses the adapter. Topic names shown are relative to the robot namespace.
+
+<img alt="Battery Monitoring" src="https://github.com/user-attachments/assets/deb2a108-0106-4cfe-9560-b0ab25e5b33a" />
 
 ### Validation
 
@@ -325,9 +333,6 @@ percentage and bool presence interfaces and encoder regression. Hardware and
 simulation xacros were expanded for all four robots. A separate integration
 check linked the installed official broadcaster and verified publication of
 all configured fields, false presence and unknown SOC with supplied readings.
-Physical hardware and Gazebo execution remain untested.
-
-<img alt="Battery Monitoring" src="https://github.com/user-attachments/assets/deb2a108-0106-4cfe-9560-b0ab25e5b33a" />
 
 ---------------------------------
 
