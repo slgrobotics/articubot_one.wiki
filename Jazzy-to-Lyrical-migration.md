@@ -12,6 +12,7 @@ Contents:
 - [Setting up ROS 2 Lyrical Luth](#setting-up-ros-2-lyrical)
 - [Tips & Gotchas](#tips--gotchas)
 - [ROS Lyrical Breaking Changes](#ros-lyrical-breaking-changes)
+- [Battery monitoring with the official ROS 2 Lyrical broadcaster](#battery-monitoring)
 
 ---------------------------------
 
@@ -236,6 +237,98 @@ The old *Jazzy* DepthAI 2.x version is now replaced by:
 - `depthai_bridge`: 3.4.0
 
 This issue is under investigation.
+
+------------------------------------------
+
+## Battery monitoring 
+
+- now with the official ROS 2 Lyrical broadcaster (mods and docs courtesy ChatGPT Desktop)
+
+*Fido, Seggy, Plucky* and *Dragger* now use the official `battery_state_broadcaster`
+package (installed binaries version 6.9.0). 
+
+Their battery-enabled [`diffdrive_arduino`](https://github.com/slgrobotics/diffdrive_arduino) 
+driver must also be updated: the old unprefixed hardware interfaces are incompatible with this configuration.
+
+### Published values and compatibility
+
+The public topic remains `battery/battery_state` (`sensor_msgs/msg/BatteryState`),
+relative to the robot namespace. The header frame remains `battery_frame`.
+Existing RViz overlays and the percentage relay continue to receive a 0..1 SOC
+fraction. Simulation continues to use the Gazebo bridge without the adapter.
+
+| Field | Result of migration |
+| --- | --- |
+| Voltage | Retained, live hardware voltage. |
+| Current | Retained, live hardware current; negative while discharging. |
+| Temperature | Retained; this driver's existing constant 21 C is unchanged. |
+| Charge (Ah) | Retained, calculated by the driver from capacity and SOC. |
+| SOC / percentage | Retained, driver's existing voltage-based estimate. Public percentage is a 0..1 fraction, bounded to that range; unknown remains NaN. |
+| Power supply status | Retained, driver's existing voltage-based charging/discharging classification. |
+| Power supply health | Retained, driver's existing voltage-based health classification. |
+| Present | Retained, including false. |
+| Capacity (Ah) | Becomes static configuration. Values match the old driver's fixed estimate: 18 Ah for Fido/Seggy/Plucky, 45 Ah for Dragger. Dynamic capacity changes from hardware can no longer flow through the official broadcaster. |
+| Design capacity | Retained as configuration: 20 Ah or 50 Ah. |
+| Chemistry, location, serial number | Retained as configuration. |
+| Cell voltages / cell temperatures | Still empty; the previous broadcaster did not publish them either. |
+
+No currently produced measurement is removed. The lost capability is forwarding
+a **changing hardware capacity estimate**. The current driver did not measure
+capacity: it always assigned `design_capacity * 0.9`. If a future BMS supplies
+changing full-charge capacity, additional integration will be required.
+
+SOC is not a separate BatteryState field: it is represented by `percentage`.
+The migration does not turn the driver's estimates into measured BMS values.
+
+### Why the adapter exists
+
+The official broadcaster uses prefixed interfaces such as
+`main_battery/battery_voltage` and a typed bool `battery_present` interface.
+Its percentage convention is 0..100. The driver exports that scale while
+keeping its internal SOC fraction for charge calculations.
+
+`battery_state_compat.py` selects `main_battery` from the official
+`battery/raw_battery_states` array, restores the public frame name and converts
+percentage back to the sensor message's 0..1 convention. It preserves all other
+fields. Selecting the per-battery message also preserves false presence and
+exact metadata strings; the official aggregate message does not do that.
+The aggregate remains available at `battery/aggregate_state` for diagnostics.
+
+### Local package retirement and builds
+
+Only the local `ros_battery_monitoring/battery_state_broadcaster` is excluded
+using `COLCON_IGNORE`. Its modified source is preserved. Keep
+`battery_state_rviz_overlay`: it is a separate package used by the robot.
+The obsolete isolated install prefix must also be moved out of `install`,
+otherwise it can continue to override `/opt/ros/lyrical`.
+
+Build the updated robot driver and articubot package together, with `serial`
+available in the underlay. After building, use a fresh terminal and source the
+workspace's `install/setup.bash`. Check resolution with:
+
+```bash
+ros2 pkg prefix battery_state_broadcaster
+# Expected: /opt/ros/lyrical
+ros2 pkg prefix diffdrive_arduino
+# Expected: ~/robot_ws/install/diffdrive_arduino
+```
+
+Both sides of the interface migration must be deployed together on each robot.
+Do not use the battery-free friend branches of diffdrive_arduino with these
+robot configurations.
+
+### Validation
+
+The migration was built against ROS 2 Lyrical. Python tests cover normalization,
+unknown SOC, field preservation and battery selection; C++ tests cover exported
+percentage and bool presence interfaces and encoder regression. Hardware and
+simulation xacros were expanded for all four robots. A separate integration
+check linked the installed official broadcaster and verified publication of
+all configured fields, false presence and unknown SOC with supplied readings.
+Physical hardware and Gazebo execution remain untested.
+
+
+
 
 ---------------------------------
 
