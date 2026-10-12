@@ -327,8 +327,7 @@ check linked the installed official broadcaster and verified publication of
 all configured fields, false presence and unknown SOC with supplied readings.
 Physical hardware and Gazebo execution remain untested.
 
-
-
+<img alt="Battery Monitoring" src="https://github.com/user-attachments/assets/deb2a108-0106-4cfe-9560-b0ab25e5b33a" />
 
 ---------------------------------
 
