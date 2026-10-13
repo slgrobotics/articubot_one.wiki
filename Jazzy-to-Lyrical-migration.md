@@ -13,6 +13,7 @@ Contents:
 - [Tips & Gotchas](#tips--gotchas)
 - [ROS Lyrical Breaking Changes](#ros-lyrical-breaking-changes)
 - [Battery monitoring with the official ROS 2 Lyrical broadcaster](#battery-monitoring)
+- [Solving Nav2 MPPI crashes on older Intel I7 Sandbridge CPUs](#solving-nav2-mppi-crashes-on-older-intel-i7-sandbridge-cpus)
 
 ---------------------------------
 
@@ -354,6 +355,73 @@ percentage and bool presence interfaces and encoder regression. Hardware and
 simulation xacros were expanded for all four robots. A separate integration
 check linked the installed official broadcaster and verified publication of
 all configured fields, false presence and unknown SOC with supplied readings.
+
+## Solving Nav2 MPPI crashes on older Intel I7 Sandbridge CPUs
+
+If this happens:
+```
+[ERROR] [component_container_mt-...]: process has died ..., exit code -4, ...
+```
+The `"-4"` indicates illegal instruction crash, due to uncompatible optimization flags in the installed binaries.
+
+**Problem:** MPPI was compiled with `-mfma`, enabling instructions unsupported by your i7-2600K (or similar) and causing an *“Illegal instruction”* crash.
+
+**Solution:** Removing `-mfma` and rebuilding MPPI for Sandy Bridge fixed it. No Nav2 YAML changes were needed.
+
+Check your CPU:
+```
+lscpu | grep -E 'Model name|Flags'
+```
+
+Check installed by apt `ros-lyrical-nav2-mppi-controller` path and version:
+```
+ros2 pkg prefix nav2_mppi_controller
+apt-cache policy ros-lyrical-nav2-mppi-controller
+```
+
+Here is how to build `nav2_mppi_controller` locally without `-mfma` optimization:
+```
+mkdir -p ~/nav2_compat_ws/src
+cd ~/nav2_compat_ws/src
+
+# clone what hopefully matches apt-installed version:
+git clone https://github.com/ros-navigation/navigation2.git -b lyrical
+
+vi ~/nav2_compat_ws/src/navigation2/nav2_mppi_controller/CMakeLists.txt
+
+        # ------ remove or comment out the block (after line 28): ----------
+
+	#check_cxx_compiler_flag("-mfma" COMPILER_SUPPORTS_FMA)
+
+	#if(COMPILER_SUPPORTS_FMA)
+	#  add_compile_options(-mfma)
+	#endif()
+
+source /opt/ros/lyrical/setup.bash
+cd ~/nav2_compat_ws
+
+colcon build --packages-select nav2_mppi_controller \
+  --cmake-clean-cache \
+  --cmake-args \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF \
+    -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+    '-DCMAKE_CXX_FLAGS=-march=sandybridge -mtune=sandybridge'
+
+# you may want to have this in your ~/.bashrc:    
+source /opt/ros/lyrical/setup.bash
+source ~/nav2_compat_ws/install/setup.bash
+source ~/robot_ws/install/setup.bash
+
+# check it:
+ros2 pkg prefix nav2_mppi_controller
+```
+
+Now you can run your robot simulation on an old workstation, and Nav2 should not crash with the `"-4"`:
+```
+cd ~/robot_ws
+colcon build; ros2 launch articubot_one fido_sim.launch.py
+```
 
 ---------------------------------
 
