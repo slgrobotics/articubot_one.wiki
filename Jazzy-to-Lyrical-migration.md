@@ -13,6 +13,7 @@ Contents:
 - [Tips & Gotchas](#tips--gotchas)
 - [ROS Lyrical Breaking Changes](#ros-lyrical-breaking-changes)
 - [Battery monitoring with the official ROS 2 Lyrical broadcaster](#battery-monitoring)
+- [Behavior trees](#behavior-trees)
 - [Solving Nav2 MPPI crashes on older Intel I7 Sandbridge CPUs](#solving-nav2-mppi-crashes-on-older-intel-i7-sandbridge-cpus)
 
 ---------------------------------
@@ -355,6 +356,38 @@ percentage and bool presence interfaces and encoder regression. Hardware and
 simulation xacros were expanded for all four robots. A separate integration
 check linked the installed official broadcaster and verified publication of
 all configured fields, false presence and unknown SOC with supplied readings.
+
+## Behavior trees
+
+ROS 2 Lyrical migration
+
+#### Changes to [`slg_bt_plugins`](https://github.com/slgrobotics/slg_bt_plugins) package
+
+- Migrated BT blackboard nodes to `nav2::LifecycleNode::SharedPtr` and updated ROS factories and dependencies.
+- Fixed cancellation response processing and timeouts, including support for trees without a perception pump.
+- Corrected continuous monitoring and reactive face/gesture handling.
+- Added a pump-based `face_aware_nav.xml`, installed the example trees, and exposed `USE_RCLCPP_SUBSCRIPTIONS` as a CMake option.
+- Added regression tests for plugin construction, cancellation, and BT control flow.
+
+#### Changes to [`articubot_one`](https://github.com/slgrobotics/articubot_one/tree/lyrical) package BTs
+
+- Updated Seggy’s [navigation trees](https://github.com/slgrobotics/articubot_one/tree/lyrical/robots/seggy/behavior_trees) to reference the correct Lyrical Nav2 subtree.
+- Removed control structures that masked navigation success or failure.
+- Changed STOP handling to cancel the goal and prevent automatic resumption when STOP clears.
+- Made face detection pause navigation, with alignment in `face_aware_nav.xml` and resumption when the face disappears.
+- Fixed the minimal tree’s perception updates and false goal completion.
+
+#### Documentation and validation
+
+- Corrected outdated descriptions.
+- Both packages build successfully; default-mode, subscription-mode, and Seggy control-flow tests pass.
+- Full Nav2 simulation confermed in Seggy simulation:
+```
+cd ~/robot_ws
+colcon build
+ros2 launch articubot_one seggy_sim.launch.py
+```
+- Works on Seggy robot as well with its DFRobot *AI Gesture and Face Detection [Sensor](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/FaceGesture.md)*.
 
 ## Solving Nav2 MPPI crashes on older Intel I7 Sandbridge CPUs
 
