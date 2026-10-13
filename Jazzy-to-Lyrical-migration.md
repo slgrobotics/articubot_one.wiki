@@ -389,7 +389,8 @@ ros2 launch articubot_one seggy_sim.launch.py
 ```
 - Works on Seggy robot as well with its DFRobot *AI Gesture and Face Detection [Sensor](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/FaceGesture.md)*.
 
-**Testing: live robot and in simulation** Please review [this guide](https://github.com/slgrobotics/slg_bt_plugins/blob/main/test/README.md).
+**Testing: live robot and in simulation**
+- Please review [this guide](https://github.com/slgrobotics/slg_bt_plugins/blob/main/test/README.md).
 
 ## Solving Nav2 MPPI crashes on older Intel I7 Sandbridge CPUs
 
