@@ -2,6 +2,20 @@
 
 > See my notes on ROS2/Nav2 and AI integration [here](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration).
 
+**Contents:**
+
+- [Components used](#components-used)
+  - [Using ChatGPT Desktop and other LLM options](#using-chatgpt-desktop-and-other-llm-options)
+- [Installation](#installation)
+- [Running Rosbridge and MCP Server on Seggy](#running-rosbridge-and-mcp-server-on-seggy)
+- [Querying MCP Server for its capabilities as a ROS2 "tool"](#querying-mcp-server-for-its-capabilities-as-a-ros2-tool)
+- [Querying HuskyLens 2 built-in MCP server](#querying-huskylens-2-built-in-mcp-server)
+- [Using HuskyLens 2 I2C interface](#using-huskylens-2-i2c-interface)
+  - [Create script:](#create-script)
+- [Exploring examples](#exploring-examples)
+
+-------------
+
 ### Components used
 
 - robot Seggy, a general purpose wheeled base, Raspberry Pi 5, LIDAR, Nav2, custom behaviors

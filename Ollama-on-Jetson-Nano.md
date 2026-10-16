@@ -6,6 +6,18 @@ You've been warned! ;-)
 
 ## Here is how I tried to run Ollama on a Jetson Nano (not using GPU)
 
+**Contents:**
+
+- [The machine](#the-machine)
+- [The OS installation process](#the-os-installation-process)
+- [GUI Desktop vs. SSH - GPU utilization monitoring on Nano](#gui-desktop-vs-ssh---gpu-utilization-monitoring-on-nano)
+- [The Ollama installation process - both containers](#the-ollama-installation-process---both-containers)
+- [Useful commands](#useful-commands)
+- [Useful Links](#useful-links)
+- [Core Technical Barriers](#core-technical-barriers)
+
+-------------
+
 The goal was to run *Ollama* and *Open Web UI*, either with or without Docker Compose containers. Isolation would be nice, but it is not a priority at the moment.
 
 ### The machine

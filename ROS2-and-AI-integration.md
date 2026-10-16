@@ -4,7 +4,8 @@
 >
 > See my [notes](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-Experiments) on *Experimenting with pipeline: LLM -> ros-mcp-server -> ROS2/Nav2*
 
-Contents:
+**Contents:**
+
 - [Foundation: What is MCP Server](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#foundation-what-is-mcp-server)
 - [ROS2/Nav2 robot as an MCP Server](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#ros2nav2-robot-as-an-mcp-server)
 - [Using DFRobot HUSKYLENS 2 as an MCP Server](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#using-dfrobot-huskylens-2-as-an-mcp-server)
@@ -16,7 +17,8 @@ Contents:
 - [Behavior Trees, Nav2, and LLM Strategy](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#behavior-trees-nav2-and-llm-strategy)
 - [Why an AI should never drive the robot's wheels directly](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration#why-an-ai-should-never-drive-the-robots-wheels-directly)
 
---------------------------------
+-------------
+
 ## Foundation: What is MCP Server
 
 > what is MCP server in AI?

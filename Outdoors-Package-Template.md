@@ -10,6 +10,23 @@ See:
 
 # ROS 2 Bringup Package Template (Option C)
 
+**Contents:**
+
+- [Directory Structure](#directory-structure)
+- [package.xml](#packagexml)
+- [setup.cfg](#setupcfg)
+- [setup.py](#setuppy)
+- [launch/robot_bringup.launch.py](#launchrobot_bringuplaunchpy)
+- [launch/localization.launch.py](#launchlocalizationlaunchpy)
+- [launch/slam.launch.py](#launchslamlaunchpy)
+- [params/navsat_params.yaml](#paramsnavsat_paramsyaml)
+- [params/ekf_params.yaml](#paramsekf_paramsyaml)
+- [params/slam_toolbox_params.yaml](#paramsslam_toolbox_paramsyaml)
+- [tf/static_transforms.yaml](#tfstatic_transformsyaml)
+- [README.md](#readmemd)
+
+-------------
+
 Below is a fully prefabricated template for an outdoor GPS+SLAM bringup package.
 
 ## Directory Structure

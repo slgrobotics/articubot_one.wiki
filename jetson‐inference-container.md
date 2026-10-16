@@ -1,5 +1,14 @@
 ## Running the "jetson-inference" container on a Jetson Nano B01
 
+**Contents:**
+
+- [The Task](#the-task)
+- [The process](#the-process)
+- [Subsequent runs](#subsequent-runs)
+- [Explanation: The Stack](#explanation-the-stack)
+
+-------------
+
 This guide summarizes how to successfully run GPU-accelerated AI on a Jetson Nano (JetPack 4.6 / L4T R32.7.1) using Docker, bypassing the broken Python 3.6 scripts and missing manifests.
 
 **Note:**

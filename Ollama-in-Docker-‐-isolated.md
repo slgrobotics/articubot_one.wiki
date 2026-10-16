@@ -1,5 +1,14 @@
 ## Here is how I ran Ollama on a Desktop machine
 
+**Contents:**
+
+- [The machine](#the-machine)
+- [The installation process](#the-installation-process)
+- [Useful commands](#useful-commands)
+- [Useful Links](#useful-links)
+
+-------------
+
 The approach involves running *Ollama* and *Open Web UI* within composed Docker containers, without granting access to the host machine or networks. Furthermore, all data is intended to be stored in a single local directory, while allowing select folders to be shared between the host and containers.
 
 ### The machine

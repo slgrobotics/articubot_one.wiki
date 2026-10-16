@@ -5,9 +5,8 @@
 > A mouse is also needed if you're running the Desktop version of Ubuntu.
 > - An Ethernet connection is highly recommended. The Raspberry Pi's built-in Wi-Fi isn't your best option during an upgrade.
 
----------------------------------
+**Contents:**
 
-Contents:
 - [Upgrading Ubuntu 24.04 to 26.04.1](#upgrading-ubuntu-2404-to-26041)
 - [Setting up ROS 2 Lyrical Luth](#setting-up-ros-2-lyrical)
 - [Tips & Gotchas](#tips--gotchas)
@@ -25,7 +24,7 @@ Contents:
 - [Behavior trees](#behavior-trees)
 - [Solving Nav2 MPPI crashes on older Intel Core i7 Sandy Bridge CPUs](#solving-nav2-mppi-crashes-on-older-intel-core-i7-sandy-bridge-cpus)
 
----------------------------------
+-------------
 
 ## Upgrading Ubuntu 24.04 to 26.04.1
 

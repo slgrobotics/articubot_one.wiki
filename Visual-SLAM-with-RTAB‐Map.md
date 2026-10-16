@@ -1,5 +1,30 @@
 ## This is how RTAB-Map works on Seggy and Dragger
 
+**Contents:**
+
+- [Installation](#installation)
+- [Running Gazebo simulation (dev branch)](#running-gazebo-simulation-dev-branch)
+- [On Seggy robot - indoors (dev branch)](#on-seggy-robot---indoors-dev-branch)
+  - [Quick Topics Check:](#quick-topics-check)
+  - [Running GUI on the Dev machine:](#running-gui-on-the-dev-machine)
+- [On Dragger robot - outdoors (dev branch)](#on-dragger-robot---outdoors-dev-branch)
+  - [Option 1: using OAK-D Lite](#option-1-using-oak-d-lite)
+  - [Option 2: using Dual cameras](#option-2-using-dual-cameras)
+    - [Quick Topics Check:](#quick-topics-check-1)
+- [RTAB-Map ROS2 and Nav2 Integration (AI generated notes)](#rtab-map-ros2-and-nav2-integration-ai-generated-notes)
+  - [Overall Architecture](#overall-architecture)
+  - [During Mapping](#during-mapping)
+  - [During Localization](#during-localization)
+  - [Data Exchanged with Nav2](#data-exchanged-with-nav2)
+  - [Typical Transform Tree](#typical-transform-tree)
+  - [Mapping Workflow](#mapping-workflow)
+  - [Localization Workflow](#localization-workflow)
+  - [Advantages over SLAM Toolbox](#advantages-over-slam-toolbox)
+  - [Recommended Architecture](#recommended-architecture)
+- [Useful links:](#useful-links)
+
+-------------
+
 **RTAB-Map ROS** is the ROS 2 integration of the RTAB-Map (*Real-Time Appearance-Based Mapping*) library. It provides real-time visual and RGB-D SLAM, localization, loop-closure detection, and 2D/3D map generation using cameras, depth sensors, LiDAR, IMUs, GPS, and external odometry. 
 
 RTAB-Map ROS integrates with the ROS navigation stack (Nav2) by publishing the map frame, occupancy grids, point clouds, and localization estimates while supporting both mapping and localization against previously built maps.

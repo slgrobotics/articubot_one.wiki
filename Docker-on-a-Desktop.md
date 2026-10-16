@@ -1,5 +1,21 @@
 ## Docker setup on a Desktop with GPU
 
+**Contents:**
+
+- [The machine](#the-machine)
+- [The installation process](#the-installation-process)
+- [Networks and isolation](#networks-and-isolation)
+  - [The "Network Bubble"](#the-network-bubble)
+  - [Macvlan: The "Ghost Device" Method](#macvlan-the-ghost-device-method)
+  - [Port mapping [TODO]](#port-mapping-todo)
+  - [Total isolation](#total-isolation)
+- [Running a container](#running-a-container)
+- [Validating access to GPU](#validating-access-to-gpu)
+- [Useful commands](#useful-commands)
+- [Useful Links](#useful-links)
+
+-------------
+
 Here are my notes on setting up a Docker container on an Intel (AMD64) machine with an NVIDIA RTX 3060 GPU.
 
 The goal is to create a reasonably isolated container with full GPU access for running AI workloads.

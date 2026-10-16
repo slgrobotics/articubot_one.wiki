@@ -2,6 +2,18 @@
 
 ## IMU, AHRS, and their role in ROS 2
 
+**Contents:**
+
+- [IMUs with and without DMP](#imus-with-and-without-dmp)
+- [Measurement Units and Frame Conventions](#measurement-units-and-frame-conventions)
+- [Calibration](#calibration)
+- [Data validation.](#data-validation)
+- [To Raw or to Madgwick — that is the question](#to-raw-or-to-madgwick--that-is-the-question)
+- [EKF filter configuration](#ekf-filter-configuration)
+- [Final words](#final-words)
+
+-------------
+
 An **IMU** (*Inertial Measurement Unit*) is a sensor that provides data about a robot’s orientation, angular velocity, and linear acceleration—acting like the robot’s inner ear for balance and motion tracking. The three axes of the accelerometer and the three axes of the gyroscope together provide six measured values (six degrees of freedom, or 6DOF). This data is fused into a relatively stable orientation representation, typically expressed as a quaternion or as Euler angles (*roll, pitch, yaw*).
 
 In ROS 2, an *IMU driver node* typically publishes data using the sensor_*msgs/Imu* message type on topics such as `/imu/data_raw` or `/imu/data`.
