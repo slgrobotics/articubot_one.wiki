@@ -1,48 +1,23 @@
 ## Notes and Current project status
 
-**Contents:**
-
-- [2026-10-11](#2026-10-11)
-- [2026-05-17](#2026-05-17)
-- [2026-03-23](#2026-03-23)
-- [2026-03-07](#2026-03-07)
-- [2026-02-26](#2026-02-26)
-- [2026-02-17](#2026-02-17)
-- [2026-02-14](#2026-02-14)
-- [2026-02-04](#2026-02-04)
-- [2025-12-25](#2025-12-25)
-- [2025-12-21](#2025-12-21)
-- [2025-12-07](#2025-12-07)
-- [2025-11-24](#2025-11-24)
-- [2025-11-20](#2025-11-20)
-- [2025-11-17](#2025-11-17)
-  - [Status:](#status)
-  - [Problems and fixes](#problems-and-fixes)
-  - [Plans](#plans)
-- [2025-11-09](#2025-11-09)
-  - [Status:](#status-1)
-  - [Problems and fixes](#problems-and-fixes-1)
-  - [Plans](#plans-1)
-- [2025-11-04](#2025-11-04)
-  - [Status:](#status-2)
-  - [Problems and fixes](#problems-and-fixes-2)
-  - [Plans](#plans-2)
-  - [Status:](#status-3)
-  - [Problems and fixes](#problems-and-fixes-3)
-  - [Plans](#plans-3)
-
--------------
-
 This document lists my recent status reports, observations, problems, and fixes. (Updated frequently.)
 
 <img width="256" height="384" alt="Sergei-ROS2-mad-scientist" src="https://github.com/user-attachments/assets/cdb05202-3060-4f21-9394-05a0dc8f1bcf" />
+
+> **Note:** I create and destroy *dev* branch at my convenience. You can always clone it if it is gone and was recreated.
 
 ### 2026-10-11
 
 I am finishing the transition to ROS2 Lyrical Luth and Ubuntu 26.04.1 for all my dev machines and robots.
 All is going well. Details are [here](https://github.com/slgrobotics/articubot_one/wiki/Jazzy-to-Lyrical-migration).
 
-Please note *"lyrical"* branch: https://github.com/slgrobotics/articubot_one/tree/lyrical - obviously, the most current and greatly improved.
+- Please note *"lyrical"* branch: https://github.com/slgrobotics/articubot_one/tree/lyrical - obviously, the most current and greatly improved.
+- Some of my "package repositories" have new *lyrical* branches where code differences are substantial and backward compatibility cannot be assured.
+
+-----------------
+
+<details>
+<summary>Click <b>here</b> to peek into the past postings</summary>
 
 ### 2026-05-17
 
@@ -238,10 +213,8 @@ Use [_dev_](https://github.com/slgrobotics/articubot_one/tree/dev), as it usuall
 - Integrate the [Gesture sensor](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/FaceGesture.md) for robot control — a logical next step.
 - Put OAK-D Lite on Seggy to work; its point cloud should be tested with Nav2.
 
+</details>
+
 ----------------
 
 **Back to** [Home](https://github.com/slgrobotics/articubot_one/wiki)
-
-#### Status:
-#### Problems and fixes
-#### Plans
