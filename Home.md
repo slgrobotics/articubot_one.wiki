@@ -1,6 +1,8 @@
 "*build it as complex as necessary, but as simple, as possible*" - a foundational engineering and design philosophy, often attributed to Albert Einstein's advice.
 
-Contents:
+-------------
+
+**Contents:**
 
 - [Robots Bringup - Wiki](#robots-bringup---wiki)
 - [Here are the ROS2 robots](#here-are-the-ros2-robots)
@@ -17,6 +19,8 @@ Contents:
   - [Found a bug? Want to contribute a fix? Have a question?](#found-a-bug-want-to-contribute-a-fix-have-a-question)
 - [My approach to Hobby Robotics](#my-approach-to-hobby-robotics)
 - [Useful links](#useful-links)
+
+-------------
 
 ## Robots Bringup - Wiki
 
