@@ -23,7 +23,7 @@ Contents:
   - [DepthAI 2.x / 3.x incompatibility](#depthai-2x--3x-incompatibility)
 - [Battery monitoring with the official ROS 2 Lyrical broadcaster](#battery-monitoring)
 - [Behavior trees](#behavior-trees)
-- [Solving Nav2 MPPI crashes on older Intel I7 Sandbridge CPUs](#solving-nav2-mppi-crashes-on-older-intel-i7-sandbridge-cpus)
+- [Solving Nav2 MPPI crashes on older Intel Core i7 Sandy Bridge CPUs](#solving-nav2-mppi-crashes-on-older-intel-core-i7-sandy-bridge-cpus)
 
 ---------------------------------
 
@@ -117,7 +117,7 @@ This might take a while, as all dependencies are pulled.
 > rosdep check --from-paths src --ignore-src --rosdistro lyrical
 > ```
 
-If using GPS, install generic driver package:
+If you use GPS, install the generic driver package:
 ```
 sudo apt install ros-${ROS_DISTRO}-nmea-navsat-driver
 ```
@@ -221,7 +221,7 @@ The `robots/seggy/config/nav2_params.yaml`, for example, specifies a new plugin:
 
 ### Sonars .inf problem in Collision Monitor
 
-Sonars and other range sensors normally produce "range: .inf" value when there is "no return (response)" for a beam:
+Sonars and other range sensors normally publish "range: .inf" value when there is "no return (response)" for a beam:
 ```
 ros2 topic echo /sonar_F_L --once
 
@@ -238,10 +238,11 @@ ros2 topic echo /sonar_F_L --once
 	variance: 0.009999999776482582
 ```
 
-Since Lyrical such messages are rejected by Nav2 Collision Monitor, and robot doesn't move. Trace shows numerous messages:
+Since Lyrical, Nav2 Collision Monitor rejects these messages, preventing the robot from moving.
+Trace shows numerous messages:
 ```
-[component_container_mt-20] [ERROR] [1792075959.915190005] [collision_monitor]: [sonar_F_L]: Malformed range message. Rejecting...
-[component_container_mt-20] [ERROR] [1792075959.915568040] [collision_monitor]: [sonar_F_R]: Malformed range message. Rejecting...
+[component_container_mt-20] [ERROR] [...] [collision_monitor]: [sonar_F_L]: Malformed range message. Rejecting...
+[component_container_mt-20] [ERROR] [...] [collision_monitor]: [sonar_F_R]: Malformed range message. Rejecting...
 ```
 
 ROS2 Jazzy didn't have this problem.
@@ -266,7 +267,7 @@ sudo apt-get install -y qt6-base-dev
 
 ### DepthAI 2.x / 3.x incompatibility
 
-OAK-D cameras support is installed by:
+Support for OAK-D cameras is installed with:
 ```
 sudo apt install ros-${ROS_DISTRO}-depthai-ros
     Installing:                     
@@ -434,13 +435,13 @@ ros2 launch articubot_one seggy_sim.launch.py
 **Testing: live robot and in simulation**
 - Please review [this guide](https://github.com/slgrobotics/slg_bt_plugins/blob/main/test/README.md).
 
-## Solving Nav2 MPPI crashes on older Intel I7 Sandbridge CPUs
+## Solving Nav2 MPPI crashes on older Intel Core i7 Sandy Bridge CPUs
 
 If this happens:
 ```
 [ERROR] [component_container_mt-...]: process has died ..., exit code -4, ...
 ```
-The `"-4"` indicates illegal instruction crash, due to uncompatible optimization flags in the installed binaries.
+The `"-4"` indicates illegal instruction crash, due to incompatible optimization flags in the installed binaries.
 
 **Problem:** MPPI was compiled with `-mfma`, enabling instructions unsupported by your i7-2600K (or similar) and causing an *“Illegal instruction”* crash.
 
@@ -451,7 +452,7 @@ Check your CPU:
 lscpu | grep -E 'Model name|Flags'
 ```
 
-Check installed by apt `ros-lyrical-nav2-mppi-controller` path and version:
+Check the installation path and version of the package installed through apt:
 ```
 ros2 pkg prefix nav2_mppi_controller
 apt-cache policy ros-lyrical-nav2-mppi-controller
