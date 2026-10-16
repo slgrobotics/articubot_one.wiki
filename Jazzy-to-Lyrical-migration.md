@@ -11,7 +11,16 @@ Contents:
 - [Upgrading Ubuntu 24.04 to 26.04.1](#upgrading-ubuntu-2404-to-26041)
 - [Setting up ROS 2 Lyrical Luth](#setting-up-ros-2-lyrical)
 - [Tips & Gotchas](#tips--gotchas)
+  - [The "apt" magic](#the-apt-magic)
+  - [An unlikely "kernel reverts to 6.8" problem](#an-unlikely-kernel-reverts-to-68-problem)
+  - [RViz blinking fix](#rviz-blinking-fix)
+  - [Fixing RQT](#fixing-rqt)
 - [ROS Lyrical Breaking Changes](#ros-lyrical-breaking-changes)
+  - [CMakefile changes](#cmakefile-changes)
+  - [New Nav2 Follower motion_model plugin](#new-nav2-follower-motion_model-plugin)
+  - [Sonars .inf problem in Collision Monitor](#sonars-inf-problem-in-collision-monitor)
+  - [The rviz_attitude_plugin](#the-rviz_attitude_plugin)
+  - [DepthAI 2.x / 3.x incompatibility](#depthai-2x--3x-incompatibility)
 - [Battery monitoring with the official ROS 2 Lyrical broadcaster](#battery-monitoring)
 - [Behavior trees](#behavior-trees)
 - [Solving Nav2 MPPI crashes on older Intel I7 Sandbridge CPUs](#solving-nav2-mppi-crashes-on-older-intel-i7-sandbridge-cpus)
@@ -161,7 +170,7 @@ Here are some code changes that you need to apply to your packages.
 
 Nav2 *Kilted to Lyrical* migration info: https://docs.nav2.org/rolling/configuration_and_development/migration_guides/kilted/Kilted/
 
-#### CMakefile changes:
+### CMakefile changes:
 
 Lyrical `ament_cmake` changed.
 In Jazzy, `ament_target_dependencies()` was supplied by `ament_cmake` and commonly used like this:
@@ -199,7 +208,7 @@ target_link_libraries(bno08x_driver PRIVATE
 
 The exact target names depend on your dependencies. For ROS interface packages, Lyrical commonly exports `${package_TARGETS}`, whereas libraries such as `rclcpp` provide proper namespaced targets such as `rclcpp::rclcpp`.
 
-#### New Nav2 Follower *motion_model* plugin:
+### New Nav2 Follower *motion_model* plugin:
 
 The `robots/seggy/config/nav2_params.yaml`, for example, specifies a new plugin:
 
@@ -210,13 +219,40 @@ The `robots/seggy/config/nav2_params.yaml`, for example, specifies a new plugin:
         plugin: "mppi::DiffDriveMotionModel"
 ```
 
-#### Sonars .inf problem in Collision Monitor
+### Sonars .inf problem in Collision Monitor
+
+Sonars and other range sensors normally produce "range: .inf" value when there is "no return (response)" for a beam:
+```
+ros2 topic echo /sonar_F_L --once
+
+	header:
+	  stamp:
+	    sec: 107
+	    nanosec: 736000000
+	  frame_id: sonar_F_L_frame
+	radiation_type: 0
+	field_of_view: 0.10000000149011612
+	min_range: 0.009999999776482582
+	max_range: 2.5
+	range: .inf
+	variance: 0.009999999776482582
+```
+
+Since Lyrical such messages are rejected by Nav2 Collision Monitor, and robot doesn't move. Trace shows numerous messages:
+```
+[component_container_mt-20] [ERROR] [1792075959.915190005] [collision_monitor]: [sonar_F_L]: Malformed range message. Rejecting...
+[component_container_mt-20] [ERROR] [1792075959.915568040] [collision_monitor]: [sonar_F_R]: Malformed range message. Rejecting...
+```
+
+ROS2 Jazzy didn't have this problem.
 
 See issue and PR for Nav2 codebase:
 - https://github.com/ros-navigation/navigation2/issues/6669
 - https://github.com/ros-navigation/navigation2/pull/6670
 
-#### The `rviz_attitude_plugin`
+The PR is back-merged into Lyrical and Jazzy and will soon appear in binaries.
+
+### The `rviz_attitude_plugin`
 
 The [rviz_attitude_plugin](https://github.com/amgaber95/rviz_attitude_plugin/pull/3) doesn't come in binaries, it needs minor tweaks, so I created a fork:
 ```
@@ -228,7 +264,7 @@ sudo apt-get install -y qt6-base-dev
 ```
 <img alt="Attitude plugin" src="https://github.com/user-attachments/assets/7dcba0bc-e391-46ba-b64e-804cb69323c0" />
 
-#### DepthAI 2.x / 3.x incompatibility
+### DepthAI 2.x / 3.x incompatibility
 
 OAK-D cameras support is installed by:
 ```
