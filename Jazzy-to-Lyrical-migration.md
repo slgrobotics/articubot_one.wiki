@@ -110,7 +110,7 @@ sudo apt install avahi-daemon
 ```
 See [Tips & Gotchas](#tips--gotchas) below.
 
-> You can now use "headless" ssh login
+> You can now use a "headless" ssh login
 
 ## Setting up ROS 2 Lyrical
 
@@ -236,7 +236,7 @@ The exact target names depend on your dependencies. For ROS interface packages, 
 
 ### New Nav2 Follower *motion_model* plugin:
 
-The `robots/seggy/config/nav2_params.yaml`, for example, specifies a new plugin:
+The `robots/seggy/config/nav2_params.yaml` file, for example, specifies a new plugin:
 
 ```
       motion_model: "DiffDrive"
