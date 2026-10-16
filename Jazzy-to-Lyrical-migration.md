@@ -210,6 +210,12 @@ The `robots/seggy/config/nav2_params.yaml`, for example, specifies a new plugin:
         plugin: "mppi::DiffDriveMotionModel"
 ```
 
+#### Sonars .inf problem in Collision Monitor
+
+See issue and PR for Nav2 codebase:
+- https://github.com/ros-navigation/navigation2/issues/6669
+- https://github.com/ros-navigation/navigation2/pull/6670
+
 #### The `rviz_attitude_plugin`
 
 The [rviz_attitude_plugin](https://github.com/amgaber95/rviz_attitude_plugin/pull/3) doesn't come in binaries, it needs minor tweaks, so I created a fork:
