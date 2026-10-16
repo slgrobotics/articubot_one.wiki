@@ -33,7 +33,7 @@ It is running Ubuntu 24.04 Desktop with the usual development tools installed.
 
 Follow this [guide](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository).
 
-Install *[NVIDIA Container Toolkit](https://unrealcontainers.com/docs/concepts/nvidia-docker)* to give Docker access to GPU:
+Install *[NVIDIA Container Toolkit](https://unrealcontainers.com/docs/concepts/nvidia-docker)* to give Docker access to the GPU:
 ```
 sudo apt-get install -y nvidia-container-toolkit
 ```
@@ -138,7 +138,7 @@ This prevents the container from reaching any external IP addresses while still 
 
 #### Macvlan: The "Ghost Device" Method
 
-Instead of being "behind" your PC's IP, the container sits "beside" it on the wire. It gets an IP traffic directly from your router and has a static address (e.g., 172.20.1.50).
+Instead of being "behind" your PC's IP, the container sits "beside" it on the wire. It gets IP traffic directly from your router and has a static address (e.g., 172.20.1.50).
 
 Create the Macvlan network in Docker
 ```
@@ -152,7 +152,7 @@ When running the container on this network:
 ```
 docker run -it --rm --gpus all --network robot_net --ip 172.20.1.50 --name claw -h claw claw
 ```
-Now the docker instance can ping anything, except host, and the host cannot ping docker IP addr - *this is by design!*
+Now the docker instance can ping anything, except the host, and the host cannot ping docker IP addr - *this is by design!*
 
 For security reasons, the Linux kernel isolates *macvlan* interfaces from their parent host interface.
 Even though they are on the same "physical wire", the host (172.20.1.120) and the container (172.20.1.50) are forbidden from talking to each other directly.
@@ -171,8 +171,8 @@ Use `docker run --network none -it ...`
 
 ### Running a container
 
-There are many ways to start a container, once it was built.
-You can set container name, its OS hostname and the level of isolation on your network.
+There are many ways to start a container once it has been built.
+You can set the container name, its OS hostname and the level of isolation on your network.
 
 Here are some commands:
 ```
@@ -193,7 +193,7 @@ For example, if it is bash - a *Ctrl/D* will kill the container.
 
 ### Validating access to GPU
 
-Test access to GPU for the base image (no need to build a container):
+Test access to the GPU for the base image (no need to build a container):
 ```
 docker run --rm --gpus all  nvidia/cuda:13.1.1-base-ubuntu24.04  nvidia-smi
 ```
@@ -234,7 +234,7 @@ docker image ls
 ```
 docker ps -a
 ```
-- To peek into a running container (brings up shell prompt):
+- To peek into a running container (brings up a shell prompt):
 ```
 docker exec -it claw bash
 ```

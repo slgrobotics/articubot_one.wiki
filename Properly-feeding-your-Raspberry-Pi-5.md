@@ -2,11 +2,11 @@
 
 ## Properly feeding your Raspberry Pi 5
 
-Here is a [video](https://youtu.be/PddIeZP-wgw) explaining why our Pi5's on the robots (off the batteries) don't perform properly.
+Here is a [video](https://youtu.be/PddIeZP-wgw) explaining why our Pi5s on the robots (off the batteries) don't perform properly.
 
 The video describes settings that help to fix the problem (use caution).
 
-Here is a "distilled transcript" of the video, made by [Ross Lunan](https://github.com/ARLunan) (full credits to him and [Josh Newans](https://articulatedrobotics.xyz/), autor of the video):
+Here is a "distilled transcript" of the video, made by [Ross Lunan](https://github.com/ARLunan) (full credits to him and [Josh Newans](https://articulatedrobotics.xyz/), author of the video):
 
 **Note:** you need to `sudo usermod -a -G video $(whoami)` to be added to the `video` group, or the `vcgencmd` command would require 'sudo'.
 
@@ -51,15 +51,15 @@ See internal currents and voltages:
     vcgencmd pmic_read_adc EXT5V_V
 ```
 
-In my experience, the 52Pi Expansion Board works very well, negotiates the `usb_max_current_enable=1` fine.
+In my experience, the 52Pi Expansion Board works very well and negotiates the `usb_max_current_enable=1` fine.
 
 <img width="866" height="589" alt="Screenshot from 2025-12-24 09-48-09" src="https://github.com/user-attachments/assets/a595d7b7-36ad-42f4-8a27-e106e964ae7f" />
 
 I feed it from a generic 12V 20A power supply on a test bench, or from a 13.5V LiFePo4 battery on [Seggy](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy). 
 
 **Note:** 
-- The "*DC 9-24V Power INPUT*" requires a VERY uncommon male 4.2 x 1.3mm pug (not to be confused with common 5.5 x 2.5/2.1 mm connectors).
-I cut a plug from an old power supply, so I don't know its exact specs (likely [3.5x1.35mm](https://www.amazon.com/dp/B081TYG48P)). You can probably just solder wires to the PCB, not hard to do.
+- The "*DC 9-24V Power INPUT*" requires a VERY uncommon male 4.2 x 1.3mm plug (not to be confused with common 5.5 x 2.5/2.1 mm connectors).
+I cut a plug from an old power supply, so I don't know its exact specs (likely [3.5x1.35mm](https://www.amazon.com/dp/B081TYG48P)). You can probably just solder wires to the PCB; it is not hard to do.
 If you find an exact match online, let me know.
 [This one](https://www.amazon.com/dp/B087C34RJ7) seems to fit too somehow.
 - I don't feed the board via the "*USB PD INPUT*". If you have a reliable 30+ Watt PD-capable wall charger, it *might* fit. Feeding it from a *powerbank* on a robot feels sketchy. There’s the obvious capacity limitation, battery monitoring ability and then the less obvious circuitry gremlins, which come with the exciting possibility of sudden power loss and the release of magic gray smoke. Keep your fire extinguishers — and backup SD cards — close at hand.

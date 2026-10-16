@@ -29,7 +29,7 @@ Check NVIDIA Drivers: Open "Software & Updates" -> "Additional Drivers" and sele
 
 Follow this [guide](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository).
 
-Install *[NVIDIA Container Toolkit](https://unrealcontainers.com/docs/concepts/nvidia-docker)* to give Docker access to GPU:
+Install *[NVIDIA Container Toolkit](https://unrealcontainers.com/docs/concepts/nvidia-docker)* to give Docker access to the GPU:
 ```
 sudo apt-get install -y nvidia-container-toolkit
 ```
@@ -115,7 +115,7 @@ Manually pull a model so there's something to see:
 ```
 docker exec -it ollama ollama pull llama3.2
 ```
-You can see that *~/ollama/ollama_data* folder is now filled with a ~2 GB model:
+You can see that the *~/ollama/ollama_data* folder is now filled with a ~2 GB model:
 ```
 1972112	./ollama_data/models
 ```
@@ -123,7 +123,7 @@ The *Open Web UI* should be available in the browser on the host machine:
 
 http://localhost:3000/
 
-Create account as requested. There is one thing you might have to change in the admin panel: 
+Create an account as requested. There is one thing you might have to change in the admin panel: 
 
 In your *Open Web UI* settings (Settings > Connections), change the local *Ollama API URL* to: 
 ```
@@ -172,7 +172,7 @@ Bring up shell:
 docker exec -it ollama bash
 docker exec -it open-webui bash
 ```
-Display all container's mounts:
+Display all the container's mounts:
 ```
 docker inspect ollama --format '{{ json .Mounts }}' | jq
 ```

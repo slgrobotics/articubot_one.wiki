@@ -6,7 +6,7 @@
 
 **Note:**
 - please take a moment to review [[current Notes and Project status|Notes-and-Status]]
-- the sidebar on the right mostly links to legacy documentation repository. Its content will be ultimately moved here; meanwhile use *"back"* button or keep this page in a separate tab. 
+- the sidebar on the right mostly links to the legacy documentation repository. Its content will be ultimately moved here; meanwhile use the *"back"* button or keep this page in a separate tab. 
 
 This Wiki contains (or links to) instructions and other documents related to my "[*articubot_one*](https://github.com/slgrobotics/articubot_one)" ROS2 project.
 
@@ -16,7 +16,7 @@ Some of the notes here deal with Desktop ("*Ground Station*") setup and operatio
 
 The Sensors section describes setup of IMUs, LIDARs, GPS, Cameras and other devices.
 
-Don't forget to properly setup your WiFi and feed your RPi 5 [properly](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/README-Extra.md#properly-feeding-your-raspberry-pi-5).
+Don't forget to properly set up your WiFi and feed your RPi 5 [properly](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/README-Extra.md#properly-feeding-your-raspberry-pi-5).
 
 We assume:
 
@@ -30,13 +30,13 @@ If you just want to run a **[simulation in Gazebo](https://github.com/slgrobotic
 ## Here are the ROS2 robots:
 
 #### Seggy
-- An indoors "*smart table*" Seggy is described here: [Docs/Seggy](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy)
+- An indoor "*smart table*" Seggy is described here: [Docs/Seggy](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy)
 
 #### Dragger
 - The outdoorsy robot Dragger (Raspberry 5, GPS) is described here: [Docs/Dragger](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Dragger)
 
 #### Plucky (retired)
-- An indoors mapper robot Plucky is described here: [Docs/Plucky](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Plucky)
+- An indoor mapper robot Plucky is described here: [Docs/Plucky](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Plucky)
 
 #### The Venerable _Create 1_ Turtlebot
 - Classic Turtlebot, a visitor from the ancient times, running on Raspberry 4 under the latest ROS2:
@@ -69,21 +69,21 @@ Here are the likely scenarios for your work.
 
 - Desktop workstation: see [Docs/ROS2-Latest](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/ROS-Jazzy) (no robot hardware required).
 
-- _Optional:_ Set up Raspberry *on-board* Raspberry Pi: see [Docs/Ubuntu-RPi](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Ubuntu-RPi)
+- _Optional:_ Set up an *on-board* Raspberry Pi: see [Docs/Ubuntu-RPi](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Ubuntu-RPi)
 
 ### 2. Try my robots in _[Gazebo simulation](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README.md#bringing-up-robot-simulation-in-gazebo)_, browse the code (no robot hardware needed)
 
-- See the #1 above, then follow the build and run instructions there for _simulated_ Seggy, Dragger, Plucky or Turtle.
+- See #1 above, then follow the build and run instructions there for _simulated_ Seggy, Dragger, Plucky or Turtle.
 
-- _Bonus:_ ROS2 comes with _Turtlebot3_ simulation, try that to see _Nav2_ working.
+- _Bonus:_ ROS2 comes with _Turtlebot3_ simulation; try that to see _Nav2_ working.
 
-- To browse robot's code look under *~/robot_ws/src/articubot_one* - use VS Code or your favorite IDE.
+- To browse the robot's code, look under *~/robot_ws/src/articubot_one* - use VS Code or your favorite IDE.
 
 ### 3. Work on your own codebase
 
-- *articubot_one* codebase offers a working example of indoors and outdoors (GPS) operation, use Copy/Paste
+- *articubot_one* codebase offers a working example of indoor and outdoor (GPS) operation; use Copy/Paste
 
-- Fork my *articubot_one* repository and make your own robot in ~/robot_ws/src/articubot_one/robots folder
+- Fork my *articubot_one* repository and make your own robot in the ~/robot_ws/src/articubot_one/robots folder
 
 ### Found a bug? Want to contribute a fix? Have a question?
 
@@ -98,11 +98,11 @@ Here are the likely scenarios for your work.
 For those wondering why things are the way they are here, I came up with this list:
 
 - I started with a clean, modern, simple navigation architecture (Articulated Robotics [project](https://articulatedrobotics.xyz/category/getting-ready-to-build-a-ros-robot/) by Josh Newans worked for me)
-- I've got the basics running on several cheap, simple bases with unified drive interface ([diffdrive_arduino](https://github.com/slgrobotics/diffdrive_arduino))
+- I've got the basics running on several cheap, simple bases with a unified drive interface ([diffdrive_arduino](https://github.com/slgrobotics/diffdrive_arduino))
 - I keep organizing and maintaining a coherent multi-robot codebase (descriptions, config, launch files)
 - I tried to understand the difference between indoor and outdoor setup and behavior
-- I experimented with sensors, learn their quirks, and patch drivers when necessary (almost always)
-- I strive to write readable, “cookbook-style” notes so anyone can replicate my robots (or use as base for their own)
+- I experiment with sensors, learn their quirks, and patch drivers when necessary (almost always)
+- I strive to write readable, “cookbook-style” notes so anyone can replicate my robots (or use them as a base for their own)
 - I try to future-proof the system by upgrading OS/ROS2 versions regularly (ROS Lyrical works well)
 
 Enjoy, and have fun! Build more robots! ;-)

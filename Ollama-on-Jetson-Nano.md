@@ -54,8 +54,8 @@ I answered "Y" to all notifications about the configuration files updated by the
 
 **2. _Optional:_ Reassign swap to SD card to free some RAM:**
 
-Jetson Nano’s default swap configuration using ZRAM, not a traditional swap file or disk partition.
-This avoids thrashing SD card.
+Jetson Nano’s default swap configuration uses ZRAM, not a traditional swap file or disk partition.
+This avoids thrashing the SD card.
 "*zram*" is a compressed RAM-based swap device. Instead of writing swapped memory pages to disk, the kernel:
 - Compresses the memory page
 - Stores it in RAM inside a special block device
@@ -120,7 +120,7 @@ sudo usermod -aG docker $USER
 ```
 **-- It is a good time to reboot now. --**
 
-The Nano boots OK, you should be able to log in remotely: `ssh jetson@jetson.local`
+The Nano boots OK; you should be able to log in remotely: `ssh jetson@jetson.local`
 ```
 jetson@jetson:~/$ uname -a
 Linux jetson 4.9.337-tegra #1 SMP PREEMPT Mon Nov 4 23:41:41 PST 2024 aarch64 aarch64 aarch64 GNU/Linux
@@ -147,7 +147,7 @@ htop
 sudo tegrastats
 sudo jtop         # after logout and login no need for "sudo"
 ```
-The `jtop` is very useful when you want to see GPU utilization, 'tegrastats' is most precise.
+The `jtop` is very useful when you want to see GPU utilization; 'tegrastats' is the most precise.
 
 ### *GUI Desktop* vs. *SSH* - GPU utilization monitoring on Nano
 
@@ -256,13 +256,13 @@ Manually pull a model so there's something to see (the lighter *qwen2:0.5b* is g
 docker exec -it ollama ollama pull qwen2:0.5b
 # docker exec -it ollama ollama pull llama3.2
 ```
-You can see that *~/ollama/ollama_data* folder is now filled with model file. It will persist between Docker runs.
+You can see that the *~/ollama/ollama_data* folder is now filled with a model file. It will persist between Docker runs.
 
 The *Open Web UI* should be available in the browser on the host machine (or other machines on your LAN):
 
 http://localhost:8080/  or http://jetson.local:8080
 
-Create account as requested. Check one thing in the admin panel: 
+Create an account as requested. Check one thing in the admin panel: 
 
 In your *Open Web UI* settings (Settings > Connections), the local *Ollama API URL* should be: `http://ollama:11434`
 

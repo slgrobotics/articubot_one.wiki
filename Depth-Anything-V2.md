@@ -9,7 +9,7 @@ Check out a ROS2 package with a *Depth Anything V2 HTTP Server*
 
 ### Requirements
 
-In my case it is Intel I7 machine with *Nvidia Geforce RTX 3060 Ti 8GB*, Ubuntu 24.04
+In my case it is an Intel I7 machine with *Nvidia Geforce RTX 3060 Ti 8GB*, Ubuntu 24.04
 
 It requires CUDA (installed below).
 
@@ -169,13 +169,13 @@ Saved depth.jpg
 
 > **Note:**
 > - To ensure loading from local cache (`~/.cache/huggingface/hub/`): `HF_HUB_OFFLINE=1 python3 test_depth.py`
-> - Standard *relative* model operates in *"depth pixel A is closer than pixel B"* terms.
+> - The standard *relative* model operates in *"depth pixel A is closer than pixel B"* terms.
 "Metric" [models](https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Indoor-Base-hf) estimate pixel distances in meters.
 > - The Hugging Face image processor for that model is configured to resize every input toward a 518×518 target while preserving aspect ratio and forcing both dimensions to be multiples of 14
 > - The "518" number is coded in the model's config file (`~/.cache/huggingface/hub/.../preprocessor_config.json`)
-> - the script above performs resizing the 518×518 depth image to the original image size. Depth images below are NOT resized to illustrate the raw model output. 
+> - the script above resizes the 518×518 depth image to the original image size. Depth images below are NOT resized to illustrate the raw model output. 
 
-Here is a scene outdoors (2129x1602) with processed depth representation (686x518):
+Here is a scene outdoors (2129x1602) with a processed depth representation (686x518):
 
 <details>
 <summary>Click <b>here</b> to expand images</summary>
@@ -184,7 +184,7 @@ Here is a scene outdoors (2129x1602) with processed depth representation (686x51
 
 <img alt="cannon-depth" src="https://github.com/user-attachments/assets/237976bd-fabb-4dcb-8902-3ae14aa89c56" />
 
-A staged indoors 640x480 image retrieved via MCP Server from HuskyLens 2 camera with processed depth representation (686x518):
+A staged indoor 640x480 image retrieved via MCP Server from a HuskyLens 2 camera with a processed depth representation (686x518):
 
 <img alt="ducky_cone" src="https://github.com/user-attachments/assets/9d8f530c-1654-42a2-b355-1a01a5b28e05" />
 
@@ -202,7 +202,7 @@ depth.npy | float32 meters | Preserve model output
 depth_16.png | uint16 millimeters | Portable machine-readable depth image
 depth.jpg | colorized 8-bit RGB | Human visualization
 
-The following script opens previously saved *depth.npy* (*numpy* array, not image) or *depth_16.png* (ROS style depth image) and allows inspecting its pixels by hovering cursor over it.
+The following script opens a previously saved *depth.npy* (a *numpy* array, not an image) or *depth_16.png* (ROS style depth image) and allows inspecting its pixels by hovering the cursor over it.
 
 <details>
 <summary>Click <b>here</b> to expand code</summary>

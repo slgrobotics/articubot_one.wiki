@@ -39,7 +39,7 @@ Clone [jetson-containers](https://github.com/dusty-nv/jetson-containers):
 cd; git clone https://github.com/dusty-nv/jetson-containers.git
 ```
 
-Pull the specific image tagged for Nano's L4T version:
+Pull the specific image tagged for the Nano's L4T version:
 ```
 mkdir ~/my_data
 mkdir ~/my_data_networks
@@ -100,7 +100,7 @@ total 396
 -rw-r--r-- 1 root root 396457 Feb 26 18:02 output_bear.jpg
 ```
 
-The resulting image shows up in the mounted host's volume, you can view it (if in `sudo init 5` state):
+The resulting image shows up in the mounted host's volume; you can view it (if in `sudo init 5` state):
 ```
 jetson@jetson:~$ ll ~/my_data
 total 168
@@ -108,7 +108,7 @@ total 168
 ```
 
 You can repeat the command, using "brown_bear.jpg" or "black_bear.jpg" as input. It runs fast.
-You can place other images in host's `~/my_data` and use those images as input.
+You can place other images in the host's `~/my_data` and use those images as input.
 
 ![output_bear](https://github.com/user-attachments/assets/136d578c-e465-41b5-99ea-33a7c2e93d0e)
 
@@ -188,7 +188,7 @@ If this version is older than 3.0 (and it is), many modern Docker images (even t
  
 **Why this specific stack matters for you**
 
-- The *"Ollama"* Problem: Most ollama Docker images are built for CUDA 11.x or 12.x. Jetson Nano hardware is physically capped at CUDA 10.2. This is why without extra agruments the manifest will be "unknown"—the image was built for a newer "language" than the Nano speaks.
+- The *"Ollama"* Problem: Most ollama Docker images are built for CUDA 11.x or 12.x. Jetson Nano hardware is physically capped at CUDA 10.2. This is why without extra arguments the manifest will be "unknown"—the image was built for a newer "language" than the Nano speaks.
 - The "Python" Problem: This stack (JetPack 4.6) is hard-coded to Python 3.6. Newer AI tools require Python 3.8+, creating the "dependency hell".
 
 **The Path Forward:** To run a Large Language Model (LLM) on this stack, you need a runner that specifically supports CUDA 10.2. 

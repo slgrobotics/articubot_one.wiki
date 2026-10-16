@@ -22,7 +22,7 @@ Here are some helpful facts about ChatGPT Desktop (AI assisted research)
 [answer](https://chatgpt.com/s/t_6aa170e0debc81918c0a2e728b5fad9b)
 - Can I restrict what ChatGPT Desktop can do on my computer?
 [answer](https://chatgpt.com/s/t_6aa171562f148191921cf61fe9f31399)
-- Does ChatGPT Desktop use online ChatGPT models, or I can restrict it to local models?
+- Does ChatGPT Desktop use online ChatGPT models, or can I restrict it to local models?
 [answer](https://chatgpt.com/s/t_6aa171b4a0a88191b8bec91053830701)
 
 Other options - Claude, Gemini, Ollama
@@ -116,7 +116,7 @@ sudo apt update
 sudo apt install --only-upgrade chatgpt
 ```
 - Seggy is described [here](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy).
-It needs _Rosbridge_ [installed](https://github.com/robotmcp/ros-mcp-server/blob/main/docs/install/installation.md#step-2-set-up-rosbridge-on-the-robot) to allow MCP server to connect to ROS2 over _WebSocket interface_.
+It needs _Rosbridge_ [installed](https://github.com/robotmcp/ros-mcp-server/blob/main/docs/install/installation.md#step-2-set-up-rosbridge-on-the-robot) to allow the MCP server to connect to ROS2 over a _WebSocket interface_.
 - _ros-mcp-server_ install on the workstation is described [here](https://github.com/robotmcp/ros-mcp-server/blob/main/docs/install/installation.md). I built it from sources on Seggy instead. The new [uv installer](https://docs.astral.sh/uv/) is used.
 ```
 sudo apt install ros-${ROS_DISTRO}-rosbridge-server

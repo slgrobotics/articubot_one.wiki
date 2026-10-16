@@ -7,19 +7,19 @@ RTAB-Map ROS integrates with the ROS navigation stack (Nav2) by publishing the m
 RTAB-Map builds a graph of camera keyframes connected by odometry and loop closures. The map, images, point clouds, and graph are stored in an SQLite database (.db). The database can later be reopened for continued mapping or for localization, where the robot estimates its pose by matching live sensor data against the previously built map.
 
 ### Installation
-Use the binaries, on robot's RPi and on Dev machine:
+Use the binaries, on the robot's RPi and on the Dev machine:
 ```
 sudo apt install ros-$ROS_DISTRO-rtabmap-ros
 ```
-Note, that *rtabmap_rviz* GUI is also installed (to be used on Dev machine).
+Note that the *rtabmap_rviz* GUI is also installed (to be used on the Dev machine).
 
 ### Running Gazebo simulation ([dev](https://github.com/slgrobotics/articubot_one/tree/dev) branch)
 
-See [this guide](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/OAK-D_Lite.md#simulation-in-gazebo) - Seggy uses simulated OAK-D Lite camera.
+See [this guide](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/OAK-D_Lite.md#simulation-in-gazebo) - Seggy uses a simulated OAK-D Lite camera.
 
 <img alt="Seggy_rtabmap_sim" src="https://github.com/user-attachments/assets/ac1edf87-0e1c-4fc2-979f-ff75f93daa31" />
 
-For simulated Dragger robot commands are slightly different, as it runs [camera_stereo](https://github.com/slgrobotics/articubot_one/blob/dev/description/camera_stereo.xacro) simulation:
+For the simulated Dragger robot, commands are slightly different, as it runs [camera_stereo](https://github.com/slgrobotics/articubot_one/blob/dev/description/camera_stereo.xacro) simulation:
 ```
 cd robot_ws
 colcon build;
@@ -65,7 +65,7 @@ Note that by default `database_path:=$HOME/.ros/rtabmap.db`, and `publish_tf_map
 Your robot should at least publish the following topics:
 - `/odometry/local`  (originally `/odometry/filtered`) type: `nav_msgs/msg/Odometry`
 - `/oak/rgb/image_rect` type: `sensor_msgs/msg/Image` - regular RGB image
-- `/oak/stereo/image_raw` type: `sensor_msgs/msg/Image` - this is actually **depth image**
+- `/oak/stereo/image_raw` type: `sensor_msgs/msg/Image` - this is actually **a depth image**
 - `/oak/rgb/camera_info` type: `sensor_msgs/msg/CameraInfo`
 
 The other subscribers, such as `/gps/fix`, `/imu/data`, AprilTag topics, and goal topics, are optional interfaces provided by the RTAB-Map node. You only need to publish to them if you want to use the corresponding functionality.
@@ -206,13 +206,13 @@ It can either use OAK-D Lite, or [dual cameras](https://github.com/slgrobotics/r
 
 ### Option 1: using OAK-D Lite
 
-The second Raspbberry Pi 5 runs DepthAI [stack](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/OAK-D_Lite.md) and common RTAB-Map launch:
+The second Raspberry Pi 5 runs the DepthAI [stack](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/OAK-D_Lite.md) and the common RTAB-Map launch:
 ```
 ros2 launch articubot_one dragger.oakd.launch.py
 ros2 launch articubot_one rtabmap.launch.py delete_db_on_start:=true
 ```  
-A Gigabit [Ethernet hub](https://www.amazon.com/dp/B00A121WN6) between the RPi's ensures fast connection (ping < 0.2 ms),
-and travel router - reliable [WiFi link](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/WiFi_Logger_Visualizer.md#wifi-testing-and-benchmarking).
+A Gigabit [Ethernet hub](https://www.amazon.com/dp/B00A121WN6) between the RPis ensures a fast connection (ping < 0.2 ms),
+and a travel router - a reliable [WiFi link](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/WiFi_Logger_Visualizer.md#wifi-testing-and-benchmarking).
 
 ### Option 2: using [Dual cameras](https://github.com/slgrobotics/ros2_inference_stereo)
 
@@ -232,10 +232,10 @@ ros2 launch articubot_one rtabmap.launch.py \
 ```
 
 #### Quick Topics Check:
-Dragger at least publish the following topics:
+Dragger at least publishes the following topics:
 - `/odometry/local`  (originally `/odometry/filtered`) type: `nav_msgs/msg/Odometry`
 - `/camera_stereo/image_raw` type: `sensor_msgs/msg/Image` - regular RGB image
-- `/camera_stereo/depth/image_rect_raw` type: `sensor_msgs/msg/Image` - this is actually **depth image**
+- `/camera_stereo/depth/image_rect_raw` type: `sensor_msgs/msg/Image` - this is actually **a depth image**
 - `/camera_stereo/camera_info` type: `sensor_msgs/msg/CameraInfo`
 
 The other subscribers, such as `/gps/fix`, `/imu/data`, AprilTag topics, and goal topics, are optional interfaces provided by the RTAB-Map node. You only need to publish to them if you want to use the corresponding functionality.

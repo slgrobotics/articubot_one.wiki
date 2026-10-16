@@ -24,7 +24,7 @@ To see setup instructions, follow the links:
 
 ## IMUs with and without DMP
 
-Some modern IMUs come with Digital Motion Processor.
+Some modern IMUs come with a Digital Motion Processor.
 
 "Raw" IMUs without DMP
 
@@ -43,11 +43,11 @@ IMUs with DMP
 In short:
 DMP IMUs are convenient and low-power, while non-DMP IMUs are more flexible and better suited for custom ROS 2 pipelines and precise control.
 
-For practical reasons some ROS2 drivers do not use available DMP, or can be configured by a parameter not to use it. A ROS2 driver node developer has a choice:
+For practical reasons some ROS2 drivers do not use the available DMP, or can be configured by a parameter not to use it. A ROS2 driver node developer has a choice:
 1. Read device registers, convert data to SI units, rotate to ENU reference frame and output as `/imu/data_raw` and `/imu/mag` topics
 2. Do all the above, and call a fusing algorithm (usually Madgwick filter) to derive orientation. Output as `/imu/data` topic.
 
-In the first case you have to run additional node (usually Madgwick filter from `imu_tools` package) to derive orientation.
+In the first case you have to run an additional node (usually a Madgwick filter from the `imu_tools` package) to derive orientation.
 
 ## Measurement Units and Frame Conventions
 
@@ -68,7 +68,7 @@ Important Conventions Coordinate System:
 - Map reference frame is ENU (+X=East, +Y=North, +Z=Up)
 - RViz normally shows frames in X=Red, Y=Green, Z=Blue)
 
-Covariance: The message includes *covariance* arrays for each data type, which are measured in the square of the base units (e.g., (m/s^2)^2 for acceleration). A "-1" in the array means "*covariance (precision) unknown*". Small numbers (e.g. 0.1) means good precision. All zeroes are usually a bad sign.
+Covariance: The message includes *covariance* arrays for each data type, which are measured in the square of the base units (e.g., (m/s^2)^2 for acceleration). A "-1" in the array means "*covariance (precision) unknown*". Small numbers (e.g. 0.1) mean good precision. All zeroes are usually a bad sign.
 
 Gravity: By convention, an IMU at rest on a flat surface should report a positive acceleration of approximately +9.81 m/s^2 on the Z-axis.
 
@@ -153,7 +153,7 @@ Refer to the following launch files to see how this is done:
 - [BNO055](https://github.com/slgrobotics/bno055/blob/main/launch/bno055_raw.launch.py) (note the `'operation_mode': 0x07`)
 - [Turtle](https://github.com/slgrobotics/articubot_one/blob/dev/robots/turtle/launch/turtle.sensors.launch.py) (used for experiments with all IMUs above)
 
-BNO085 driver does not allow "raw" mode, it always uses DMP.
+The BNO085 driver does not allow "raw" mode; it always uses DMP.
 
 ## EKF filter configuration
 
@@ -176,7 +176,7 @@ Here is a quick field test:
 - If accelerometer Z reads about +9.81 m/s², gravity is included → set `true`
 - If it reads about 0 m/s², gravity is already removed → set `false`
 
-Review [this guide](https://chatgpt.com/s/t_699543b44bb481918bc5b7e780fec695) for detailed explanation.
+Review [this guide](https://chatgpt.com/s/t_699543b44bb481918bc5b7e780fec695) for a detailed explanation.
 
 ## Final words
 

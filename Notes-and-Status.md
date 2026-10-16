@@ -6,7 +6,7 @@ This document lists my recent status reports, observations, problems, and fixes.
 
 ### 2026-10-11
 
-I am finishing transition to ROS2 Lyrical Luth and Ubuntu 26.04.1 for all my dev machines and robots.
+I am finishing the transition to ROS2 Lyrical Luth and Ubuntu 26.04.1 for all my dev machines and robots.
 All is going well. Details are [here](https://github.com/slgrobotics/articubot_one/wiki/Jazzy-to-Lyrical-migration).
 
 Please note *"lyrical"* branch: https://github.com/slgrobotics/articubot_one/tree/lyrical - obviously, the most current and greatly improved.
@@ -17,7 +17,7 @@ I am on a "*Grass Mowing Leave*" from ROS - periodically working on [GrassRoamer
 
 Ubuntu 26.04 is full steam, and ROS2 [Lyrical Luth](https://docs.ros.org/en/rolling/Releases/Release-Lyrical-Luth.html) LTS is expected soon.
 
-**Note:** it is not yet possible to do `apt release-update` 24.04 -> 26.04 - until 26.04.01 is released, likely in September. Only clean installs supported so far.
+**Note:** it is not yet possible to do `apt release-update` 24.04 -> 26.04 - until 26.04.01 is released, likely in September. Only clean installs are supported so far.
 
 Meanwhile, please visit [HB Robotics Knowledge Base](https://wimblerobotics.github.io/) - star it and [contribute](https://wimblerobotics.github.io/contributing/).
 
@@ -35,7 +35,7 @@ Here is the new repository with the experiment log:
 - https://github.com/slgrobotics/jetson_nano_b01
 
 ### 2026-02-26
-I've been playing with my old Jetson Nano, trying to put it to work on anything AI related. Not much luck, here are my notes:
+I've been playing with my old Jetson Nano, trying to put it to work on anything AI related. Not much luck; here are my notes:
 - https://github.com/slgrobotics/articubot_one/wiki/Ollama-on-Jetson-Nano
 - https://github.com/slgrobotics/articubot_one/wiki/Jetson-Nano:-%22jetson%E2%80%90inference%22-container
 
@@ -78,7 +78,7 @@ Details [here](https://github.com/slgrobotics/slg_bt_plugins). All code checked 
 - Chrome browser "**AI Mode**" is lightning fast and often less hallucinating than ChatGPT.com. It's fun to ask one "*why this won't work*" about another's solution and feed its response back.
 
 It will be interesting if *ChatGPT.com* becomes faster or better on the "Plus" plan - I am on a trial now, will see.
-- P.S.: wow, it is fast and feels even smarter. That's what $20/month do to silicon brains. And we all thought it's more electricity... ;-) 
+- P.S.: wow, it is fast and feels even smarter. That's what $20/month does to silicon brains. And we all thought it's more electricity... ;-) 
 
 ### 2025-12-07
 
@@ -99,7 +99,7 @@ Seggy navigating through a doorway: https://youtu.be/xpDTbzaKAi0
 Added a "slap-on" [Outdoors Localization](https://github.com/slgrobotics/outdoors_loc_nav) package.
 
 It simplifies adding GNSS/Navsat localization to any robot, by launching pre-configured and tuned
-*Navsat Transform* and *EKF (IMU + Odom + GPS)* nodes, plus one of standard localizers (Map Server, SLAM Toolbox, AMCL).
+*Navsat Transform* and *EKF (IMU + Odom + GPS)* nodes, plus one of the standard localizers (Map Server, SLAM Toolbox, AMCL).
 
 ### 2025-11-20
 
@@ -117,29 +117,29 @@ The robot launch files are now split into:
 > - drive launch — everything related to wheels, diff drive, twist_mux, etc.
 > - sensors launch (IMU, LIDAR, others)
 > - localizers launch  (mostly SLAM Toolbox, others optional)
-> - robot launch — pulls all the above together and adds *Nav2* with robot's configuration
+> - robot launch — pulls all the above together and adds *Nav2* with the robot's configuration
 
 Simulation is achieved simply by setting `use_sim_time: true` in the command line (and there is a wrapper for convenience)
 
-RViz2 launches as usual on the Desktop, pulls joystick with it.
+RViz2 launches as usual on the Desktop and pulls the joystick with it.
 
 You can see the results in my [repo](https://github.com/slgrobotics/articubot_one/tree/dev/robots/seggy/launch) 
 
 The retired *Plucky* folder was left untouched for historical reasons, while *Seggy*, *Dragger*, and *Turtle* all received the necessary haircut.
 
-All the above is work (fun) in progress, the dev branch will ultimately be merged into main.
+All the above is work (fun) in progress; the dev branch will ultimately be merged into main.
 
-- I am also trying to make my notes more readable, using GitHub Wiki: https://github.com/slgrobotics/articubot_one/wiki - the sidebar makes huge difference.
+- I am also trying to make my notes more readable, using GitHub Wiki: https://github.com/slgrobotics/articubot_one/wiki - the sidebar makes a huge difference.
 
 - I picked up two [GY-BNO085](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/BNO085%20IMU.md) IMUs and tested them on Seggy—these things are fantastic. Self-calibrating, accurate, and rock-solid reliable. Compared to all the IMUs that caused headaches over the years, these are on a different level.
 
 #### Problems and fixes
-- I had to fork and modify BNO08x driver to publish realistic orientation covariencies
-- Tuned the EKF to properly fuse IMU and wheels odometry
+- I had to fork and modify BNO08x driver to publish realistic orientation covariances
+- Tuned the EKF to properly fuse IMU and wheel odometry
 - I've got more criticism on my improved repo from the Overlords: https://chatgpt.com/s/t_691b90f26e408191b19bfca0c61cc16c
 
 #### Plans
-- there are some Dragger's launch files features that haven't been ported yet (sonars, aerial map, navsat in sim) - that needs work
+- there are some features of Dragger's launch files that haven't been ported yet (sonars, aerial map, navsat in sim) - that needs work
 
 ---------------
 
@@ -185,11 +185,11 @@ Interoperability:
 ### 2025-11-04
 
 #### Status:
-- Create 1 "_Turtle_" now runs on a Raspberry Pi 4, overclocked to 2 GHz. [Documentation](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Create1) has been updated..
+- Create 1 "_Turtle_" now runs on a Raspberry Pi 4, overclocked to 2 GHz. [Documentation](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Create1) has been updated.
 - *articubot_one* code has been cleaned, the _dev_ branch was merged into _main_, and both were tested - everything works.
 Use [_dev_](https://github.com/slgrobotics/articubot_one/tree/dev), as it usually includes a few potentially useful tweaks.
 - Enabling *composition* and *use_intra_process_comms* in Nav2 launch file seems to work fine.
-- [Seggy](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy) is a new reference platform (a.k.a. "guinea pig"). Plucky has been retired (and gratiously donated some of his parts to Seggy).
+- [Seggy](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Seggy) is a new reference platform (a.k.a. "guinea pig"). Plucky has been retired (and graciously donated some of his parts to Seggy).
 - Seggy's BLDC *[Motor wheels](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/MakeYourOwn#bill-of-materials-bom)* are awesome; even with only 60 ticks per revolution from the Hall sensors, control is stable.
 - Both of my [52Pi Power Expansion Boards](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/README-Extra.md#properly-feeding-your-raspberry-pi-5) are working well (one on Seggy and one on a spare RPi 5).
 - Ubuntu [real-time](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/UbuntuRealTime.md) is running reliably — now deployed on Turtle’s RPi 4.

@@ -12,7 +12,7 @@ I noticed that Orientation Covariance data is missing (not published by the *bno
 -------------
 
 #### Question 2:
-I've got the IMU working very well, with covariances published as you suggested. My wheels odometry is also pretty good. Would you suggest any improvements to my EKF parameters, I have them as follows: ```(full text of robots/seggy/config/ekf_odom_params.yaml)```
+I've got the IMU working very well, with covariances published as you suggested. My wheel odometry is also pretty good. Would you suggest any improvements to my EKF parameters? I have them as follows: ```(full text of robots/seggy/config/ekf_odom_params.yaml)```
 
 **A:** https://chatgpt.com/s/t_691b80a57e588191b1528a238588b87a
 
@@ -33,7 +33,7 @@ Let's make a multi-robot version of my *"dragger.launch.py"*
 -------------
 
 #### Question 5:
-For my Seggy robot I have *Nav2 config* file as follows. I properly set `footprint` and `inflation_radius` and the robot works fine and avoid obstacles with good margin. I want to lower that margin so that Seggy can roll through doorways.
+For my Seggy robot I have a *Nav2 config* file as follows. I properly set `footprint` and `inflation_radius` and the robot works fine and avoids obstacles with a good margin. I want to lower that margin so that Seggy can roll through doorways.
 - `<pasted robots/seggy/config/nav2_params.yaml>`
 
 **A:** https://chatgpt.com/s/t_692127cb69908191b67ce0e1df8d9646
@@ -41,7 +41,7 @@ For my Seggy robot I have *Nav2 config* file as follows. I properly set `footpri
 -------------
 
 #### Question 6:
-I am trying to use SLAM Toolbox on my Dragger robot outdoors, with GPS. I have *navsat localizer* working perfectly, with *mapper server* and *empty map*. But when I replace *mapping server* with *SLAM Toolbox*, robot starts jumping as if there are conflicting **TF transforms published**. How can I solve this?
+I am trying to use SLAM Toolbox on my Dragger robot outdoors, with GPS. I have *navsat localizer* working perfectly, with *mapper server* and *empty map*. But when I replace *mapping server* with *SLAM Toolbox*, the robot starts jumping as if there are conflicting **TF transforms published**. How can I solve this?
 - My slam toolbox is launched as follows: `<pasted relevant portion of the file: robots/dragger/launch/dragger.localizers.launch.py>`
 - My slam toolbox parameters file is as follows: `<pasted: robots/dragger/config/mapper_params.yaml>`
 
@@ -57,7 +57,7 @@ I am trying to use SLAM Toolbox on my Dragger robot outdoors, with GPS. I have *
 -------------
 
 #### Question 7:
-My ROS2 robot works with Cartographer fine when only *'use_odometry = true'* is set. But when I enable either *'use_nav_sat'* or *'TRAJECTORY_BUILDER_2D.use_imu_data'* - the map immediately becomes distorted when the robot starts moving. I suspect that Cartographer expects IMU or Navsat data in a reference frame different from ROS2 standard *ENU*. Any ideas how to fix it?
+My ROS2 robot works with Cartographer fine when only *'use_odometry = true'* is set. But when I enable either *'use_nav_sat'* or *'TRAJECTORY_BUILDER_2D.use_imu_data'* - the map immediately becomes distorted when the robot starts moving. I suspect that Cartographer expects IMU or Navsat data in a reference frame different from the ROS2 standard *ENU*. Any ideas how to fix it?
 
 **A:** https://chatgpt.com/s/t_6931ba6e095c8191b2eb13eb2c4dfff6
 
@@ -78,7 +78,7 @@ What would you advise a curious young person today — someone with time, energy
 -------------
 
 #### Question 10:
-Suggest general architecture for a safety system for a wheeled home robot under ROS2. It has an Intel I9 machine and several MCU control boards, a 50 Ah Lithium battery and extra proximity sensors.
+Suggest a general architecture for a safety system for a wheeled home robot under ROS2. It has an Intel I9 machine and several MCU control boards, a 50 Ah Lithium battery and extra proximity sensors.
 
 **A:**
 - https://chatgpt.com/s/t_6951cad96758819185898da13bbf5c6a - general plan
@@ -89,7 +89,7 @@ Suggest general architecture for a safety system for a wheeled home robot under 
 -------------
 
 #### Question 11:
-Help me understand and visualize the following transformations from MPU9250 driver:
+Help me understand and visualize the following transformations from the MPU9250 driver:
 ```
 cfg.transformationMatrix = np.array([[0.0,1.0,0.0],[1.0,0.0,0.0],[0.0,0.0,-1.0]]).astype(np.int16)
 cfg.acc_t_matrix_ned = np.array([[0.0,-1.0,0.0],[-1.0,0.0,0.0],[0.0,0.0,1.0]])
@@ -101,12 +101,12 @@ cfg.mag_t_matrix_ned = np.array([[0.0,-1.0,0.0],[1.0,0.0,0.0],[0.0,0.0,1.0]])
 -------------
 
 #### Question 12:
-I need to run full ROS2 stack on a Mac Mini. Here are requirements:
+I need to run a full ROS2 stack on a Mac Mini. Here are the requirements:
 - It will need to run its native OS while hosting an exact Raspberry Pi Ubuntu 24.04 image in a virtual machine—binaries, possibly even an R/T kernel. Is this feasible? If yes, which Mini models (M1…M4) would work best? Is "Apple silicon" ARM enough for this?
 - I personally don’t need any GUI on my robots—headless operation is perfectly fine. That means Ubuntu Server with ROS 2 Base (Jazzy, for example). But again, binaries.
 - The GPIO and I²C limitations can be addressed by using, for example, Michael Wimble’s Teensy boards and software (especially if ros2_control support is adopted). All sensors and actuators would connect to the MCU controller board.
 - And finally—has anyone actually done this before? Not compiling ROS 2 from source and hacking through the weeds, but using ARM binaries: `apt` installs, updates, the full enchilada?
-Create a very short article researching current state of affairs and highlighting potential problems and solutions.
+Create a very short article researching the current state of affairs and highlighting potential problems and solutions.
 
 **A:** https://chatgpt.com/s/t_698523adff548191a02cdf502a1c82bb
 
@@ -117,7 +117,7 @@ Pure sine wave power inverters: https://www.amazon.com/s?k=12v+pure+sine+wave+in
 -------------
 
 #### Question 13:
-what is the difference between the LLMs and World Models in robotics? do a research and explain in one-page format
+what is the difference between the LLMs and World Models in robotics? do some research and explain in a one-page format
 
 **A:**
 - https://chatgpt.com/s/t_698684e032ac81918397f8395bb401c2
@@ -147,7 +147,7 @@ Don’t ask me how I came up with that question...
 -------------
 
 #### Question 16:
-I have a ROS2 robot that operates outdoors using GPS, Nav2, Behavior trees. I may implement some kind of wandering or patrolling logic. I want to limit its movements to an area that is limited by geofence. Is there a standard package that operates on geofence idea? 
+I have a ROS2 robot that operates outdoors using GPS, Nav2, Behavior trees. I may implement some kind of wandering or patrolling logic. I want to limit its movements to an area that is limited by a geofence. Is there a standard package that operates on the geofence idea? 
 
 **A:**
 - https://chatgpt.com/s/t_69dbc2e8d4488191a7fac822d7587d8d - prior art research, general architecture ideas
@@ -161,7 +161,7 @@ I have a ROS2 robot that operates outdoors using GPS, Nav2, Behavior trees. I ma
 -------------
 
 #### Question 17:
-Is this factually true, when talking about two computers on the LAN, one publishing camera stream, another has several subscribers?
+Is this factually true, when talking about two computers on the LAN, one publishing a camera stream and the other having several subscribers?
 > `"ROS' DDS system will only send the data once even if there are 20 subscribers to the message"`
 
 Once you set `export FASTDDS_BUILTIN_TRANSPORTS=LARGE_DATA` (i.e. use TCP, if I understand correctly) - the streams separate.

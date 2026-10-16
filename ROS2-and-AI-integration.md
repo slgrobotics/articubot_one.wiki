@@ -43,7 +43,7 @@ The architecture utilizes a straightforward client-server setup:
 #### 🛠️ What Does an MCP Server Expose to AI?
 An MCP server serves three core building blocks to an AI model:
 
-* **Resources**: Raw, read-only data data sources that the AI can look at for context (e.g., local files, database logs, API documentation).
+* **Resources**: Raw, read-only data sources that the AI can look at for context (e.g., local files, database logs, API documentation).
 * **Tools**: Executable functions that allow the AI to actively do things (e.g., compile code, write a file, send a Slack message, calculate a budget).
 * **Prompts**: Pre-defined templates or shortcuts that guide how the AI interacts with the tool or frames its questions.
 
@@ -143,7 +143,7 @@ Because the HuskyLens 2 handles all the heavy 6 TOPS AI lifting locally, your ma
 --------------------------------
 ## How HuskyLens 2 built-in MCP server is used
 
-> HuskyLens 2 has an MCP server built-in. How it will be used in this architecture?
+> HuskyLens 2 has an MCP server built-in. How will it be used in this architecture?
 
 Because the HuskyLens 2 has a built-in MCP server, it does not need to pass raw image pixels or data over _I2C/UART_ to a middleman just to talk to an AI. Instead, it becomes a first-class network citizen in your architecture.
 
@@ -218,7 +218,7 @@ With the built-in MCP server on the HuskyLens 2, the sensor handles its own AI c
 --------------------------------
 ## When HuskyLens 2 cannot use its WiFi interface
 
-> What if I don't want to use HuskyLens 2 WiFi, it is connected to I2C, but need to use its MCP Server?
+> What if I don't want to use HuskyLens 2 WiFi and it is connected to I2C, but I need to use its MCP Server?
 
 If you want to keep the HuskyLens 2 isolated from your Wi-Fi network and connected purely via I2C or UART, you can still use its MCP features!
 However, because the built-in MCP server relies on the Wi-Fi module to host its network endpoints, you will need to use a Proxy Architecture. 
@@ -389,7 +389,7 @@ It isn't a general-purpose ROS 2-to-MCP bridge; it is a highly specialized, high
 If we look at how this repository is built, it actually changes the long-term outlook of your specific architecture significantly.
 
 #### Why nav2_mcp_server is Different
-The previous three options (_amazing-ros2-mcp, ros-mcp-server,_ and _ros2-mcp-server_) act as open-ended translation layers. They look at any generic ROS 2 topic, service, or action on your robot and expose them dynamically to an LLM.
+The previous three options (_amazing-ros2-mcp, ros-mcp-server,_ and _ros2-mcp-server_) act as open-ended translation layers. They look at any generic ROS 2 topic, service, or action on your robot and expose it dynamically to an LLM.
 
 In contrast, _nav2_mcp_server_ hardcodes deep, native integration for the Nav2 lifecycle, _costmaps_, and _action servers_. Instead of forcing an LLM to figure out how to manually construct a `nav2_msgs/action/NavigateToPose` goal payload, this server exposes clean, explicitly engineered tools like:
 
@@ -536,7 +536,7 @@ The local Nav2 BT will immediately detect the timeout or costmap obstacle and sa
 --------------------------------
 ## Why an AI should never drive the robot's wheels directly
 
-> Explain to a 5 years old why directly commanding `cmd_vel` by LLM via MCP is a really bad idea.
+> Explain to a 5-year-old why directly commanding `cmd_vel` by LLM via MCP is a really bad idea.
 
 <img alt="robot_puppy_safety" src="https://github.com/user-attachments/assets/a17cfe76-e37b-4957-9ab9-c1f2d0df43df" />
 
