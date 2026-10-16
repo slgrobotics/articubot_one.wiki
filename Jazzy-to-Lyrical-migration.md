@@ -40,13 +40,6 @@ Longer ROS support | Lyrical is an LTS supported through May 2031. | Gives a new
 New simulation baseline | The standard pairing moves from Jazzy + Gazebo Harmonic to Lyrical + Gazebo Jetty. | Useful for newer simulator fixes and features; also requires retesting sensors, bridges, and control plugins.
 ROS improvements | New executor options, Python asyncio support, and better programmatic bag recording/playback. | Helpful when you adopt them; upgrading alone doesn’t enable every benefit.
 
-| Reason | What you gain | How much it matters |
-|---|---|---|
-| Longer OS support | Ubuntu 26.04 standard support runs through May 2031; 24.04 through June 2029. | Useful if this will be your development machine for several years. |
-| Longer ROS support | Lyrical is an LTS supported through May 2031. | Gives a new robot project more time before its next major migration. |
-| New simulation baseline | The standard pairing moves from Jazzy + Gazebo Harmonic to Lyrical + Gazebo Jetty. | Useful for newer simulator fixes and features; also requires retesting sensors, bridges, and control plugins. |
-| ROS improvements | New executor options, Python asyncio support, and better programmatic bag recording/playback. | Helpful when you adopt them; upgrading alone doesn’t enable every benefit. |
-
 **One concrete performance opportunity:** Lyrical documents **10–15% lower CPU use with its new Callback Group Events executor** compared with the conventional executors. That applies to that executor—not a promise that your entire simulation becomes 15% faster.
 
 **The cost for your project is integration work.** You depend on Gazebo sensors, `ros_gz_bridge`, `ros2_control`, Nav2, localization, and camera packages. Changing the OS and ROS distribution means rebuilding dependencies and checking their behavior together. Ubuntu’s `.1` release consolidates early fixes, but it doesn’t certify that whole robotics stack.
