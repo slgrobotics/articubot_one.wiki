@@ -1,5 +1,23 @@
 "*build it as complex as necessary, but as simple, as possible*" - a foundational engineering and design philosophy, often attributed to Albert Einstein's advice.
 
+Contents:
+
+- [Robots Bringup - Wiki](#robots-bringup---wiki)
+- [Here are the ROS2 robots](#here-are-the-ros2-robots)
+  - [Seggy](#seggy)
+  - [Dragger](#dragger)
+  - [Plucky (retired)](#plucky-retired)
+  - [The Venerable Create 1 Turtlebot](#the-venerable-create-1-turtlebot)
+  - ["Make Your Own" robot](#make-your-own-robot)
+- [PX4 Autopilot based robots](#px4-autopilot-based-robots)
+- [How to use this repository](#how-to-use-this-repository)
+  - [1. Just set up a "Clean Machine" to work with the latest ROS2 Lyrical](#1-just-set-up-a-clean-machine-to-work-with-the-latest-ros2-lyrical)
+  - [2. Try my robots in Gazebo simulation, browse the code (no robot hardware needed)](#2-try-my-robots-in-gazebo-simulation-browse-the-code-no-robot-hardware-needed)
+  - [3. Work on your own codebase](#3-work-on-your-own-codebase)
+  - [Found a bug? Want to contribute a fix? Have a question?](#found-a-bug-want-to-contribute-a-fix-have-a-question)
+- [My approach to Hobby Robotics](#my-approach-to-hobby-robotics)
+- [Useful links](#useful-links)
+
 ## Robots Bringup - Wiki
 
 > **Important:** This repository provides educational information for DIY robotics projects, which carry inherent risks, including electrical, battery, and mechanical hazards. **_The author assumes no liability for damages or injuries resulting from the use or misuse of this information_**. Users proceed entirely at their own risk.
