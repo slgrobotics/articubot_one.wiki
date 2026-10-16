@@ -29,7 +29,7 @@ Contents:
 
 ## Upgrading Ubuntu 24.04 to 26.04.1
 
-Here are commands to perform **in-place** upgrade:
+Here are commands to perform an **in-place** upgrade:
 
 **1. Clean up ROS (Jazzy, Kilted...):**
 ```
@@ -63,7 +63,7 @@ df -k
 ```
 
 **6. Run the upgrade:**
-> Use Console, not "headless" ssh login!
+> Use the console, not a "headless" ssh login!
 ```
 sudo do-release-upgrade
 ```
@@ -77,9 +77,9 @@ You may want to clean your machine:
 ```
 sudo apt autoremove
 ```
-In the process the over-zealous *apt* might wipe out your *avahi-daemon*
+In the process, the over-zealous *apt* might wipe out your *avahi-daemon*
 
-Restore it, make sure your machine appears on the LAN by name:
+Restore it to make sure your machine appears on the LAN by name:
 ```
 sudo apt install avahi-daemon
 ```
@@ -97,7 +97,7 @@ See [Tips & Gotchas](#tips--gotchas) below.
 **1. Follow this guide to install ROS2 Lyrical Luth:**
 
 - https://docs.ros.org/en/lyrical/Get-Started/Installation/Ubuntu-Install-Debs.html
-  - Consider using plain default DDS at least at the beginning, it works fine.
+  - Consider using plain default DDS at least at the beginning; it works fine.
   - Don't expect to see your "Lyrical" topics from a "Jazzy" workstation. They are not compatible.
 
 **2. In your project directories run Rosdep:**
@@ -140,7 +140,7 @@ Use `sudo apt clean` and `sudo apt update` if in doubt about your current cache 
 
 ### An unlikely *"kernel reverts to 6.8"* problem
 
-Check your kernel after reboots, it should *always* be 7.0.*:
+Check your kernel after reboots; it should *always* be 7.0.*:
 ```
 ros@seggy:~$ uname -a
 Linux seggy 7.0.0-1020-raspi #20-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep 11 16:02:28 UTC 2026 aarch64 GNU/Linux
@@ -221,7 +221,7 @@ The `robots/seggy/config/nav2_params.yaml`, for example, specifies a new plugin:
 
 ### Sonars .inf problem in Collision Monitor
 
-Sonars and other range sensors normally publish "range: .inf" value when there is "no return (response)" for a beam:
+Sonars and other range sensors normally publish a "range: .inf" value when there is "no return (response)" for a beam:
 ```
 ros2 topic echo /sonar_F_L --once
 
@@ -239,7 +239,7 @@ ros2 topic echo /sonar_F_L --once
 ```
 
 Since Lyrical, Nav2 Collision Monitor rejects these messages, preventing the robot from moving.
-Trace shows numerous messages:
+The trace shows numerous messages:
 ```
 [component_container_mt-20] [ERROR] [...] [collision_monitor]: [sonar_F_L]: Malformed range message. Rejecting...
 [component_container_mt-20] [ERROR] [...] [collision_monitor]: [sonar_F_R]: Malformed range message. Rejecting...
@@ -247,7 +247,7 @@ Trace shows numerous messages:
 
 ROS2 Jazzy didn't have this problem.
 
-See issue and PR for Nav2 codebase:
+See the issue and PR for the Nav2 codebase:
 - https://github.com/ros-navigation/navigation2/issues/6669
 - https://github.com/ros-navigation/navigation2/pull/6670
 
@@ -255,7 +255,7 @@ The PR is back-merged into Lyrical and Jazzy and will soon appear in binaries.
 
 ### The `rviz_attitude_plugin`
 
-The [rviz_attitude_plugin](https://github.com/amgaber95/rviz_attitude_plugin/pull/3) doesn't come in binaries, it needs minor tweaks, so I created a fork:
+The [rviz_attitude_plugin](https://github.com/amgaber95/rviz_attitude_plugin/pull/3) doesn't come in binaries and needs minor tweaks, so I created a fork:
 ```
 cd ~/robot_ws/src
 git clone https://github.com/slgrobotics/rviz_attitude_plugin.git
@@ -331,8 +331,8 @@ The migration does not turn the driver's estimates into measured BMS values.
 
 Only the local `ros_battery_monitoring/battery_state_broadcaster` is excluded
 using `COLCON_IGNORE`. Its modified source is preserved. We keep
-`battery_state_rviz_overlay`: it is a separate package used by the RViz only.
-The obsolete isolated install prefix must also be moved out of `install`,
+`battery_state_rviz_overlay`: it is a separate package used by RViz only.
+The obsolete isolated install prefix must also be moved out of `install`;
 otherwise it can continue to override `/opt/ros/lyrical`.
 
 On the robot, build the updated robot driver and articubot package together, with `serial`
@@ -365,7 +365,7 @@ The adapter:
 
 Using the per-battery output preserves the actual presence flag—including false—and the original metadata strings. The official aggregate output handles these differently and remains available at battery/aggregate_state for diagnostics.
 
-The adapter belongs to *articubot_one* package and runs onboard the real robot alongside the official broadcaster. This keeps existing RViz displays and other battery consumers working.
+The adapter belongs to the *articubot_one* package and runs onboard the real robot alongside the official broadcaster. This keeps existing RViz displays and other battery consumers working.
 
 Gazebo supplies the expected message through *ros_gz_bridge*, so simulation does not use the adapter. All topic names above are relative to the robot namespace.
 
@@ -430,9 +430,9 @@ cd ~/robot_ws
 colcon build
 ros2 launch articubot_one seggy_sim.launch.py
 ```
-- Works on Seggy robot as well with its DFRobot *AI Gesture and Face Detection [Sensor](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/FaceGesture.md)*.
+- Works on the Seggy robot as well with its DFRobot *AI Gesture and Face Detection [Sensor](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/FaceGesture.md)*.
 
-**Testing: live robot and in simulation**
+**Testing: on a live robot and in simulation**
 - Please review [this guide](https://github.com/slgrobotics/slg_bt_plugins/blob/main/test/README.md).
 
 ## Solving Nav2 MPPI crashes on older Intel Core i7 Sandy Bridge CPUs
@@ -441,7 +441,7 @@ If this happens:
 ```
 [ERROR] [component_container_mt-...]: process has died ..., exit code -4, ...
 ```
-The `"-4"` indicates illegal instruction crash, due to incompatible optimization flags in the installed binaries.
+The `"-4"` indicates an illegal instruction crash due to incompatible optimization flags in the installed binaries.
 
 **Problem:** MPPI was compiled with `-mfma`, enabling instructions unsupported by your i7-2600K (or similar) and causing an *“Illegal instruction”* crash.
 
