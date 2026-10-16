@@ -6,7 +6,7 @@
 > - An Ethernet connection is highly recommended. The Raspberry Pi's built-in Wi-Fi isn't your best option during an upgrade.
 
 **Contents:**
-
+- [Why bother upgrading?](#why-bother-upgrading)
 - [Upgrading Ubuntu 24.04 to 26.04.1](#upgrading-ubuntu-2404-to-26041)
 - [Setting up ROS 2 Lyrical Luth](#setting-up-ros-2-lyrical)
 - [Tips & Gotchas](#tips--gotchas)
@@ -25,6 +25,39 @@
 - [Solving Nav2 MPPI crashes on older Intel Core i7 Sandy Bridge CPUs](#solving-nav2-mppi-crashes-on-older-intel-core-i7-sandy-bridge-cpus)
 
 -------------
+
+## Why bother upgrading?
+
+For your robots, the main reasons are a longer support runway and access to newer ROS/Gazebo capabilities.
+
+<details>
+<summary>Click <b>here</b> to see details</summary>
+
+Reason | What you gain | How much it matters
+-- | -- | --
+Longer OS support | Ubuntu 26.04 standard support runs through May 2031; 24.04 through June 2029. | Useful if this will be your development machine for several years.
+Longer ROS support | Lyrical is an LTS supported through May 2031. | Gives a new robot project more time before its next major migration.
+New simulation baseline | The standard pairing moves from Jazzy + Gazebo Harmonic to Lyrical + Gazebo Jetty. | Useful for newer simulator fixes and features; also requires retesting sensors, bridges, and control plugins.
+ROS improvements | New executor options, Python asyncio support, and better programmatic bag recording/playback. | Helpful when you adopt them; upgrading alone doesn’t enable every benefit.
+
+| Reason | What you gain | How much it matters |
+|---|---|---|
+| Longer OS support | Ubuntu 26.04 standard support runs through May 2031; 24.04 through June 2029. | Useful if this will be your development machine for several years. |
+| Longer ROS support | Lyrical is an LTS supported through May 2031. | Gives a new robot project more time before its next major migration. |
+| New simulation baseline | The standard pairing moves from Jazzy + Gazebo Harmonic to Lyrical + Gazebo Jetty. | Useful for newer simulator fixes and features; also requires retesting sensors, bridges, and control plugins. |
+| ROS improvements | New executor options, Python asyncio support, and better programmatic bag recording/playback. | Helpful when you adopt them; upgrading alone doesn’t enable every benefit. |
+
+**One concrete performance opportunity:** Lyrical documents **10–15% lower CPU use with its new Callback Group Events executor** compared with the conventional executors. That applies to that executor—not a promise that your entire simulation becomes 15% faster.
+
+**The cost for your project is integration work.** You depend on Gazebo sensors, `ros_gz_bridge`, `ros2_control`, Nav2, localization, and camera packages. Changing the OS and ROS distribution means rebuilding dependencies and checking their behavior together. Ubuntu’s `.1` release consolidates early fixes, but it doesn’t certify that whole robotics stack.
+
+**Common recommendation:** use *26.04.1 + Lyrical* for a new development installation, while keeping a known-working Jazzy image for the physical robot until simulation, navigation, and hardware drivers pass your checks.
+
+You might encounter bugs - a problem that either distribution can have. Upgrading won’t prevent that class of issue.
+Upgrading might surface hidden bugs that otherwise would remain hidden.
+
+</details>
+
 
 ## Upgrading Ubuntu 24.04 to 26.04.1
 
@@ -98,6 +131,7 @@ See [Tips & Gotchas](#tips--gotchas) below.
 - https://docs.ros.org/en/lyrical/Get-Started/Installation/Ubuntu-Install-Debs.html
   - Consider using plain default DDS at least at the beginning; it works fine.
   - Don't expect to see your "Lyrical" topics from a "Jazzy" workstation. They are not compatible.
+  - Starting with this release, you no longer need to manage a separate Gazebo repository; **Gazebo Jetty** is directly included as part of the official ROS *vendor packages*. Installing the desktop suite `ros-lyrical-desktop` will automatically install *Gazebo Jetty* on your system.
 
 **2. In your project directories run Rosdep:**
 ```
