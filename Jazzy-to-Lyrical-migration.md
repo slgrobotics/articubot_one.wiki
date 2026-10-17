@@ -14,6 +14,7 @@
   - [An unlikely "kernel reverts to 6.8" problem](#an-unlikely-kernel-reverts-to-68-problem)
   - [RViz blinking fix](#rviz-blinking-fix)
   - [Fixing RQT](#fixing-rqt)
+  - [Optional: Using *Zenoh* for ROS 2 communication](#optional-using-zenoh-for-ros-2-communication)
 - [ROS Lyrical Breaking Changes](#ros-lyrical-breaking-changes)
   - [CMakefile changes](#cmakefile-changes)
   - [New Nav2 Follower motion_model plugin](#new-nav2-follower-motion_model-plugin)
@@ -189,6 +190,34 @@ export QT_ENABLE_HIGHDPI_SCALING=0
 ```
 export QT_QPA_PLATFORM=xcb
 ```
+
+### Optional: Using *Zenoh* for ROS 2 communication
+
+Install the *Zenoh middleware* on both the workstation and the robot:
+```bash
+sudo apt install ros-lyrical-rmw-zenoh-cpp
+```
+
+Select *Zenoh* in each terminal used to run ROS 2:
+```bash
+export RMW_IMPLEMENTATION=rmw_zenoh_cpp
+```
+
+Start the *Zenoh router* on the workstation and leave it running:
+```bash
+ros2 run rmw_zenoh_cpp rmw_zenohd
+```
+> *Zenoh* supports multiple interconnected routers and configurations without a router. 
+> ROS 2’s default Zenoh configuration expects a local router.
+
+A single Zenoh router can serve both the workstation and the robot. Run it on either machine and configure nodes on the other machine to connect to its IP address.
+
+By default, ROS 2 nodes connect to a router running **on the same machine**. To use the workstation’s router from the robot, set the following variable before launching the robot’s ROS 2 nodes. Replace `x.x.x.x` with your workstation’s IP address:
+```bash
+export ZENOH_CONFIG_OVERRIDE='mode="client";connect/endpoints=["tcp/x.x.x.x:7447"]'
+```
+
+Set this variable before launching ROS 2 nodes on the robot.
 
 ## ROS Lyrical Breaking Changes
 
