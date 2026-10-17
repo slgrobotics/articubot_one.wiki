@@ -7,7 +7,7 @@
 - [Components used](#components-used)
   - [Using ChatGPT Desktop and other LLM options](#using-chatgpt-desktop-and-other-llm-options)
 - [Installation](#installation)
-- [Running Rosbridge and MCP Server on Seggy](#running-rosbridge-and-mcp-server-on-seggy)
+- [Running Rosbridge and MCP Server on Seggy](#rosbridge-startup)
 - [Querying MCP Server for its capabilities as a ROS2 "tool"](#querying-mcp-server-for-its-capabilities-as-a-ros2-tool)
 - [Querying HuskyLens 2 built-in MCP server](#querying-huskylens-2-built-in-mcp-server)
 - [Using HuskyLens 2 I2C interface](#using-huskylens-2-i2c-interface)
@@ -148,6 +148,8 @@ cd ros-mcp-server/
 uv sync
 uv run server.py --help
 ```
+
+<a name="rosbridge-startup"></a>
 
 ### Running Rosbridge and MCP Server on Seggy
 
