@@ -58,39 +58,39 @@ Upgrading might surface hidden bugs that otherwise would remain hidden.
 Here are commands to perform an **in-place** upgrade:
 
 **1. Clean up ROS (Jazzy, Kilted...):**
-```
+```bash
 sudo apt update &&  sudo apt upgrade
 sudo apt purge "^ros-jazzy-.*" -y
 ```
 
 **2. Clean up build tools:**
-```
+```bash
 sudo apt remove python3-colcon* python3-catkin*
 sudo apt autoremove --purge -y
 ```
 
 **3. Remove ROS sources used by `apt`:**
-```
+```bash
 cd /etc/apt/sources.list.d
 sudo rm ros2.list 
 sudo apt update && sudo apt upgrade
 ```
 
 **4. Clean up your `.bashrc`:**
-```
+```bash
 cd
 vi .bashrc
 ```
 
 **5. Final checks:**
-```
+```bash
 lsb_release -a
 df -k
 ```
 
 **6. Run the upgrade:**
 > Use the console, not a "headless" ssh login!
-```
+```bash
 sudo do-release-upgrade
 ```
 - It will take a while
@@ -100,13 +100,13 @@ sudo do-release-upgrade
 **After the upgrade**
 
 You may want to clean your machine:
-```
+```bash
 sudo apt autoremove
 ```
 In the process, the over-zealous *apt* might wipe out your *avahi-daemon*
 
 Restore it to make sure your machine appears on the LAN by name:
-```
+```bash
 sudo apt install avahi-daemon
 ```
 See [Tips & Gotchas](#tips--gotchas) below.
@@ -128,7 +128,7 @@ See [Tips & Gotchas](#tips--gotchas) below.
   - Starting with this release, you no longer need to manage a separate Gazebo repository; **Gazebo Jetty** is directly included as part of the official ROS *vendor packages*. Installing the desktop suite `ros-lyrical-desktop` will automatically install *Gazebo Jetty* on your system.
 
 **2. In your project directories run Rosdep:**
-```
+```bash
 cd ~/robot_ws
 rm -rf install/ build/ log/
 source /opt/ros/$ROS_DISTRO/setup.bash
@@ -139,18 +139,18 @@ rosdep install --from-paths src --ignore-src -r -y
 This might take a while, as all dependencies are pulled.
 
 > **Tip:** you can always check which dependencies are not met:
-> ```
+> ```bash
 > cd ~/robot_ws
 > rosdep check --from-paths src --ignore-src --rosdistro lyrical
 > ```
 
 If you use GPS, install the generic driver package:
-```
+```bash
 sudo apt install ros-${ROS_DISTRO}-nmea-navsat-driver
 ```
 
 **3. Now you can build your packages:**
-```
+```bash
 colcon build
 ```
 
@@ -168,12 +168,12 @@ Use `sudo apt clean` and `sudo apt update` if in doubt about your current cache 
 ### An unlikely *"kernel reverts to 6.8"* problem
 
 Check your kernel after reboots; it should *always* be 7.0.*:
-```
+```bash
 ros@seggy:~$ uname -a
 Linux seggy 7.0.0-1020-raspi #20-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep 11 16:02:28 UTC 2026 aarch64 GNU/Linux
 ```
 If you start seeing "Linux seggy 6.8.0-1065-raspi..." - here is a brute force fix:
-```
+```bash
 sudo apt install --reinstall \
     linux-image-7.0.0-1020-raspi \
     linux-raspi \
@@ -183,11 +183,11 @@ sudo apt install --reinstall \
 - **Fix:** Reinstalling the kernel and boot-management packages resolved the issue. This likely regenerated the boot assets and reset the kernel upgrade process, allowing Linux 7.0 to boot successfully.
 
 ### RViz blinking fix:
-```
+```bash
 export QT_ENABLE_HIGHDPI_SCALING=0
 ```
 ### Fixing RQT:
-```
+```bash
 export QT_QPA_PLATFORM=xcb
 ```
 
@@ -277,7 +277,7 @@ The `robots/seggy/config/nav2_params.yaml` file, for example, specifies a new pl
 ### Sonars .inf problem in Collision Monitor
 
 Sonars and other range sensors normally publish a "range: .inf" value when there is "no return (response)" for a beam:
-```
+```bash
 ros2 topic echo /sonar_F_L --once
 
 	header:
@@ -311,7 +311,7 @@ The PR is back-merged into Lyrical and Jazzy and will soon appear in binaries.
 ### The `rviz_attitude_plugin`
 
 The [rviz_attitude_plugin](https://github.com/amgaber95/rviz_attitude_plugin/pull/3) doesn't come in binaries and needs minor tweaks, so I created a fork:
-```
+```bash
 cd ~/robot_ws/src
 git clone https://github.com/slgrobotics/rviz_attitude_plugin.git
 
@@ -323,7 +323,7 @@ sudo apt-get install -y qt6-base-dev
 ### DepthAI 2.x / 3.x incompatibility
 
 Support for OAK-D cameras is installed with:
-```
+```bash
 sudo apt install ros-${ROS_DISTRO}-depthai-ros
     Installing:                     
       ros-lyrical-depthai-ros
@@ -480,7 +480,7 @@ ROS 2 Lyrical migration
 - Corrected outdated descriptions.
 - Both packages build successfully; default-mode, subscription-mode, and Seggy control-flow tests pass.
 - Full Nav2 simulation confirmed in Seggy simulation:
-```
+```bash
 cd ~/robot_ws
 colcon build
 ros2 launch articubot_one seggy_sim.launch.py
@@ -503,18 +503,18 @@ The `"-4"` indicates an illegal instruction crash due to incompatible optimizati
 **Solution:** Removing `-mfma` and rebuilding MPPI for Sandy Bridge fixed it. No Nav2 YAML changes were needed.
 
 Check your CPU:
-```
+```bash
 lscpu | grep -E 'Model name|Flags'
 ```
 
 Check the installation path and version of the package installed through apt:
-```
+```bash
 ros2 pkg prefix nav2_mppi_controller
 apt-cache policy ros-lyrical-nav2-mppi-controller
 ```
 
 Here is how to build `nav2_mppi_controller` locally without `-mfma` optimization:
-```
+```bash
 mkdir -p ~/nav2_compat_ws/src
 cd ~/nav2_compat_ws/src
 
@@ -552,7 +552,7 @@ ros2 pkg prefix nav2_mppi_controller
 ```
 
 Now you can run your robot simulation on an old workstation, and Nav2 should not crash with the `"-4"`:
-```
+```bash
 cd ~/robot_ws
 colcon build; ros2 launch articubot_one fido_sim.launch.py
 ```
