@@ -11,7 +11,7 @@
 - [Querying MCP Server for its capabilities as a ROS2 "tool"](#querying-mcp-server-for-its-capabilities-as-a-ros2-tool)
 - [Querying HuskyLens 2 built-in MCP server](#querying-huskylens-2-built-in-mcp-server)
 - [Using HuskyLens 2 I2C interface](#using-huskylens-2-i2c-interface)
-  - [Create script:](#create-script)
+  - [Create script](#create-script)
 - [Exploring examples](#exploring-examples)
 
 -------------

@@ -5,12 +5,12 @@
 - [Installation](#installation)
 - [Running Gazebo simulation (dev branch)](#running-gazebo-simulation-dev-branch)
 - [On Seggy robot - indoors (dev branch)](#on-seggy-robot---indoors-dev-branch)
-  - [Quick Topics Check:](#quick-topics-check)
-  - [Running GUI on the Dev machine:](#running-gui-on-the-dev-machine)
+  - [Quick Topics Check](#quick-topics-check)
+  - [Running GUI on the Dev machine](#running-gui-on-the-dev-machine)
 - [On Dragger robot - outdoors (dev branch)](#on-dragger-robot---outdoors-dev-branch)
   - [Option 1: using OAK-D Lite](#option-1-using-oak-d-lite)
   - [Option 2: using Dual cameras](#option-2-using-dual-cameras)
-    - [Quick Topics Check:](#quick-topics-check-1)
+    - [Quick Topics Check](#quick-topics-check-1)
 - [RTAB-Map ROS2 and Nav2 Integration (AI generated notes)](#rtab-map-ros2-and-nav2-integration-ai-generated-notes)
   - [Overall Architecture](#overall-architecture)
   - [During Mapping](#during-mapping)
@@ -21,7 +21,7 @@
   - [Localization Workflow](#localization-workflow)
   - [Advantages over SLAM Toolbox](#advantages-over-slam-toolbox)
   - [Recommended Architecture](#recommended-architecture)
-- [Useful links:](#useful-links)
+- [Useful links](#useful-links)
 
 -------------
 
