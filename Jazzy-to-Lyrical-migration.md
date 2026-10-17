@@ -193,6 +193,34 @@ export QT_QPA_PLATFORM=xcb
 
 ### Optional: Using *Zenoh* for ROS 2 communication
 
+<details>
+<summary>Why bother? Click <b>here</b> to see why</summary>
+
+---------------------
+
+> For your robots, the main reason to try Zenoh is simpler communication between the robot and workstation—especially over Wi-Fi.
+>
+> - **Predictable connections:** explicitly connect to a router’s IP address instead of relying on multicast discovery.
+> This avoids a common source of trouble with Wi-Fi, containers, and network configuration:
+> [ROS 2 Zenoh design](https://github.com/ros2/rmw_zenoh/blob/rolling/docs/design.md)
+> - **Potential performance gains:** Zenoh offers a lighter alternative to DDS, but the benefit depends on your topics, message sizes,
+> and network. It isn’t an automatic speed upgrade.
+> [ROS 2 middleware overview](https://docs.ros.org/en/ros2_documentation/kilted/Concepts/Intermediate/About-Different-Middleware-Vendors.html)
+> - **Little application work:** switching the RMW generally lets you keep your existing ROS 2 publishers, subscribers, and navigation code.
+> [Implementation overview](https://github.com/ros2/rmw_zenoh)
+>
+> The trade-offs are router configuration and operation, plus middleware compatibility: your workstation’s RViz and
+> the robot’s nodes need compatible communication settings; Zenoh nodes don’t directly communicate with DDS nodes.
+> [Interoperability notes](https://github.com/ros2/rmw_zenoh#interoperability)
+>
+> You may try it if discovery is unreliable or camera/point-cloud delivery causes problems.
+> **If DDS already works reliably, there’s no pressing reason to switch.** Compare the same workload before committing;
+> Zenoh won’t fix an overloaded Wi-Fi link.
+
+---------------------
+
+</details>
+
 Install the *Zenoh middleware* on both the workstation and the robot:
 ```bash
 sudo apt install ros-lyrical-rmw-zenoh-cpp
