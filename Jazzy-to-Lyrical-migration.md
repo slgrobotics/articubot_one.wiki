@@ -21,6 +21,7 @@
   - [Sonars .inf problem in Collision Monitor](#sonars-inf-problem-in-collision-monitor)
   - [The rviz_attitude_plugin](#the-rviz_attitude_plugin)
   - [DepthAI 2.x / 3.x incompatibility](#depthai-2x--3x-incompatibility)
+  - [Cartographer port](#cartographer-port)
 - [Battery monitoring with the official ROS 2 Lyrical broadcaster](#battery-monitoring)
 - [Behavior trees](#behavior-trees)
 - [Solving Nav2 MPPI crashes on older Intel Core i7 Sandy Bridge CPUs](#solving-nav2-mppi-crashes-on-older-intel-core-i7-sandy-bridge-cpus)
@@ -365,6 +366,17 @@ The old *Jazzy* DepthAI 2.x version is now replaced by:
 - `depthai_bridge`: 3.4.0
 
 This issue is under investigation.
+
+### Cartographer port
+
+For the (secret) fan club of ROS2 Cartographer, here is a treat:
+
+- https://github.com/slgrobotics/cartographer_ros/blob/lyrical/README_Lyrical.md
+- https://github.com/ros2/cartographer_ros/pull/87
+
+> Rule #1: don't tell anybody you use Cartographer
+
+
 
 ------------------------------------------
 
