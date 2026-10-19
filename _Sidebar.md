@@ -60,6 +60,8 @@
       * [Arduino Sketchbook](https://github.com/slgrobotics/Misc/tree/master/Arduino/Sketchbook)
       * [libcreate](https://github.com/slgrobotics/libcreate) - Roombas interface
       * [outdoors_loc_nav](https://github.com/slgrobotics/outdoors_loc_nav)
+      * [cartographer](https://github.com/slgrobotics/cartographer)
+      * [cartographer_ros](https://github.com/slgrobotics/cartographer_ros) see [README](https://github.com/slgrobotics/cartographer_ros/blob/lyrical/README_Lyrical.md)
       * [ros_battery_monitoring](https://github.com/slgrobotics/ros_battery_monitoring)
       * [slg_bt_plugins](https://github.com/slgrobotics/slg_bt_plugins) - Behavior Trees 
     * Sensors
