@@ -4,6 +4,11 @@
 > - When upgrading a *headless* Raspberry Pi, connect a keyboard and monitor.
 > A mouse is also needed if you're running the Desktop version of Ubuntu.
 > - An Ethernet connection is highly recommended. The Raspberry Pi's built-in Wi-Fi isn't your best option during an upgrade.
+------------------------
+
+_"It takes all the running you can do, to keep in the same place. If you want to get somewhere else, you must run at least twice as fast as that!"_ - Alice in Wonderland
+
+------------------------
 
 **Contents:**
 - [Why bother upgrading?](#why-bother-upgrading)
