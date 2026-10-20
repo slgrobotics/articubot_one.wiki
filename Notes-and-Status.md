@@ -215,8 +215,7 @@ Use [_dev_](https://github.com/slgrobotics/articubot_one/tree/dev), as it usuall
 
 </details>
 
-- _“…but it’s no use going back to yesterday, because I was a different person then.”_ `Lewis Carroll, Alice’s Adventures in Wonderland`
-
+_“…but it’s no use going back to yesterday, because I was a different person then.”_ - Lewis Carroll, Alice’s Adventures in Wonderland
 
 ----------------
 
