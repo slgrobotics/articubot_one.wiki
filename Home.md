@@ -9,7 +9,7 @@
   - [Dragger](#dragger)
   - [Plucky (retired)](#plucky-retired)
   - [The Venerable Create 1 Turtlebot](#the-venerable-create-1-turtlebot)
-  - **["Make Your Own" robot](#make-your-own-robot)**
+  - **["Make Your Own" robot](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/MakeYourOwn/README.md)**
 - [PX4 Autopilot based robots](#px4-autopilot-based-robots)
 - [How to use this repository](#how-to-use-this-repository)
   - [1. Just set up a "Clean Machine" to work with the latest ROS2 Lyrical](#1-just-set-up-a-clean-machine-to-work-with-the-latest-ros2-lyrical)
