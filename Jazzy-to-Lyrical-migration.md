@@ -198,6 +198,30 @@ export QT_ENABLE_HIGHDPI_SCALING=0
 export QT_QPA_PLATFORM=xcb
 ```
 
+### *Chrony* for time synchronization
+
+In Ubuntu 26.04.1, time synchronization is handled by **Chrony by default**, which connects to Ubuntu's secure Network Time Protocol (NTP) pools using Network Time Security (NTS) for cryptographic authentication.
+
+Check if it works properly:
+```
+sudo systemctl status chronyd
+```
+
+Raspberry Pi, Nvidia Jetson, or similar single-board computer (SBC) usually lack a hardware RTC battery. When powered off, they lose track of time entirely and default back to the last known timestamp or a hardcoded build date until the internet reconnects.
+This sudden time jump causes issues with running ROS nodes.
+
+To verify that your Raspberry Pi's clock is fully synchronized with the NTP servers, you can use the chronyc tracking command:
+```
+chronyc tracking
+```
+
+For example, `System time : 0.000113434 seconds fast of NTP time` means that my Raspberry Pi's clock is currently ahead by 0.11 milliseconds. 
+
+```
+timedatectl
+```
+
+
 ### Optional: Using *Zenoh* for ROS 2 communication
 
 <details>
