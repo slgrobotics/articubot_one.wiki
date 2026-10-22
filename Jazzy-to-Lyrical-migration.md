@@ -20,6 +20,7 @@
   - [An unlikely "kernel reverts to 6.8" problem](#an-unlikely-kernel-reverts-to-68-problem)
   - [RViz blinking fix](#rviz-blinking-fix)
   - [Fixing RQT](#fixing-rqt)
+  - [Chrony for time synchronization](#chrony-for-time-synchronization)
   - [Optional: Using *Zenoh* for ROS 2 communication](#optional-using-zenoh-for-ros-2-communication)
 - [ROS Lyrical Breaking Changes](#ros-lyrical-breaking-changes)
   - [CMakefile changes](#cmakefile-changes)
@@ -217,9 +218,18 @@ chronyc tracking
 
 For example, `System time : 0.000113434 seconds fast of NTP time` means that my Raspberry Pi's clock is currently ahead by 0.11 milliseconds. 
 
+Other useful checks:
 ```
 timedatectl
+   ...
+   System clock synchronized: yes
+                 NTP service: active
+
+chronyc sources
+chronyc sourcestats
 ```
+
+To make time synchronization more precise and robust, set up a [local NTP server](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/README-Extra.md#optional-time-sync-using-chrony).
 
 
 ### Optional: Using *Zenoh* for ROS 2 communication
