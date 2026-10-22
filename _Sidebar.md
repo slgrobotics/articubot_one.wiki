@@ -11,6 +11,7 @@
       * [[Properly feeding your RPi-5|Properly-feeding-your-Raspberry-Pi-5]]
       * [Installation](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/README.md)
       * [Persistent USB](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/PersistentUSB.md)
+      * [Time-sync using chrony](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/README-Extra.md#optional-time-sync-using-chrony)
       * [Extra Steps](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/README-Extra.md)
       * [RealTime Kernel](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/UbuntuRealTime.md)
       * [Graceful Shutdown](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Ubuntu-RPi/GracefulShutdown.md)
