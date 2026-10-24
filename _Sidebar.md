@@ -64,7 +64,8 @@
       * [cartographer](https://github.com/slgrobotics/cartographer)
       * [cartographer_ros](https://github.com/slgrobotics/cartographer_ros) see [README](https://github.com/slgrobotics/cartographer_ros/blob/lyrical/README_Lyrical.md)
       * [ros_battery_monitoring](https://github.com/slgrobotics/ros_battery_monitoring)
-      * [slg_bt_plugins](https://github.com/slgrobotics/slg_bt_plugins) - Behavior Trees 
+      * [slg_bt_plugins](https://github.com/slgrobotics/slg_bt_plugins) - Behavior Trees
+      * [rviz_satellite](https://github.com/slgrobotics/rviz_satellite) - Aerial map fixes
     * Sensors
       * [ldlidar_sl_ros2](https://github.com/slgrobotics/ldlidar_sl_ros2)
       * [xv_11_driver](https://github.com/slgrobotics/xv_11_driver)
