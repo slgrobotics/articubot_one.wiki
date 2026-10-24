@@ -377,6 +377,8 @@ See the issue and PR for the Nav2 codebase:
 
 The PR is back-merged into Lyrical and Jazzy and will soon appear in binaries.
 
+Keep in mind that the official [Nav2 Lyrical branch](https://github.com/ros-navigation/navigation2/tree/lyrical) is updated almost daily, so consider building it from source and keeping it up to date.
+
 ### The `rviz_attitude_plugin`
 
 The [rviz_attitude_plugin](https://github.com/amgaber95/rviz_attitude_plugin/pull/3) doesn't come in binaries and needs minor tweaks, so I created a fork:
