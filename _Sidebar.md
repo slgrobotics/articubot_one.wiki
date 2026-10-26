@@ -100,6 +100,7 @@
     * [ROS2: image inference on Nano](https://github.com/slgrobotics/ros2_jetson_nano_inference)
   * Random Notes
     * [[Conversations with Overlords|Conversations-with-Overlords]]
+    * [[The AI / Embodiments Interface|The-AI---Embodiments-Interface]]
     * [Behavior Trees in Nav2](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README-BT.md)
     * [[Behavior Tree for Gesture and Face Detection Sensor|Behavior-Tree-for-Gesture-and-Face-Detection-Sensor]]
     * [Husarnet Global VPN](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README-Husarnet.md)
