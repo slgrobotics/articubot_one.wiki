@@ -90,7 +90,7 @@
     * [Path Planner](https://github.com/slgrobotics/path_planner/blob/main/README.md)
   * AI and Docker
     * [[ROS2/Nav2 and AI|ROS2-and-AI-integration]] - MCP Server
-    * [[ROS2 and AI Experiments|ROS2-and-AI-Experiments]]
+    * [[ROS2/MCP and AI Experiments|ROS2-and-AI-Experiments]]
     * [[Trying Depth Anything V2|Depth-Anything-V2]]
     * [[Docker on a Desktop|Docker-on-a-Desktop]]
     * [[Ollama-in-Docker - isolated|Ollama-in-Docker-‐-isolated]]
