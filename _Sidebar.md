@@ -59,6 +59,7 @@
       * [diffdrive_arduino](https://github.com/slgrobotics/diffdrive_arduino)
       * [ros_arduino_bridge](https://github.com/slgrobotics/ros_arduino_bridge)
       * [Arduino Sketchbook](https://github.com/slgrobotics/Misc/tree/master/Arduino/Sketchbook)
+      * [create_robot](https://github.com/slgrobotics/create_robot.git) - Roomba Driver
       * [libcreate](https://github.com/slgrobotics/libcreate) - Roombas interface
       * [outdoors_loc_nav](https://github.com/slgrobotics/outdoors_loc_nav)
       * [cartographer](https://github.com/slgrobotics/cartographer)
