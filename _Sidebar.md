@@ -84,6 +84,7 @@
       * [image_to_3d](https://github.com/slgrobotics/image_to_3d)
     * Other
       * [wifi_logger_visualizer](https://github.com/slgrobotics/wifi_logger_visualizer)
+      * [map_orientation_saver](https://github.com/slgrobotics/map_orientation_saver)
   * Lawnmowers (under PX4 Autopilot)
     * [Crazed Rhino (retired)](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Lawnmower/CrazedRhino.md)
     * [GrassRoamer](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Lawnmower/README.md)
