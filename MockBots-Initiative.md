@@ -4,7 +4,10 @@
 
 - [MockBots and the articubot_one Codebase](#mockbots-and-the-articubot_one-codebase)
 - [Why bother?](#why-bother)
-- [How to start](#how-to-start)
+- [How to start - Lyrical challenge](#how-to-start---lyrical-challenge)
+  - [Prerequisites](#prerequisites)
+  - [ROS2 Lyrical installation](#ros2-lyrical-installation)
+  - [Set up the robot](#set-up-the-robot)
 
 -------------
 
@@ -42,13 +45,13 @@ Turtle and especially Seggy feature custom Behavior Trees — a powerful tool yo
 
 ## How to start - Lyrical challenge
 
-Here is a quick no-nonsense guide to get your Roomba based MockBot to speed.
+Here is a quick no-nonsense guide to get your Roomba-based MockBot up to speed.
 
 ### Prerequisites
-- you have a Roomba based robot with a LIDAR and IMU
+- you have a Roomba-based robot with a LIDAR and an IMU
 - it is driven by a Raspberry Pi 4 or 5
 - your Workstation can run Ubuntu 26.04.1 and ROS2 Lyrical Luth (dual boot maybe?)
-- you want to find yourself running a Nav2 capable robot with the latest ROS2 LTS
+- you want to find yourself running a Nav2-capable robot with the latest ROS2 LTS
 
 It takes less than a day.
 
@@ -58,43 +61,43 @@ You have to run Ubuntu 26.04.1 on both your workstation and your robot's Pi.
 
 #### The Workstation
 
-- the Workstation, obviously, has a Desktop version, I prefer Server version for the Pi
+- the Workstation, obviously, has a Desktop version; I prefer the Server version for the Pi
 - if your current Ubuntu 24.04 workstation has plenty of disk space, you can:
-  - use `gparted` to shrink existing partition and allocate a new one for 26.04 OS
+  - use `gparted` to shrink an existing partition and allocate a new one for the 26.04 OS
   - install Ubuntu 26 on the new partition
 - or, take the red pill and just `do-release-upgrade` on your current system.
 - install ROS2 Lyrical - instructions here. Obviously, the Desktop version.
 
 #### The robot's Pi
 - have a 16 or 32 GB SD Card ready.
-- hook your Pi to a monitor, keyboard, Ethernet and power supply - not battery.
+- hook your Pi up to a monitor, keyboard, Ethernet and a power supply - not a battery.
 - use Raspberry Pi Imager
-  - choose device - Raspberry Pi 4 or 5
-  - choose "Other general purpose OS" -> Ubuntu -> Ubuntu Server 26.04.1 (64-bit) **NOT** the 26.10 !
-  - the imager lets you customize the OS - fill the form, set the name and WiFi credentials. User "ros" sounds right.
+  - choose the device - Raspberry Pi 4 or 5
+  - choose "Other general purpose OS" -> Ubuntu -> Ubuntu Server 26.04.1 (64-bit) **NOT** 26.10!
+  - the imager lets you customize the OS - fill out the form, set the name and WiFi credentials. User "ros" sounds right.
 
 After booting for the first time:
 - the Pi boots with LAN disabled and WiFi down. You need your monitor and keyboard.
-- set the LAN, reboot, wait.
+- set up the LAN, reboot, wait.
   - if all goes right you will be able to ping around and the `unattended upgrade` will do its job.
   - use `ps -ef | grep apt` to monitor it
   - when it finishes, do `sudo apt install avahi-daemon` to be recognized by name on the LAN ("turtle.local" in my case)
   - reboot. You should be able to `ssh` into the Pi.
-- with the SSH working it is good time to set/check bells and whistles - chrony, WiFi, overclock (Pi4) etc.
+- with SSH working, it is a good time to set/check bells and whistles - chrony, WiFi, overclocking (Pi4) etc.
 - install ROS2 Lyrical - instructions here. Match your OS - Desktop or Base version.
 - verify that your `/dev/ttyUSB*` and `i2detect -y 1` show your base, LIDAR and IMU
 
 ### Set up the robot
 
-Now, when you have your Workstation and Pi on ROS2 Lyrical - let's set up the sim and the robot.
+Now that you have your Workstation and Pi on ROS2 Lyrical, let's set up the sim and the robot.
 
 #### The Workstation
 
-We want to rush to the point when we have a simulated Turtle running - and prepare to run properly configured RViz to monitor your real robot.
+We want to rush to the point where we have a simulated Turtle running - and prepare to run properly configured RViz to monitor your real robot.
 
 Here are the steps:
 - clone and compile the *"bare sim & RViz minimum"*
-- configure your joystick (preferrably, a Microsoft Xbox 360 Wireless Controller or Logitech G F710 Wireless Gamepad, but any Joystick can be configured) 
+- configure your joystick (preferably, a Microsoft Xbox 360 Wireless Controller or Logitech G F710 Wireless Gamepad, but any Joystick can be configured) 
 
 #### The robot's Pi
 
