@@ -53,13 +53,11 @@ Here is a quick no-nonsense guide to get your Roomba-based MockBot up to speed.
 - your Workstation can run Ubuntu 26.04.1 and ROS2 Lyrical Luth (dual boot maybe?)
 - you want to find yourself running a Nav2-capable robot with the latest ROS2 LTS
 
-It takes less than a day.
-
-### ROS2 Lyrical installation
-
 You have to run Ubuntu 26.04.1 on both your workstation and your robot's Pi.
 
-#### The Workstation
+### The Workstation
+
+#### ROS2 Lyrical installation
 
 - the Workstation, obviously, has a Desktop version; I prefer the Server version for the Pi
 - if your current Ubuntu 24.04 workstation has plenty of disk space, you can:
@@ -67,6 +65,10 @@ You have to run Ubuntu 26.04.1 on both your workstation and your robot's Pi.
   - install Ubuntu 26 on the new partition from a flash drive
 - or, take the red pill and just `do-release-upgrade` on your current 24.04 system.
 - install ROS2 Lyrical - instructions here. Obviously, the Desktop version.
+
+#### Running Turtle sim
+
+Let's run Turtle sim on the workstation as a readiness test of the environment.
 
 Initialize *rosdep* once if you haven't done it before:
 ```bash
@@ -116,7 +118,8 @@ cd ~/robot_ws
 ./sim.sh
 ```
 
-#### The robot's Pi
+### The robot's Pi
+
 - have a 16 or 32 GB SD Card ready.
 - hook your Pi up to a monitor, keyboard, Ethernet and a power supply - not a battery.
 - use Raspberry Pi Imager
@@ -135,9 +138,9 @@ After booting for the first time:
 - install ROS2 Lyrical - instructions here. Match your OS - Desktop or Base version.
 - verify that your `/dev/ttyUSB*` and `i2detect -y 1` show your base, LIDAR and IMU
 
-### Set up the robot
+### Set up your robot
 
-Now that you have your Workstation and Pi on ROS2 Lyrical, let's set up the sim and the robot.
+Now that you have your Workstation and Pi on ROS2 Lyrical, let's set up your robot.
 
 You may need to install Nav2 packages, if they are missing:
 ```
@@ -210,6 +213,8 @@ On the Workstation - run the RViz2 and Joystick:
 cd ~/robot_ws
 ./rviz.sh
 ```
+
+You should be able to control to with the joystick and set goals for Nav2
 
 #### The Workstation
 
