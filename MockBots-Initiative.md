@@ -57,9 +57,16 @@ You have to run Ubuntu 26.04.1 on both your workstation and your robot's Pi.
 
 ### The Workstation
 
+We want to rush to the point where we have a simulated Turtle running - and prepare to run properly configured RViz to monitor your real robot.
+
+Here are the steps:
+- clone and build the *"bare sim & RViz minimum"* 
+- configure your joystick (preferably, a Microsoft Xbox 360 Wireless Controller or Logitech G F710 Wireless Gamepad, but any Joystick can be configured)
+- try the Gazebo simulation to make sure everything works on this side.
+
 #### ROS2 Lyrical installation
 
-- the Workstation, obviously, has a Desktop version; I prefer the Server version for the Pi
+- the Workstation, obviously, needs a Desktop version; I prefer the Server version for the Pi
 - if your current Ubuntu 24.04 workstation has plenty of disk space, you can:
   - use `gparted` to shrink an existing partition and allocate a new one for the 26.04 OS
   - install Ubuntu 26 on the new partition from a flash drive
@@ -118,6 +125,8 @@ cd ~/robot_ws
 ./sim.sh
 ```
 
+If your joystick / gamepad needs configuring, follow [this guide](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/Joystick.md).
+
 ### The robot's Pi
 
 - have a 16 or 32 GB SD Card ready.
@@ -141,6 +150,7 @@ After booting for the first time:
 ### Set up your robot
 
 Now that you have your Workstation and Pi on ROS2 Lyrical, let's set up your robot.
+This is not much different from the workstation's setup. You just need to choose your robot's sensors.
 
 You may need to install Nav2 packages, if they are missing:
 ```
@@ -180,6 +190,10 @@ git clone https://github.com/slgrobotics/libcreate.git -b lyrical
 #git clone https://github.com/slgrobotics/ros2_icm20948.git
 ```
 
+Next, explore the *Turtle*'s `config`, `launch`, and `description` files under `~/robot_ws/src/articubot_one/robots/turtle`.
+
+You probably will have to modify the `launch/turtle.sensors.launch.py` to ensure that it launches correct sensors that you actually have on your robot. If in doubt, look at the similar files for *Seggy* and *Dragger* - copy and paste relevant sensor segments from there.
+
 Install dependencies and try building:
 ```
 cd ~/robot_ws
@@ -216,29 +230,14 @@ cd ~/robot_ws
 
 You should be able to control to with the joystick and set goals for Nav2
 
-#### The Workstation
 
-We want to rush to the point where we have a simulated Turtle running - and prepare to run properly configured RViz to monitor your real robot.
+## Next steps - save your changes
 
-Here are the steps:
-- clone and compile the *"bare sim & RViz minimum"*
-- configure your joystick (preferably, a Microsoft Xbox 360 Wireless Controller or Logitech G F710 Wireless Gamepad, but any Joystick can be configured) 
+Once your robots works all right, save the files that you customized. 
 
-#### The robot's Pi
-
-This is not much different from the workstation's setup. You just need to choose your sensors.
-
-
-First, clone the repository (the `dev` branch is preferred) and follow the setup [instructions](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README.md#build-articubot_one-robot-codebase).
-
-Verify that you can run the *Turtle* in the Gazebo simulation, drive it using a [joystick](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/Joystick.md),
-and navigate through the *Test* or *Warehouse* worlds.
-
-Next, explore the *Turtle*'s `config`, `launch`, and `description` files to understand their structure and how they relate to the root configuration files.
-
-Once you are ready to customize the project, fork the repository and implement your changes:
-* Copy the `/robots/turtle` [directory](https://github.com/slgrobotics/articubot_one/tree/dev/robots/turtle) and rename it (for example, `/robots/my_mockbot_one`).
-* Modify the `config`, `launch`, and `description` files in your new directory to match your MockBot's specific hardware (*Tip:* look for sensors used in Seggy and other robots).
+Fork the *articubot_one* repository using *lyrical* branch and implement your changes:
+* Copy the `/robots/turtle` [directory](https://github.com/slgrobotics/articubot_one/tree/lyrical/robots/turtle) and rename it (for example, `/robots/my_mockbot_one`).
+* Modify the `config`, `launch`, and `description` files in your new directory to match your MockBot's specific hardware.
 * Launch your custom robot in Gazebo to ensure it can be driven by a joystick and can navigate the Test world.
 * Adapt the launch files to your physical hardware (sensors, etc.) and execute the code on your robot's Raspberry Pi.
 
@@ -246,5 +245,4 @@ Once you are ready to customize the project, fork the repository and implement y
 
 When you are satisfied with your modifications, submit a Pull Request to the *articubot_one* repository. It will be merged following a friendly review.
 
-TBD
 
