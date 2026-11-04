@@ -6,8 +6,10 @@
 - [Why bother?](#why-bother)
 - [How to start - Lyrical challenge](#how-to-start---lyrical-challenge)
   - [Prerequisites](#prerequisites)
-  - [ROS2 Lyrical installation](#ros2-lyrical-installation)
-  - [Set up the robot](#set-up-the-robot)
+  - [The Workstation](#the-workstation)
+  - [The robot's Pi](#the-robots-pi)
+  - [Set up your robot](#set-up-your-robot)
+- [Next steps - save your changes](#next-steps---save-your-changes)
 
 -------------
 
@@ -24,10 +26,10 @@ This is where using an established codebase with an organized collection of *con
 
 The *articubot_one* repository already features *Turtle* — a robot layout very similar to the MockBots design.
 
-*Turtle* features include:
+*Turtle*’s features include:
 - An iRobot *Create 1* base driven by the ROS 2 *Autonomous Labs* driver
 - Customizable *description* files
-- A comprehensive collection of *configuration* files (URDF, Nav2 etc.)
+- A comprehensive collection of *configuration* files (URDF, Nav2, etc.)
 - Structured *launch* files easily adaptable to different sensors and localizers (AMCL, SLAM Toolbox, etc.)
 - Support for both Gazebo simulation and physical hardware deployment
 - Support for ROS2 *Jazzy* and *Kilted* releases, and *Lyrical* as soon as its Nav2 and other packages are released.
@@ -45,7 +47,7 @@ Turtle and especially Seggy feature custom Behavior Trees — a powerful tool yo
 
 ## How to start - Lyrical challenge
 
-Here is a quick no-nonsense guide to get your Roomba-based MockBot up to speed.
+Here is a quick, no-nonsense guide to get your Roomba-based MockBot up to speed.
 
 ### Prerequisites
 - you have a Roomba-based robot with a LIDAR and an IMU
@@ -61,7 +63,7 @@ We want to rush to the point where we have a simulated Turtle running - and prep
 
 Here are the steps:
 - clone and build the *"bare sim & RViz minimum"* 
-- configure your joystick (preferably, a Microsoft Xbox 360 Wireless Controller or Logitech G F710 Wireless Gamepad, but any Joystick can be configured)
+- configure your joystick (preferably, a Microsoft Xbox 360 Wireless Controller or Logitech G F710 Wireless Gamepad, but any joystick can be configured)
 - try the Gazebo simulation to make sure everything works on this side.
 
 #### ROS2 Lyrical installation
@@ -82,7 +84,7 @@ Initialize *rosdep* once if you haven't done it before:
 sudo rosdep init
 ```
 
-Create workspace directory and clone the repositories needed for Turtle SIM to work: 
+Create a workspace directory and clone the repositories needed for Turtle SIM to work:
 ```bash
 mkdir -p ~/robot_ws/src
 cd ~/robot_ws/src
@@ -111,7 +113,7 @@ source ~/robot_ws/install/setup.bash
 ros2 launch articubot_one turtle_sim.launch.py' > ~/robot_ws/sim.sh; chmod +x ~/robot_ws/sim.sh
 ```
 
-Create a shell script `~/robot_ws/rviz.sh` to run the RViz for real robot:
+Create a shell script `~/robot_ws/rviz.sh` to run RViz for the real robot:
 ```bash
 echo '#!/bin/bash
 colcon build
@@ -119,7 +121,7 @@ source ~/robot_ws/install/setup.bash
 ros2 launch articubot_one launch_rviz.launch.py use_sim_time:=false  # also runs joystick node' > ~/robot_ws/rviz.sh; chmod +x ~/robot_ws/rviz.sh
 ```
 
-If build was successful - run the sim:
+If the build was successful, run the sim:
 ```bash
 cd ~/robot_ws
 ./sim.sh
@@ -129,7 +131,7 @@ If your joystick / gamepad needs configuring, follow [this guide](https://github
 
 ### The robot's Pi
 
-- have a 16 or 32 GB SD Card ready.
+- have a 16 or 32 GB SD card ready.
 - hook your Pi up to a monitor, keyboard, Ethernet and a power supply - not a battery.
 - use Raspberry Pi Imager
   - choose the device - Raspberry Pi 4 or 5
@@ -139,11 +141,11 @@ If your joystick / gamepad needs configuring, follow [this guide](https://github
 After booting for the first time:
 - the Pi boots with LAN disabled and WiFi down. You need your monitor and keyboard.
 - set up the LAN, reboot, wait.
-  - if all goes right you will be able to ping around and the `unattended upgrade` will do its job.
+  - if all goes right, you will be able to ping around and the `unattended upgrade` will do its job.
   - use `ps -ef | grep apt` to monitor it
   - when it finishes, do `sudo apt install avahi-daemon` to be recognized by name on the LAN ("turtle.local" in my case)
   - reboot. You should be able to `ssh` into the Pi.
-- with SSH working, it is a good time to set/check bells and whistles - chrony, WiFi, overclocking (Pi4) etc.
+- with SSH working, it is a good time to set/check bells and whistles - chrony, WiFi, overclocking (Pi4), etc.
 - install ROS2 Lyrical - instructions here. Match your OS - Desktop or Base version.
 - verify that your `/dev/ttyUSB*` and `i2detect -y 1` show your base, LIDAR and IMU
 
@@ -163,7 +165,7 @@ Initialize *rosdep* once if you haven't done it before:
 sudo rosdep init
 ```
 
-Create workspace directory and clone the repositories needed for your robot to work.
+Create a workspace directory and clone the repositories needed for your robot to work.
 Consult my notes [here](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Sensors) for sensors.
 ```bash
 mkdir -p ~/robot_ws/src
@@ -192,7 +194,7 @@ git clone https://github.com/slgrobotics/libcreate.git -b lyrical
 
 Next, explore the *Turtle*'s `config`, `launch`, and `description` files under `~/robot_ws/src/articubot_one/robots/turtle`.
 
-You probably will have to modify the `launch/turtle.sensors.launch.py` to ensure that it launches correct sensors that you actually have on your robot. If in doubt, look at the similar files for *Seggy* and *Dragger* - copy and paste relevant sensor segments from there.
+You probably will have to modify the `launch/turtle.sensors.launch.py` to ensure that it launches the correct sensors that you actually have on your robot. If in doubt, look at the similar files for *Seggy* and *Dragger* - copy and paste relevant sensor segments from there.
 
 Install dependencies and try building:
 ```
@@ -216,26 +218,26 @@ ros2 launch articubot_one turtle.launch.py
 ' > ~/launch/bootup_launch.sh
 ```
 
-If build was successful - run your robot:
+If the build was successful, run your robot:
 ```bash
 cd ~/launch
 ./bootup_launch.sh
 ```
 
-On the Workstation - run the RViz2 and Joystick:
+On the workstation, run RViz2 and the joystick node:
 ```bash
 cd ~/robot_ws
 ./rviz.sh
 ```
 
-You should be able to control to with the joystick and set goals for Nav2
+You should be able to control the robot with the joystick and set goals for Nav2.
 
 
 ## Next steps - save your changes
 
-Once your robots works all right, save the files that you customized. 
+Once your robot works all right, save the files that you customized.
 
-Fork the *articubot_one* repository using *lyrical* branch and implement your changes:
+Fork the *articubot_one* repository using the *lyrical* branch and implement your changes:
 * Copy the `/robots/turtle` [directory](https://github.com/slgrobotics/articubot_one/tree/lyrical/robots/turtle) and rename it (for example, `/robots/my_mockbot_one`).
 * Modify the `config`, `launch`, and `description` files in your new directory to match your MockBot's specific hardware.
 * Launch your custom robot in Gazebo to ensure it can be driven by a joystick and can navigate the Test world.
