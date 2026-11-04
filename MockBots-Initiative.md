@@ -64,9 +64,56 @@ You have to run Ubuntu 26.04.1 on both your workstation and your robot's Pi.
 - the Workstation, obviously, has a Desktop version; I prefer the Server version for the Pi
 - if your current Ubuntu 24.04 workstation has plenty of disk space, you can:
   - use `gparted` to shrink an existing partition and allocate a new one for the 26.04 OS
-  - install Ubuntu 26 on the new partition
-- or, take the red pill and just `do-release-upgrade` on your current system.
+  - install Ubuntu 26 on the new partition from a flash drive
+- or, take the red pill and just `do-release-upgrade` on your current 24.04 system.
 - install ROS2 Lyrical - instructions here. Obviously, the Desktop version.
+
+Initialize *rosdep* once if you haven't done it before:
+```bash
+sudo rosdep init
+```
+
+Create workspace directory and clone the repositories needed for Turtle SIM to work: 
+```bash
+rosdep update
+mkdir -p ~/robot_ws/src
+cd ~/robot_ws/src
+
+git clone https://github.com/slgrobotics/articubot_one.git -b lyrical
+git clone https://github.com/slgrobotics/outdoors_loc_nav.git -b lyrical
+git clone https://github.com/slgrobotics/ros_battery_monitoring.git -b lyrical
+git clone https://github.com/slgrobotics/map_orientation_saver.git
+git clone https://github.com/slgrobotics/scan_to_range.git
+git clone https://github.com/slgrobotics/slg_bt_plugins.git
+```
+
+Create a shell script `~/robot_ws/sim.sh` to run the sim:
+```bash
+#!/bin/bash
+colcon build
+source ~/robot_ws/install/setup.bash
+ros2 launch articubot_one turtle_sim.launch.py
+```
+
+Create a shell script `~/robot_ws/rviz.sh` to run the RViz for real robot:
+```bash
+#!/bin/bash
+colcon build
+source ~/robot_ws/install/setup.bash
+ros2 launch articubot_one launch_rviz.launch.py use_sim_time:=false  # also runs joystick node
+```
+
+Make them executable:
+```bash
+chmod +x sim.sh
+chmod +x rviz.sh
+```
+
+Try the build, if successful - run the sim:
+```bash
+cd ~/robot_ws/src
+./sim.sh
+```
 
 #### The robot's Pi
 - have a 16 or 32 GB SD Card ready.
