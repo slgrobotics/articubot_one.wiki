@@ -75,7 +75,6 @@ sudo rosdep init
 
 Create workspace directory and clone the repositories needed for Turtle SIM to work: 
 ```bash
-rosdep update
 mkdir -p ~/robot_ws/src
 cd ~/robot_ws/src
 
@@ -87,31 +86,33 @@ git clone https://github.com/slgrobotics/scan_to_range.git
 git clone https://github.com/slgrobotics/slg_bt_plugins.git
 ```
 
+Install dependencies and try building:
+```
+cd ~/robot_ws
+rosdep update
+rosdep install --from-paths src --ignore-src -r -y
+colcon build
+```
+
 Create a shell script `~/robot_ws/sim.sh` to run the sim:
 ```bash
-#!/bin/bash
+echo '#!/bin/bash
 colcon build
 source ~/robot_ws/install/setup.bash
-ros2 launch articubot_one turtle_sim.launch.py
+ros2 launch articubot_one turtle_sim.launch.py' > ~/robot_ws/sim.sh; chmod +x ~/robot_ws/sim.sh
 ```
 
 Create a shell script `~/robot_ws/rviz.sh` to run the RViz for real robot:
 ```bash
-#!/bin/bash
+echo '#!/bin/bash
 colcon build
 source ~/robot_ws/install/setup.bash
-ros2 launch articubot_one launch_rviz.launch.py use_sim_time:=false  # also runs joystick node
+ros2 launch articubot_one launch_rviz.launch.py use_sim_time:=false  # also runs joystick node' > ~/robot_ws/rviz.sh; chmod +x ~/robot_ws/rviz.sh
 ```
 
-Make them executable:
+If build was successful - run the sim:
 ```bash
-chmod +x sim.sh
-chmod +x rviz.sh
-```
-
-Try the build, if successful - run the sim:
-```bash
-cd ~/robot_ws/src
+cd ~/robot_ws
 ./sim.sh
 ```
 
@@ -137,6 +138,78 @@ After booting for the first time:
 ### Set up the robot
 
 Now that you have your Workstation and Pi on ROS2 Lyrical, let's set up the sim and the robot.
+
+You may need to install Nav2 packages, if they are missing:
+```
+sudo apt update
+sudo apt install ros-lyrical-navigation2 ros-lyrical-nav2-bringup
+```
+
+Initialize *rosdep* once if you haven't done it before:
+```bash
+sudo rosdep init
+```
+
+Create workspace directory and clone the repositories needed for your robot to work.
+Consult my notes [here](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Sensors) for sensors.
+```bash
+mkdir -p ~/robot_ws/src
+cd ~/robot_ws/src
+
+# Robot code - config, description, launch files:
+git clone https://github.com/slgrobotics/articubot_one.git -b lyrical
+git clone https://github.com/slgrobotics/map_orientation_saver.git
+
+# Roomba USB-to-serial driver components:
+git clone https://github.com/slgrobotics/create_robot.git -b lyrical
+git clone https://github.com/slgrobotics/libcreate.git -b lyrical
+
+# Sensors - uncomment what you actually have on the robot:
+#git clone https://github.com/slgrobotics/ldlidar_sl_ros2.git
+#git clone https://github.com/slgrobotics/xv_11_driver.git -b lyrical
+#git clone https://github.com/slgrobotics/depthai_rospi.git -b lyrical # OAK-D for Raspberry Pi
+#git clone https://github.com/slgrobotics/huskylens2_ros2.git
+#git clone https://github.com/slgrobotics/camera_publisher.git    # Arducam or FPV-USB receiver
+#git clone https://github.com/slgrobotics/face_gesture_sensor.git
+#git clone https://github.com/slgrobotics/bno08x_ros2_driver.git  # best IMU choice
+#git clone https://github.com/slgrobotics/bno055.git
+#git clone https://github.com/slgrobotics/mpu9250.git
+#git clone https://github.com/slgrobotics/ros2_icm20948.git
+```
+
+Install dependencies and try building:
+```
+cd ~/robot_ws
+rosdep update
+rosdep install --from-paths src --ignore-src -r -y
+colcon build
+```
+
+Create `~/launch/bootup_launch.sh`:
+```bash
+mkdir ~/launch
+echo '#!/bin/bash
+#!/bin/bash
+source /opt/ros/lyrical/setup.bash
+cd /home/ros/robot_ws
+colcon build
+cd /home/ros/launch
+source /home/ros/robot_ws/install/setup.bash
+ros2 launch articubot_one turtle.launch.py
+' > ~/launch/bootup_launch.sh
+```
+
+If build was successful - run your robot:
+```bash
+cd ~/launch
+./bootup_launch.sh
+```
+
+On the Workstation - run the RViz2 and Joystick:
+```bash
+cd ~/robot_ws
+./rviz.sh
+```
 
 #### The Workstation
 
