@@ -127,20 +127,22 @@ cd ~/robot_ws
 ./sim.sh
 ```
 
+The file that launches and configures joystick is [launch/joystick.launch.py](https://github.com/slgrobotics/articubot_one/blob/lyrical/launch/joystick.launch.py)
+
 If your joystick / gamepad needs configuring, follow [this guide](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/Joystick.md).
 
 ### The robot's Pi
 
-- have a 16 or 32 GB SD card ready.
+- have a 16 or 32 GB SD card ready (my Turtle has a 32 GB card at 40%, so 16 GB is adequate).
 - hook your Pi up to a monitor, keyboard, Ethernet and a power supply - not a battery.
 - use Raspberry Pi Imager
   - choose the device - Raspberry Pi 4 or 5
   - choose "Other general purpose OS" -> Ubuntu -> Ubuntu Server 26.04.1 (64-bit) **NOT** 26.10!
-  - the imager lets you customize the OS - fill out the form, set the name and WiFi credentials. User "ros" sounds right.
+  - the Imager lets you customize the OS - fill out the form, set the name and WiFi credentials. User "ros" sounds right.
 
 After booting for the first time:
 - the Pi boots with LAN disabled and WiFi down. You need your monitor and keyboard.
-- set up the LAN, reboot, wait.
+- set up the LAN (see below), reboot, wait.
   - if all goes right, you will be able to ping around and the `unattended upgrade` will do its job.
   - use `ps -ef | grep apt` to monitor it
   - when it finishes, do `sudo apt install avahi-daemon` to be recognized by name on the LAN ("turtle.local" in my case)
@@ -148,6 +150,30 @@ After booting for the first time:
 - with SSH working, it is a good time to set/check bells and whistles - chrony, WiFi, overclocking (Pi4), etc.
 - install ROS2 Lyrical - instructions here. Match your OS - Desktop or Base version.
 - verify that your `/dev/ttyUSB*` and `i2detect -y 1` show your base, LIDAR and IMU
+
+**Tip:** this is what you put in `/etc/netplan/50-cloud-init.yaml` from the console to enable `eth0`:
+```
+# This file is generated from information provided by the datasource.  Changes
+# to it will not persist across an instance reboot.  To disable cloud-init's
+# network configuration capabilities, write a file
+# /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg with the following:
+# network: {config: disabled}
+
+network:
+  version: 2
+  ethernets:
+    eth0:
+      dhcp6: false
+      dhcp4: true
+      optional: true
+      routes:
+        - to: default
+          via: <your router IP>
+      nameservers:
+        addresses:
+          - <your router IP>
+```
+Leave the `wifis:` section untouched. Use `sudo netplan try` and see if the Pi can be pinged from the workstation.
 
 ### Set up your robot
 
@@ -237,7 +263,7 @@ You should be able to control the robot with the joystick and set goals for Nav2
 
 Once your robot works all right, save the files that you customized.
 
-Fork the *articubot_one* repository using the *lyrical* branch and implement your changes:
+Fork the *[articubot_one](https://github.com/slgrobotics/articubot_one/tree/lyrical)* repository using the *lyrical* branch and implement your changes:
 * Copy the `/robots/turtle` [directory](https://github.com/slgrobotics/articubot_one/tree/lyrical/robots/turtle) and rename it (for example, `/robots/my_mockbot_one`).
 * Modify the `config`, `launch`, and `description` files in your new directory to match your MockBot's specific hardware.
 * Launch your custom robot in Gazebo to ensure it can be driven by a joystick and can navigate the Test world.
