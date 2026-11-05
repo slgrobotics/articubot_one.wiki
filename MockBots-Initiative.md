@@ -83,6 +83,10 @@ Initialize *rosdep* once if you haven't done it before:
 ```bash
 sudo rosdep init
 ```
+Ensure QT6 is installed - `rviz_attitude_plugin` needs it:
+```
+sudo apt-get install -y qt6-base-dev
+```
 
 Create a workspace directory and clone the repositories needed for Turtle SIM to work:
 ```bash
@@ -95,6 +99,7 @@ git clone https://github.com/slgrobotics/ros_battery_monitoring.git -b lyrical
 git clone https://github.com/slgrobotics/map_orientation_saver.git
 git clone https://github.com/slgrobotics/scan_to_range.git
 git clone https://github.com/slgrobotics/slg_bt_plugins.git
+git clone https://github.com/slgrobotics/rviz_attitude_plugin.git
 ```
 
 Install dependencies and try building:
