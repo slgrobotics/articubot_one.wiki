@@ -127,15 +127,15 @@ cd ~/robot_ws
 ./sim.sh
 ```
 
-The file that launches and configures joystick is [launch/joystick.launch.py](https://github.com/slgrobotics/articubot_one/blob/lyrical/launch/joystick.launch.py)
+The file that launches and configures the joystick is [launch/joystick.launch.py](https://github.com/slgrobotics/articubot_one/blob/lyrical/launch/joystick.launch.py).
 
 If your joystick / gamepad needs configuring, follow [this guide](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Sensors/Joystick.md).
 
 ### The robot's Pi
 
-- have a 16 or 32 GB SD card ready (my Turtle has a 32 GB card at 40%, so 16 GB is adequate).
+- have a 16 or 32 GB SD card ready (my Turtle has a 32 GB card that is 40% full, so 16 GB is adequate).
 - hook your Pi up to a monitor, keyboard, Ethernet and a power supply - not a battery.
-- use [Raspberry Pi Imager](https://www.raspberrypi.com/software/) (`sudo snap install rpi-imager`) 
+- use [Raspberry Pi Imager](https://www.raspberrypi.com/software/) (`sudo snap install rpi-imager`)
   - choose the device - Raspberry Pi 4 or 5
   - choose *"Other general purpose OS" -> Ubuntu -> Ubuntu Server 26.04.1 (64-bit)* **NOT** 26.**10**!
   - the Imager lets you customize the OS - fill out the form, set the name and WiFi credentials. User "ros" sounds right.
