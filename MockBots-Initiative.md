@@ -71,9 +71,9 @@ Here are the steps:
 - the Workstation, obviously, needs a Desktop version; I prefer the Server version for the Pi
 - if your current Ubuntu 24.04 workstation has plenty of disk space, you can:
   - use `gparted` to shrink an existing partition and allocate a new one for the 26.04 OS
-  - install Ubuntu 26 on the new partition from a flash drive
-- or, take the red pill and just `do-release-upgrade` on your current 24.04 system.
-- install ROS2 Lyrical - instructions here. Obviously, the Desktop version.
+  - install Ubuntu 26 on the new partition from a flash drive - see https://ubuntu.com/download/desktop
+- or, take the red pill and just '[do-release-upgrade](https://github.com/slgrobotics/articubot_one/wiki/Jazzy-to-Lyrical-migration#upgrading-ubuntu-2404-to-26041)' on your current 24.04 system.
+- install ROS2 Lyrical - instructions [here](https://docs.ros.org/en/lyrical/Get-Started/Installation/Ubuntu-Install-Debs.html). Obviously, the Desktop version.
 
 #### Running Turtle sim
 
@@ -135,9 +135,9 @@ If your joystick / gamepad needs configuring, follow [this guide](https://github
 
 - have a 16 or 32 GB SD card ready (my Turtle has a 32 GB card at 40%, so 16 GB is adequate).
 - hook your Pi up to a monitor, keyboard, Ethernet and a power supply - not a battery.
-- use Raspberry Pi Imager
+- use [Raspberry Pi Imager](https://www.raspberrypi.com/software/) (`sudo snap install rpi-imager`) 
   - choose the device - Raspberry Pi 4 or 5
-  - choose "Other general purpose OS" -> Ubuntu -> Ubuntu Server 26.04.1 (64-bit) **NOT** 26.10!
+  - choose *"Other general purpose OS" -> Ubuntu -> Ubuntu Server 26.04.1 (64-bit)* **NOT** 26.**10**!
   - the Imager lets you customize the OS - fill out the form, set the name and WiFi credentials. User "ros" sounds right.
 
 After booting for the first time:
