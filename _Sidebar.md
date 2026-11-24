@@ -70,6 +70,7 @@
       * [dock_detector](https://github.com/slgrobotics/dock_detector) LiDAR Docking
       * [dock_detector_interfaces](https://github.com/slgrobotics/dock_detector_interfaces)
       * [dock_detector_nav2](https://github.com/slgrobotics/dock_detector_nav2)
+      * [turtlebot3-autonomous-patrol](https://github.com/slgrobotics/turtlebot3-autonomous-patrol)
     * Sensors
       * [ldlidar_sl_ros2](https://github.com/slgrobotics/ldlidar_sl_ros2)
       * [xv_11_driver](https://github.com/slgrobotics/xv_11_driver)
