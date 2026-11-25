@@ -4,7 +4,20 @@ This document lists my recent status reports, observations, problems, and fixes.
 
 <img width="256" height="384" alt="Sergei-ROS2-mad-scientist" src="https://github.com/user-attachments/assets/cdb05202-3060-4f21-9394-05a0dc8f1bcf" />
 
-> **Note:** I create and destroy *dev* branch at my convenience. You can always clone it if it is gone and was recreated.
+> **Note:**
+> - I create and destroy *dev* branch at my convenience. You can always clone it if it is gone and was recreated.
+> - Current branch is *[lyrical](https://github.com/slgrobotics/articubot_one)* - it is also default. It is in active development with all latest bells and whistles.
+
+
+### 2026-11-25
+
+Completed the LiDAR-only docking (sim and live) for Seggy:
+- https://github.com/slgrobotics/articubot_one/tree/lyrical/docs/seggy_docking
+
+Working on autonomous patrol:
+- https://github.com/slgrobotics/articubot_one/blob/lyrical/README_patrol.md
+
+*lyrical* branch is nice and stable, why not sync *dev* branch with it. Done.
 
 ### 2026-10-11
 
