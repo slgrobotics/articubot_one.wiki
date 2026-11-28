@@ -111,3 +111,4 @@
     * [[Behavior Tree for Gesture and Face Detection Sensor|Behavior-Tree-for-Gesture-and-Face-Detection-Sensor]]
     * [Husarnet Global VPN](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README-Husarnet.md)
     * [[Visual SLAM with RTAB Map|Visual-SLAM-with-RTAB‐Map]]
+    * [Autonomous Patrol](https://github.com/slgrobotics/articubot_one/blob/lyrical/README_patrol.md)
