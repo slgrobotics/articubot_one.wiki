@@ -109,6 +109,7 @@
     * [[The AI / Embodiments Interface|The-AI---Embodiments-Interface]]
     * [Behavior Trees in Nav2](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README-BT.md)
     * [[Behavior Tree for Gesture and Face Detection Sensor|Behavior-Tree-for-Gesture-and-Face-Detection-Sensor]]
+    * [[Docking with LiDAR in ROS2|Docking-in-ROS2]]
     * [Husarnet Global VPN](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README-Husarnet.md)
     * [[Visual SLAM with RTAB Map|Visual-SLAM-with-RTAB‐Map]]
     * [Autonomous Patrol](https://github.com/slgrobotics/articubot_one/blob/lyrical/README_patrol.md)
