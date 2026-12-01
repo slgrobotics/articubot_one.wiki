@@ -1,6 +1,8 @@
 ## Experimenting with pipeline: LLM -> ros-mcp-server -> ROS2/Nav2
 
-> See my notes on ROS2/Nav2 and AI integration [here](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration).
+> See:
+> - my notes on ROS2/Nav2 and AI integration [here](https://github.com/slgrobotics/articubot_one/wiki/ROS2-and-AI-integration).
+> - how to command a robot at a higher abstraction level - [Patrol Commander](https://github.com/slgrobotics/turtlebot3-autonomous-patrol/blob/lyrical/README.md#mcp-tools)
 
 **Contents:**
 
