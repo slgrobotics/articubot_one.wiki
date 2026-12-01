@@ -372,17 +372,17 @@ Use these files when adapting the integration to another robot or changing docki
 
 | Repository and file | Main implementation point |
 |---|---|
-| `articubot_one/articubot_one/launch_utils/docking.py` | Catalogue/overlay loading, parameter merge, namespace propagation, public/internal action routing, per-bay insertion overrides, and handoff yaw configuration. |
-| `articubot_one/launch/navigation_launch.py` | Lifecycle-managed docking server in composed and standalone modes; velocity remapping to `cmd_vel_raw`. |
-| `articubot_one/robots/seggy/config/docking_*.yaml` | Named dock catalogues and hardware/simulation behavior settings. |
-| `dock_detector/dock_detector/dock_detector_node.py` | ROS scan input, named acquisition, pose/marker/diagnostic publication. |
-| `dock_detector/dock_detector/catalogue.py` | Dock selection and acquisition-token ownership. |
-| `dock_detector/dock_detector/shape_parameters.py` and `core/` | Human-facing geometry schema, shape matching, transforms, and joint fitting. |
-| `dock_detector/dock_detector/nav2_config_merger.py` | Builds Nav2 dock database entries from the catalogue, including an explicit `id` matching each catalogue key. |
-| `dock_detector/dock_detector/docking_alignment.py` | Public action orchestration, eligible re-staging, final yaw alignment, bounded insertion, battery confirmation, and stop handling. |
-| `dock_detector_interfaces/msg/DockDetection.msg` and `srv/SelectDock.srv` | Dock/session identity and selection protocol. |
-| `dock_detector_nav2/src/lidar_dock.cpp` | Nav2 plugin acquisition, freshness checks, pose filtering, staging/approach guards, arrival checks, and tracing. |
-| `dock_detector_nav2/plugins.xml` | Pluginlib export loaded by the docking server. |
+| [articubot_one/articubot_one/launch_utils/docking.py](https://github.com/slgrobotics/articubot_one/blob/lyrical/articubot_one/launch_utils/docking.py) | Catalogue/overlay loading, parameter merge, namespace propagation, public/internal action routing, per-bay insertion overrides, and handoff yaw configuration. |
+| [articubot_one/launch/navigation_launch.py](https://github.com/slgrobotics/articubot_one/tree/lyrical/launch/navigation_launch.py) | Lifecycle-managed docking server in composed and standalone modes; velocity remapping to `cmd_vel_raw`. |
+| [articubot_one/robots/seggy/config/docking_*.yaml](https://github.com/slgrobotics/articubot_one/tree/lyrical/robots/seggy/config) | Named dock catalogues and hardware/simulation behavior settings. |
+| [dock_detector/dock_detector/dock_detector_node.py](https://github.com/slgrobotics/dock_detector/blob/main/dock_detector/dock_detector_node.py) | ROS scan input, named acquisition, pose/marker/diagnostic publication. |
+| [dock_detector/dock_detector/catalogue.py](https://github.com/slgrobotics/dock_detector/blob/main/dock_detector/catalogue.py) | Dock selection and acquisition-token ownership. |
+| [dock_detector/dock_detector/shape_parameters.py](https://github.com/slgrobotics/dock_detector/blob/main/dock_detector/shape_parameters.py) and [core/](https://github.com/slgrobotics/dock_detector/tree/main/dock_detector/core) | Human-facing geometry schema, shape matching, transforms, and joint fitting. |
+| [dock_detector/dock_detector/nav2_config_merger.py](https://github.com/slgrobotics/dock_detector/blob/main/dock_detector/nav2_config_merger.py) | Builds Nav2 dock database entries from the catalogue, including an explicit `id` matching each catalogue key. |
+| [dock_detector/dock_detector/docking_alignment.py](https://github.com/slgrobotics/dock_detector/blob/main/dock_detector/docking_alignment.py) | Public action orchestration, eligible re-staging, final yaw alignment, bounded insertion, battery confirmation, and stop handling. |
+| [dock_detector_interfaces/msg/DockDetection.msg](https://github.com/slgrobotics/dock_detector_interfaces/blob/main/msg/DockDetection.msg) and [srv/SelectDock.srv](https://github.com/slgrobotics/dock_detector_interfaces/blob/main/srv/SelectDock.srv) | Dock/session identity and selection protocol. |
+| [dock_detector_nav2/src/lidar_dock.cpp](https://github.com/slgrobotics/dock_detector_nav2/blob/main/src/lidar_dock.cpp) | Nav2 plugin acquisition, freshness checks, pose filtering, staging/approach guards, arrival checks, and tracing. |
+| [dock_detector_nav2/plugins.xml](https://github.com/slgrobotics/dock_detector_nav2/blob/main/plugins.xml) | Pluginlib export loaded by the docking server. |
 
 The C++ plugin builds against the Nav2 headers and libraries in the selected ROS installation/overlay. The Nav2 source tree is not required at runtime. Keep the build and runtime overlays consistent to avoid interface or ABI mismatches.
 
