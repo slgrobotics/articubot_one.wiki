@@ -62,6 +62,7 @@
       * [create_robot](https://github.com/slgrobotics/create_robot.git) - Roomba Driver
       * [libcreate](https://github.com/slgrobotics/libcreate) - Roombas interface
       * [outdoors_loc_nav](https://github.com/slgrobotics/outdoors_loc_nav)
+      * [keepout_mask_publisher](https://github.com/slgrobotics/keepout_mask_publisher)
       * [cartographer](https://github.com/slgrobotics/cartographer)
       * [cartographer_ros](https://github.com/slgrobotics/cartographer_ros) see [README](https://github.com/slgrobotics/cartographer_ros/blob/lyrical/README_Lyrical.md)
       * [ros_battery_monitoring](https://github.com/slgrobotics/ros_battery_monitoring)
