@@ -9,6 +9,15 @@ This document lists my recent status reports, observations, problems, and fixes.
 > - Current branch is *[lyrical](https://github.com/slgrobotics/articubot_one)* - it is also default. It is in active development with all latest bells and whistles.
 
 
+### 2026-12-12
+
+Completed [Keepout Mask Publisher](https://github.com/slgrobotics/keepout_mask_publisher) package.
+
+Figured out how to make SLAM Toolbox work outdoors with LiDAR
+- https://github.com/slgrobotics/outdoors_loc_nav#slam-toolbox-and-the-scan-relay
+
+Dragger is rock stable outdoors, maps and navigates fine.
+
 ### 2026-11-25
 
 Completed the LiDAR-only docking (sim and live) for Seggy:
@@ -19,6 +28,11 @@ Working on autonomous patrol:
 
 *lyrical* branch is nice and stable, why not sync *dev* branch with it. Done.
 
+-----------------
+
+<details>
+<summary>Click <b>here</b> to peek into the past postings</summary>
+
 ### 2026-10-11
 
 I am finishing the transition to ROS2 Lyrical Luth and Ubuntu 26.04.1 for all my dev machines and robots.
@@ -26,11 +40,6 @@ All is going well. Details are [here](https://github.com/slgrobotics/articubot_o
 
 - Please note *"lyrical"* branch: https://github.com/slgrobotics/articubot_one/tree/lyrical - obviously, the most current and greatly improved.
 - Some of my "package repositories" have new *lyrical* branches where code differences are substantial and backward compatibility cannot be assured.
-
------------------
-
-<details>
-<summary>Click <b>here</b> to peek into the past postings</summary>
 
 ### 2026-05-17
 
