@@ -157,7 +157,8 @@ Leave the `wifis:` section untouched. Use `sudo netplan try` and see if the Pi c
 
 Now that you have your Workstation and Pi on ROS2 Lyrical, let's set up your robot.
 This is not much different from the workstation's setup. You just need to choose your robot's sensors.
-- review instructions[here](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Dragger/README.md#raspberry-pi-5-dragger-build-and-run-instructions)
+- review instructions [here](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Dragger/README.md#raspberry-pi-5-dragger-build-and-run-instructions)
+and [here](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Dragger#clone-and-build)
 
 You may need to install Nav2 packages, if they are missing:
 ```
