@@ -174,7 +174,8 @@ sudo rosdep init
 Create a workspace directory and clone the repositories needed for your robot to work.
 Consult my notes [here](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Sensors) for sensors.
 
-Review and use this script: https://github.com/slgrobotics/articubot_one/blob/lyrical/scripts/clone_all_onboard.sh
+Review instructions [here](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Dragger#clone-and-build)
+and use [this script](https://github.com/slgrobotics/articubot_one/blob/lyrical/scripts/clone_all_onboard.sh)
 
 Next, explore the *Turtle*'s `config`, `launch`, and `description` files under `~/robot_ws/src/articubot_one/robots/turtle`.
 
