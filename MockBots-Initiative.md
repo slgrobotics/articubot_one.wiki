@@ -96,7 +96,8 @@ Copy helper shell scripts to `~/robot_ws`:
 cp ~/robot_ws/src/articubot_one/scripts/helpers/* ~/robot_ws/.
 ```
 
-You will mostly need `sim.sh` and `rviz.sh`
+> You will mostly need `sim.sh` and `rviz.sh`
+> - uncomment `ros2 launch articubot_one turtle_sim.launch.py`, comment out the line with `seggy_sim.launch.py`
 
 If the build was successful, run the sim:
 ```bash
