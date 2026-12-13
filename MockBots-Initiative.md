@@ -89,42 +89,14 @@ sudo apt-get install -y qt6-base-dev
 ```
 
 Create a workspace directory and clone the repositories needed for Turtle SIM to work:
-```bash
-mkdir -p ~/robot_ws/src
-cd ~/robot_ws/src
+- follow directions [here](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/ROS-Jazzy/README.md#build-articubot_one-robot-codebase)
 
-git clone https://github.com/slgrobotics/articubot_one.git -b lyrical
-git clone https://github.com/slgrobotics/outdoors_loc_nav.git -b lyrical
-git clone https://github.com/slgrobotics/ros_battery_monitoring.git -b lyrical
-git clone https://github.com/slgrobotics/map_orientation_saver.git
-git clone https://github.com/slgrobotics/scan_to_range.git
-git clone https://github.com/slgrobotics/slg_bt_plugins.git
-git clone https://github.com/slgrobotics/rviz_attitude_plugin.git
+Copy helper shell scripts to `~/robot_ws`:
+```
+cp ~/robot_ws/src/articubot_one/scripts/helpers/* ~/robot_ws/.
 ```
 
-Install dependencies and try building:
-```
-cd ~/robot_ws
-rosdep update
-rosdep install --from-paths src --ignore-src -r -y
-colcon build
-```
-
-Create a shell script `~/robot_ws/sim.sh` to run the sim:
-```bash
-echo '#!/bin/bash
-colcon build
-source ~/robot_ws/install/setup.bash
-ros2 launch articubot_one turtle_sim.launch.py' > ~/robot_ws/sim.sh; chmod +x ~/robot_ws/sim.sh
-```
-
-Create a shell script `~/robot_ws/rviz.sh` to run RViz for the real robot:
-```bash
-echo '#!/bin/bash
-colcon build
-source ~/robot_ws/install/setup.bash
-ros2 launch articubot_one launch_rviz.launch.py use_sim_time:=false  # also runs joystick node' > ~/robot_ws/rviz.sh; chmod +x ~/robot_ws/rviz.sh
-```
+You will mostly need `sim.sh` and `rviz.sh`
 
 If the build was successful, run the sim:
 ```bash
@@ -184,6 +156,7 @@ Leave the `wifis:` section untouched. Use `sudo netplan try` and see if the Pi c
 
 Now that you have your Workstation and Pi on ROS2 Lyrical, let's set up your robot.
 This is not much different from the workstation's setup. You just need to choose your robot's sensors.
+- review instructions[here](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Dragger/README.md#raspberry-pi-5-dragger-build-and-run-instructions)
 
 You may need to install Nav2 packages, if they are missing:
 ```
@@ -198,34 +171,13 @@ sudo rosdep init
 
 Create a workspace directory and clone the repositories needed for your robot to work.
 Consult my notes [here](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Sensors) for sensors.
-```bash
-mkdir -p ~/robot_ws/src
-cd ~/robot_ws/src
 
-# Robot code - config, description, launch files:
-git clone https://github.com/slgrobotics/articubot_one.git -b lyrical
-git clone https://github.com/slgrobotics/map_orientation_saver.git
-
-# Roomba USB-to-serial driver components:
-git clone https://github.com/slgrobotics/create_robot.git -b lyrical
-git clone https://github.com/slgrobotics/libcreate.git -b lyrical
-
-# Sensors - uncomment what you actually have on the robot:
-#git clone https://github.com/slgrobotics/ldlidar_sl_ros2.git
-#git clone https://github.com/slgrobotics/xv_11_driver.git -b lyrical
-#git clone https://github.com/slgrobotics/depthai_rospi.git -b lyrical # OAK-D for Raspberry Pi
-#git clone https://github.com/slgrobotics/huskylens2_ros2.git
-#git clone https://github.com/slgrobotics/camera_publisher.git    # Arducam or FPV-USB receiver
-#git clone https://github.com/slgrobotics/face_gesture_sensor.git
-#git clone https://github.com/slgrobotics/bno08x_ros2_driver.git  # best IMU choice
-#git clone https://github.com/slgrobotics/bno055.git
-#git clone https://github.com/slgrobotics/mpu9250.git
-#git clone https://github.com/slgrobotics/ros2_icm20948.git
-```
+Review and use this script: https://github.com/slgrobotics/articubot_one/blob/lyrical/scripts/clone_all_onboard.sh
 
 Next, explore the *Turtle*'s `config`, `launch`, and `description` files under `~/robot_ws/src/articubot_one/robots/turtle`.
 
-You probably will have to modify the `launch/turtle.sensors.launch.py` to ensure that it launches the correct sensors that you actually have on your robot. If in doubt, look at the similar files for *Seggy* and *Dragger* - copy and paste relevant sensor segments from there.
+You probably will have to modify the `launch/turtle.sensors.launch.py` to ensure that it launches the correct sensors that you actually have on your robot. 
+If in doubt, look at the similar files for *Seggy* and *Dragger* - copy and paste relevant sensor segments from there.
 
 Install dependencies and try building:
 ```
@@ -235,7 +187,7 @@ rosdep install --from-paths src --ignore-src -r -y
 colcon build
 ```
 
-Create `~/launch/bootup_launch.sh`:
+Create `~/launch/bootup_launch.sh` (see [this guide](https://github.com/slgrobotics/robots_bringup/tree/main/Docs/Dragger#run-the-robot-on-board-raspberry-5-8gb)):
 ```bash
 mkdir ~/launch
 echo '#!/bin/bash
