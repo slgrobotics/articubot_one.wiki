@@ -96,6 +96,8 @@
     * [Crazed Rhino (retired)](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Lawnmower/CrazedRhino.md)
     * [GrassRoamer](https://github.com/slgrobotics/robots_bringup/blob/main/Docs/Lawnmower/README.md)
     * [Path Planner](https://github.com/slgrobotics/path_planner/blob/main/README.md)
+  * Useful ROS2 packages
+    * [robot_operator_webpage](https://github.com/wimblerobotics/robot_operator_webpage)
   * AI and Docker
     * [[ROS2/Nav2 and AI|ROS2-and-AI-integration]] - MCP Server
     * [[ROS2/MCP and AI Experiments|ROS2-and-AI-Experiments]]
